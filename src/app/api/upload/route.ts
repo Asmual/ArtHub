@@ -36,6 +36,34 @@ export async function POST(req) {
       );
     }
 
+    // If ImgBB API key is configured, upload to ImgBB CDN for resilient persistence across serverless platforms
+    const imgbbKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+    if (imgbbKey) {
+      try {
+        const imgbbForm = new FormData();
+        imgbbForm.append("image", buffer.toString("base64"));
+        const imgbbRes = await fetch(`https://api.imgbb.com/1/upload?key=${imgbbKey}`, {
+          method: "POST",
+          body: imgbbForm,
+        });
+
+        if (imgbbRes.ok) {
+          const imgbbData = await imgbbRes.json();
+          if (imgbbData?.data?.url) {
+            return NextResponse.json({
+              success: true,
+              url: imgbbData.data.url,
+              displayUrl: imgbbData.data.display_url,
+              deleteUrl: imgbbData.data.delete_url,
+              message: "Image uploaded successfully to CDN.",
+            });
+          }
+        }
+      } catch (imgbbErr: any) {
+        console.warn("[UPLOAD API] ImgBB upload failed, falling back to local storage:", imgbbErr?.message);
+      }
+    }
+
     // Determine extension
     let ext = ".jpg";
     if (mimeType.includes("png")) ext = ".png";

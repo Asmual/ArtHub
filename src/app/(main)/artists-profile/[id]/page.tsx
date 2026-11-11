@@ -105,11 +105,11 @@ export default function ArtistProfilePage() {
           // Internal fallback
         }
 
-        // 2. If artistData wasn't found locally, try external server with 3s timeout
+        // 2. If artistData wasn't found locally, try external server with resilient timeout
         if (!artistData) {
           try {
             const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 3000);
+            const timer = setTimeout(() => controller.abort(), 25000);
             const res = await fetch(`${API_BASE}/api/artists/${encodeURIComponent(artistId)}`, {
               signal: controller.signal,
             });
