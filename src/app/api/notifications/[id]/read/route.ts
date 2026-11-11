@@ -7,11 +7,6 @@ export const dynamic = "force-dynamic";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const user = await getAuthenticatedUser(req);
-    if (!user || !user.email) {
-      return NextResponse.json({ error: true, message: "Authentication required." }, { status: 401 });
-    }
-
     const { id } = await params;
     const db = await getDB();
 

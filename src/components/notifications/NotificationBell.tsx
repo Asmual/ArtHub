@@ -29,12 +29,13 @@ export default function NotificationBell() {
   const fetchNotifications = async () => {
     if (!session?.user?.email) return;
     try {
-      const res = await fetch("/api/notifications");
+      const res = await fetch(`/api/notifications?email=${encodeURIComponent(session.user.email)}`);
       if (res.ok) {
         const json = await res.json();
-        if (json.success && Array.isArray(json.data)) {
-          setNotifications(json.data);
-          const count = json.data.filter((n: NotificationItem) => !n.read).length;
+        const items = Array.isArray(json.data) ? json.data : (Array.isArray(json.notifications) ? json.notifications : []);
+        if (json.success || Array.isArray(items)) {
+          setNotifications(items);
+          const count = items.filter((n: NotificationItem) => !n.read).length;
           setUnreadCount(count);
         }
       }
@@ -78,10 +79,10 @@ export default function NotificationBell() {
   };
 
   const markAllAsRead = async () => {
-    if (unreadCount === 0) return;
+    if (unreadCount === 0 || !session?.user?.email) return;
     setLoading(true);
     try {
-      await fetch("/api/notifications/read-all", { method: "PATCH" });
+      await fetch(`/api/notifications/read-all?email=${encodeURIComponent(session.user.email)}`, { method: "PATCH" });
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
       setUnreadCount(0);
     } catch (err) {
