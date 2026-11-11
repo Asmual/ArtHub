@@ -21,6 +21,8 @@ export async function GET(req: Request) {
         { userEmail: email },
         { email },
       ];
+    } else {
+      filter.isDraft = { $ne: true };
     }
 
     if (category && category !== "all") {
