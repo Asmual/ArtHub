@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Users, Mail, Calendar, Search, ShieldCheck, UserCheck, X, Trash2, Ban, ShieldAlert, CheckCircle } from "lucide-react";
+import { Users, Mail, Calendar, Search, ShieldCheck, UserCheck, X, Trash2, Ban, ShieldAlert, CheckCircle, Bell, Send } from "lucide-react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import DashboardContentLoader from "@/components/dashboard/DashboardContentLoader";
@@ -44,6 +44,14 @@ export default function AdminUsersDashboard() {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  // Send notice modal state
+  const [noticeModalOpen, setNoticeModalOpen] = useState(false);
+  const [noticeTargetUser, setNoticeTargetUser] = useState(null);
+  const [noticeTitle, setNoticeTitle] = useState("");
+  const [noticeMessage, setNoticeMessage] = useState("");
+  const [noticeSeverity, setNoticeSeverity] = useState("info");
+  const [isSendingNotice, setIsSendingNotice] = useState(false);
 
   const { data: session, isPending: authLoading } = authClient.useSession();
   const user = session?.user;
@@ -270,6 +278,54 @@ export default function AdminUsersDashboard() {
     }
   };
 
+  const triggerSendNotice = (u) => {
+    setNoticeTargetUser(u);
+    setNoticeTitle("");
+    setNoticeMessage("");
+    setNoticeSeverity("info");
+    setNoticeModalOpen(true);
+  };
+
+  const executeSendNotice = async () => {
+    if (!noticeTitle.trim() || !noticeMessage.trim()) {
+      toast.error("Please enter both notice title and message.");
+      return;
+    }
+    if (!noticeTargetUser?.email) {
+      toast.error("Recipient email not found.");
+      return;
+    }
+
+    try {
+      setIsSendingNotice(true);
+      const res = await fetch("/api/admin/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipientEmail: noticeTargetUser.email,
+          recipientRole: noticeTargetUser.role || "user",
+          title: noticeTitle.trim(),
+          message: noticeMessage.trim(),
+          type: "admin_notice",
+          severity: noticeSeverity,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to dispatch notification.");
+      }
+
+      toast.success(`Notice sent directly to ${noticeTargetUser.name || noticeTargetUser.email}!`);
+      setNoticeModalOpen(false);
+      setNoticeTargetUser(null);
+    } catch (err: any) {
+      toast.error(err.message || "Failed to send notice.");
+    } finally {
+      setIsSendingNotice(false);
+    }
+  };
+
   const filteredUsers = users.filter((u) => {
     const q = searchTerm.toLowerCase();
     return (
@@ -414,6 +470,16 @@ export default function AdminUsersDashboard() {
                               <Ban size={14} />
                             </button>
 
+                            {/* Send Notice Button */}
+                            <button
+                              type="button"
+                              onClick={() => triggerSendNotice(u)}
+                              title="Send direct notice to user/artist"
+                              className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors cursor-pointer"
+                            >
+                              <Bell size={14} />
+                            </button>
+
                             {/* Delete User Button */}
                             <button
                               type="button"
@@ -535,6 +601,113 @@ export default function AdminUsersDashboard() {
                   </>
                 ) : (
                   <><Trash2 size={14} /> Delete Profile</>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Send Notice Modal */}
+      {noticeModalOpen && noticeTargetUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-[var(--surface)] border border-[var(--border-line)] w-full max-w-lg rounded-2xl p-6 shadow-2xl relative space-y-4">
+            <button
+              onClick={() => { if (!isSendingNotice) setNoticeModalOpen(false); }}
+              className="absolute top-4 right-4 text-[var(--text-subtle)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
+              disabled={isSendingNotice}
+            >
+              <X size={18} />
+            </button>
+            <div className="flex items-center gap-3 text-[var(--brand)]">
+              <div className="p-2 bg-[var(--brand)]/10 rounded-lg border border-[var(--brand)]/20">
+                <Bell size={20} />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-[var(--text-main)] tracking-wide">Send In-App Notice</h3>
+                <p className="text-xs text-[var(--text-subtle)]">
+                  Delivers an instant in-app notification to {noticeTargetUser.name || "user"} ({noticeTargetUser.email})
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2">
+              <div>
+                <label className="block text-xs font-bold text-[var(--text-subtle)] uppercase tracking-wider mb-1">
+                  Severity / Category
+                </label>
+                <div className="grid grid-cols-4 gap-2">
+                  {[
+                    { id: "info", label: "Notice", color: "border-blue-500/40 text-blue-400" },
+                    { id: "warning", label: "Warning", color: "border-amber-500/40 text-amber-400" },
+                    { id: "error", label: "Critical", color: "border-red-500/40 text-red-400" },
+                    { id: "success", label: "Success", color: "border-emerald-500/40 text-emerald-400" },
+                  ].map((lvl) => (
+                    <button
+                      key={lvl.id}
+                      type="button"
+                      onClick={() => setNoticeSeverity(lvl.id)}
+                      className={`text-xs font-semibold py-1.5 px-2 rounded-xl border transition-all cursor-pointer ${
+                        noticeSeverity === lvl.id
+                          ? "bg-[var(--hover-bg)] ring-2 ring-[var(--brand)]"
+                          : "bg-transparent opacity-60 hover:opacity-100"
+                      } ${lvl.color}`}
+                    >
+                      {lvl.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[var(--text-subtle)] uppercase tracking-wider mb-1">
+                  Notice Subject / Title
+                </label>
+                <input
+                  type="text"
+                  value={noticeTitle}
+                  onChange={(e) => setNoticeTitle(e.target.value)}
+                  placeholder="e.g. Policy Update / Profile Review Required"
+                  className="w-full bg-[var(--background)] border border-[var(--border-line)] text-[var(--text-main)] text-sm rounded-xl px-3 py-2 outline-none focus:border-[var(--brand)] transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[var(--text-subtle)] uppercase tracking-wider mb-1">
+                  Message Content
+                </label>
+                <textarea
+                  value={noticeMessage}
+                  onChange={(e) => setNoticeMessage(e.target.value)}
+                  rows={4}
+                  placeholder="Type the message that will be shown in the user's notification feed..."
+                  className="w-full bg-[var(--background)] border border-[var(--border-line)] text-[var(--text-main)] text-sm rounded-xl p-3 outline-none focus:border-[var(--brand)] transition-colors resize-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border-line)]">
+              <button
+                type="button"
+                onClick={() => setNoticeModalOpen(false)}
+                disabled={isSendingNotice}
+                className="px-4 py-2 bg-[var(--hover-bg)] border border-[var(--border-line)] hover:bg-[var(--border-line)] text-xs font-semibold rounded-xl text-[var(--text-main)] transition-all cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={executeSendNotice}
+                disabled={isSendingNotice}
+                className="px-5 py-2 bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-xs font-semibold rounded-xl text-white shadow-lg transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+              >
+                {isSendingNotice ? (
+                  <>
+                    <AppSpinner size="small" /> Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send size={14} /> Send Notice
+                  </>
                 )}
               </button>
             </div>

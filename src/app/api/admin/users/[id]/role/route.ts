@@ -37,6 +37,21 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     );
 
     const updatedUser: any = result && (result as any).value ? (result as any).value : result;
+
+    if (updatedUser?.email) {
+      await db.collection("notifications").insertOne({
+        recipientEmail: updatedUser.email.toLowerCase(),
+        recipientRole: role,
+        sender: "admin",
+        title: "Account Role Updated",
+        message: `Your ArtHub account role has been updated to "${role.toUpperCase()}" by Platform Administration.`,
+        type: "account_status",
+        severity: "info",
+        read: false,
+        createdAt: new Date(),
+      }).catch((e: any) => console.warn("Failed to insert notification:", e.message));
+    }
+
     return NextResponse.json({
       success: true,
       data: updatedUser ? { ...updatedUser, _id: updatedUser._id?.toString() } : null,

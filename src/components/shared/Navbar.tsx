@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { useCart } from "@/context/CartContext";
+import NotificationBell from "@/components/notifications/NotificationBell";
 
 /* ============================================================
    ROLE-BASED DASHBOARD NAVIGATION HELPERS
@@ -477,6 +478,9 @@ const Navbar = () => {
               )}
             </button>
 
+            {/* NOTIFICATIONS */}
+            <NotificationBell />
+
             <ThemeToggle />
 
             {isPending ? (
@@ -549,6 +553,7 @@ const Navbar = () => {
                 </span>
               )}
             </button>
+            <NotificationBell />
             <ThemeToggle />
             <button
               type="button"

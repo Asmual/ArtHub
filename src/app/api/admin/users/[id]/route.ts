@@ -45,6 +45,26 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       return NextResponse.json({ error: true, message: "User not found." }, { status: 404 });
     }
 
+    // Automatically dispatch notification to user for status change
+    if (updatedUser?.email && typeof isBlocked === "boolean") {
+      const notifTitle = isBlocked ? "Account Status: Access Suspended" : "Account Status: Access Restored";
+      const notifMsg = isBlocked
+        ? "Your ArtHub account privileges have been suspended by Platform Administration. Please contact administration for appeal or clarification."
+        : "Your ArtHub account privileges have been successfully restored by Platform Administration.";
+
+      await db.collection("notifications").insertOne({
+        recipientEmail: updatedUser.email.toLowerCase(),
+        recipientRole: updatedUser.role || "user",
+        sender: "admin",
+        title: notifTitle,
+        message: notifMsg,
+        type: "account_status",
+        severity: isBlocked ? "error" : "success",
+        read: false,
+        createdAt: new Date(),
+      }).catch((e: any) => console.warn("Failed to insert notification:", e.message));
+    }
+
     return NextResponse.json({
       success: true,
       message: "User updated successfully.",

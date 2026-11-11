@@ -128,6 +128,41 @@ export async function POST(req: Request) {
       );
     }
 
+    // Trigger in-app notifications
+    const notificationCollection = db.collection("notifications");
+    const syncNotifs: any[] = [];
+    if (finalArtistEmail) {
+      syncNotifs.push({
+        recipientEmail: finalArtistEmail,
+        recipientRole: "artist",
+        sender: "system",
+        title: `Artwork Sold: "${structuredOrderPayload.artworkTitle}"`,
+        message: `Congratulations! Your artwork "${structuredOrderPayload.artworkTitle}" has been sold to ${finalBuyerEmail || "a collector"} for $${structuredOrderPayload.amount}.`,
+        type: "sale_alert",
+        severity: "success",
+        read: false,
+        createdAt: new Date(),
+      });
+    }
+    if (finalBuyerEmail) {
+      syncNotifs.push({
+        recipientEmail: finalBuyerEmail,
+        recipientRole: "buyer",
+        sender: "system",
+        title: `Order Confirmed: "${structuredOrderPayload.artworkTitle}"`,
+        message: `Thank you for your purchase! Your order for "${structuredOrderPayload.artworkTitle}" ($${structuredOrderPayload.amount}) is confirmed.`,
+        type: "order_confirmed",
+        severity: "success",
+        read: false,
+        createdAt: new Date(),
+      });
+    }
+    if (syncNotifs.length > 0) {
+      await notificationCollection.insertMany(syncNotifs).catch((err) => {
+        console.warn("[NOTIFICATION WARN] verify-payment-sync notification insert failed:", err?.message);
+      });
+    }
+
     return NextResponse.json({
       success: true,
       data: structuredOrderPayload,
