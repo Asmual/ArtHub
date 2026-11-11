@@ -13,20 +13,47 @@ const toOid = (id: any) => {
   }
 };
 
-function getUserFromRequest(req: Request, body: any = {}): any {
+async function getUserFromRequest(req: Request): Promise<any> {
   const authHeader = req.headers.get("authorization");
   if (authHeader && authHeader.startsWith("Bearer ")) {
     const token = authHeader.split(" ")[1];
     const decoded = verifyJwt(token);
     if (decoded) return decoded;
   }
-  if (body.userEmail || body.email) {
-    return {
-      email: (body.userEmail || body.email).trim(),
-      role: body.userRole || body.role,
-      id: body.userId,
-    };
+
+  // Check Better-Auth session cookie
+  const cookieHeader = req.headers.get("cookie") || "";
+  const match =
+    cookieHeader.match(/better-auth\.session_token=([^;]+)/) ||
+    cookieHeader.match(/__Secure-better-auth\.session_token=([^;]+)/);
+  if (match) {
+    const db = await getDB();
+    const sessionDoc: any = await db.collection("session").findOne({ token: match[1] });
+    if (sessionDoc && new Date(sessionDoc.expiresAt) > new Date()) {
+      let userDoc: any = null;
+      try {
+        userDoc = await db.collection("user").findOne({ _id: new ObjectId(sessionDoc.userId) });
+      } catch {
+        userDoc = await db.collection("user").findOne({ _id: sessionDoc.userId } as any);
+      }
+      if (!userDoc) {
+        try {
+          userDoc = await db.collection("users").findOne({ _id: new ObjectId(sessionDoc.userId) });
+        } catch {
+          userDoc = await db.collection("users").findOne({ _id: sessionDoc.userId } as any);
+        }
+      }
+      if (userDoc) {
+        return {
+          id: userDoc._id.toString(),
+          email: userDoc.email,
+          role: userDoc.role || "user",
+          name: userDoc.name || "",
+        };
+      }
+    }
   }
+
   return null;
 }
 
@@ -43,31 +70,15 @@ async function canUserModifyReview(db: any, review: any, user: any) {
     if (userDoc && userDoc.role === "admin") return true;
   }
 
-  // 1. Author of review
+  // Review author (Verified Buyer)
   if (review.userEmail && review.userEmail.toLowerCase().trim() === userEmailLower) {
     return true;
   }
-
-  // 2. Artwork owner/creator
-  if (review.artworkId) {
-    const artOid = toOid(review.artworkId);
-    const artwork: any = await db.collection("artworks").findOne({
-      $or: [
-        ...(artOid ? [{ _id: artOid }] : []),
-        { _id: review.artworkId },
-        { id: review.artworkId },
-      ],
-    });
-
-    if (artwork) {
-      if (artwork.artistEmail && artwork.artistEmail.toLowerCase().trim() === userEmailLower) return true;
-      if (artwork.userEmail && artwork.userEmail.toLowerCase().trim() === userEmailLower) return true;
-      if (artwork.email && artwork.email.toLowerCase().trim() === userEmailLower) return true;
-      if (artwork.userId && artwork.userId.toString() === userIdStr) return true;
-      if (artwork.artistId && artwork.artistId.toString() === userIdStr) return true;
-    }
+  if (review.userId && userIdStr && review.userId.toString() === userIdStr) {
+    return true;
   }
 
+  // Artists/sellers are strictly prohibited from modifying buyer reviews
   return false;
 }
 
@@ -100,7 +111,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   try {
     const { id } = await params;
     const body = await req.json().catch(() => ({}));
-    const user = getUserFromRequest(req, body);
+    const user = await getUserFromRequest(req);
 
     if (!user || !user.email) {
       return NextResponse.json({ error: true, message: "Authentication required." }, { status: 401 });
@@ -158,7 +169,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const user = getUserFromRequest(req);
+    const user = await getUserFromRequest(req);
 
     if (!user || !user.email) {
       return NextResponse.json({ error: true, message: "Authentication required." }, { status: 401 });
