@@ -40,6 +40,25 @@ export const auth = betterAuth({
       },
     },
   },
+
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => {
+          // Strictly disallow public self-registration with admin or privileged roles
+          const assignedRole = typeof (user as any).role === "string" && (user as any).role.toLowerCase() === "artist"
+            ? "artist"
+            : "buyer";
+          return {
+            data: {
+              ...user,
+              role: assignedRole,
+            },
+          };
+        },
+      },
+    },
+  },
 });
 
 export default auth;

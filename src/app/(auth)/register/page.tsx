@@ -76,7 +76,7 @@ const RegisterForm = () => {
           email: formData.email,
           password: formData.password,
           name: formData.name,
-          role: formData.role, // Direct property transmission for accurate backend assignment
+          role: formData.role === "artist" ? "artist" : "buyer",
           callbackURL: redirectParam.startsWith("/") ? redirectParam : "/",
         },
         {
