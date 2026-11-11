@@ -73,6 +73,11 @@ export async function GET(req: Request) {
 
 export async function PUT(req: Request) {
   try {
+    const authCheck = await requireAdmin(req);
+    if (authCheck.error) {
+      return authCheck.response;
+    }
+
     const body = await req.json().catch(() => ({}));
     const { email, plan, action, status } = body;
 
