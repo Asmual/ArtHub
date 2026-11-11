@@ -87,6 +87,14 @@ export async function POST(req: Request) {
       );
     }
 
+    const availableStock = typeof artwork.quantity === "number" ? artwork.quantity : (artwork.isSold ? 0 : 1);
+    if (orderQty > availableStock) {
+      return NextResponse.json(
+        { success: false, message: `Only ${availableStock} item(s) available in stock.` },
+        { status: 400 }
+      );
+    }
+
     const artistEmail = (artwork.artistEmail || artwork.userEmail || "").trim().toLowerCase();
     if (userEmail.toLowerCase() === artistEmail) {
       return NextResponse.json(
@@ -112,7 +120,7 @@ export async function POST(req: Request) {
     ).replace(/\/$/, "");
 
     const productData: any = {
-      name: orderQty > 1 ? `${artwork.title || "Original Artwork"} (×${orderQty})` : (artwork.title || "Original Artwork"),
+      name: artwork.title || "Original Artwork",
       description: artwork.category ? `Category: ${artwork.category}` : "Original ArtHub Piece",
     };
 
@@ -120,13 +128,17 @@ export async function POST(req: Request) {
       productData.images = [artwork.image];
     }
 
-    const sessionAmount = Math.round(Number(price || artwork.price) * 100);
-    if (isNaN(sessionAmount) || sessionAmount <= 0) {
+    // Always fetch authentic price from database, strictly ignore untrusted client price
+    const officialPrice = Number(artwork.price);
+    if (isNaN(officialPrice) || officialPrice <= 0) {
       return NextResponse.json(
-        { success: false, message: "Invalid artwork price amount." },
+        { success: false, message: "Invalid artwork price amount in catalog." },
         { status: 400 }
       );
     }
+
+    const unitAmountCents = Math.round(officialPrice * 100);
+    const totalAmount = officialPrice * orderQty;
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
@@ -137,9 +149,9 @@ export async function POST(req: Request) {
           price_data: {
             currency: "usd",
             product_data: productData,
-            unit_amount: sessionAmount,
+            unit_amount: unitAmountCents,
           },
-          quantity: 1,
+          quantity: orderQty,
         },
       ],
       success_url: `${clientBaseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
@@ -151,7 +163,8 @@ export async function POST(req: Request) {
         buyerPhone: phone?.trim() || "",
         artworkTitle: artwork.title || "Original Artwork",
         artistEmail: artistEmail,
-        price: String(price || artwork.price),
+        price: String(totalAmount),
+        unitPrice: String(officialPrice),
         quantity: String(orderQty),
       },
     });
