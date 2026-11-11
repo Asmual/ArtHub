@@ -67,12 +67,18 @@ export default function CartDrawer() {
       }
       return;
     }
-    const firstItem = cartItems[0];
-    const qty = firstItem.quantity || 1;
-    const finalPrice = (firstItem.price * qty).toFixed(2);
+    const targetItem = cartItems[0];
+    const qty = targetItem.quantity || 1;
+    const finalPrice = (Number(targetItem.price) * qty).toFixed(2);
+    if (cartItems.length > 1) {
+      toast(`Checking out "${targetItem.title}". Artworks require individual authenticity escrow.`, {
+        icon: "🎨",
+        duration: 4000,
+      });
+    }
     setIsCartOpen(false);
     router.push(
-      `/checkout?id=${firstItem._id}&title=${encodeURIComponent(firstItem.title)}&price=${finalPrice}&quantity=${qty}`
+      `/checkout?id=${targetItem._id}&title=${encodeURIComponent(targetItem.title)}&price=${finalPrice}&quantity=${qty}`
     );
   };
 
@@ -242,7 +248,10 @@ export default function CartDrawer() {
               onClick={handleCheckoutAll}
               className="w-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
             >
-              Proceed to Checkout <ArrowRight size={14} />
+              {cartItems.length > 1
+                ? `Checkout First Artwork (${cartItems[0]?.title?.slice(0, 20)}...)`
+                : "Proceed to Checkout"}{" "}
+              <ArrowRight size={14} />
             </button>
 
             <div className="flex items-center justify-center gap-2 text-[10px] text-foreground/40">
