@@ -4,6 +4,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import NextLink from "next/link";
+import { motion } from "framer-motion";
 import Artcard from "@/components/artwork/Artcard";
 
 interface BrowseArtworksClientProps {
@@ -35,7 +36,7 @@ export default function BrowseArtworksClient({
 
   // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 9;
+  const itemsPerPage = 12;
 
   // Sync state if URL parameters change dynamically
   useEffect(() => {
@@ -314,7 +315,7 @@ export default function BrowseArtworksClient({
           <div className="col-span-1 lg:col-span-3 space-y-6">
             <div className="bg-transparent border border-slate-200 dark:border-neutral-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <span className="text-sm font-medium text-slate-700 dark:text-white/90">
-                Showing {filteredArtworks.length} of {initialArtworks.length}{" "}
+                Showing {displayedArtworks.length} of {filteredArtworks.length}{" "}
                 Artworks
               </span>
 
@@ -333,6 +334,8 @@ export default function BrowseArtworksClient({
                 >
                   <option value="newest">Newest Listed</option>
                   <option value="oldest">Oldest Listed</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
                 </select>
               </div>
             </div>
@@ -340,8 +343,15 @@ export default function BrowseArtworksClient({
             {/* Artworks Dynamic Responsive Grid */}
             {displayedArtworks.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 lg:gap-8">
-                {displayedArtworks.map((artwork) => (
-                  <Artcard key={artwork._id.toString()} artwork={artwork} />
+                {displayedArtworks.map((artwork, i) => (
+                  <motion.div
+                    key={artwork._id.toString()}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.32, delay: Math.min(i * 0.035, 0.25), ease: "easeOut" }}
+                  >
+                    <Artcard artwork={artwork} />
+                  </motion.div>
                 ))}
               </div>
             ) : (

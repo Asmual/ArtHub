@@ -59,7 +59,12 @@ export async function getAuthenticatedUser(req: NextRequest | Request): Promise<
     }
 
     if (sessionCookie) {
-      const sessionDoc: any = await db.collection("session").findOne({ token: sessionCookie });
+      const decodedCookie = decodeURIComponent(sessionCookie);
+      const baseToken = decodedCookie.split(".")[0];
+      const tokenCandidates = Array.from(new Set([sessionCookie, decodedCookie, baseToken].filter(Boolean)));
+      const sessionDoc: any = await db.collection("session").findOne({
+        token: { $in: tokenCandidates },
+      });
       if (sessionDoc && new Date(sessionDoc.expiresAt) > new Date()) {
         const userId = sessionDoc.userId;
         let userDoc: any = null;
@@ -113,7 +118,7 @@ export async function requireAdmin(
       ),
     };
   }
-  if (user.role !== "admin") {
+  if ((user.role || "user").toLowerCase() !== "admin") {
     return {
       error: true,
       response: NextResponse.json(

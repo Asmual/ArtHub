@@ -5,10 +5,40 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaTrashAlt, FaEdit, FaThLarge, FaSpinner, FaUpload, FaEye, FaPlus, FaMinus } from "react-icons/fa";
+import { Wand2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 import DashboardContentLoader from "@/components/dashboard/DashboardContentLoader";
 import { getAuthToken } from "@/lib/auth-utils";
+import { SafeImage } from "@/components/shared/SafeImage";
+
+const DEFAULT_TEMPLATES: Record<string, { title: string; description: string }> = {
+  painting: {
+    title: "Golden Horizon Canvas",
+    description:
+      "An original hand-painted artwork celebrating warm tones, rich texture, and expressive brushwork. Thoughtfully composed to bring depth, warmth, and timeless character to any modern living space or curated gallery wall.\n\nCreated with museum-grade pigments on stretched canvas and signed by the artist.",
+  },
+  "digital art": {
+    title: "Chromatic Dreams Edition",
+    description:
+      "A contemporary digital masterpiece blending vibrant color gradients, layered lighting, and futuristic composition. Designed with sharp detail to make a bold visual statement in homes, studios, or digital collections.\n\nDelivered as a high-resolution collector edition with verified authenticity.",
+  },
+  sculpture: {
+    title: "Sculpted Echoes Form",
+    description:
+      "A tactile sculptural work exploring balance, organic curves, and spatial harmony. Hand-finished to catch natural light from every angle, turning everyday interiors into inspiring gallery spaces.\n\nIndividually crafted and certified as an original artist edition.",
+  },
+  sketch: {
+    title: "Silent Lines Study",
+    description:
+      "An intimate monochrome sketch capturing raw emotion through delicate line work, shading, and minimalist restraint. Perfect for collectors who appreciate classic draftsmanship and understated elegance.\n\nHand-drawn on archival acid-free paper and signed by the artist.",
+  },
+  photography: {
+    title: "Fleeting Light Capture",
+    description:
+      "A fine-art photograph preserving a fleeting moment of natural light, contrast, and stillness. Framed with editorial precision to evoke calm reflection and visual storytelling.\n\nPrinted on premium archival photographic paper for lasting brilliance.",
+  },
+};
 
 export default function ManageArtworksPage() {
   const { data: session, isPending: authLoading } = authClient.useSession();
@@ -295,6 +325,18 @@ export default function ManageArtworksPage() {
     }
   };
 
+  const handleUseDefaultEditContent = () => {
+    if (!editArtwork) return;
+    const catKey = (editArtwork.category || "painting").trim().toLowerCase();
+    const template = DEFAULT_TEMPLATES[catKey] || DEFAULT_TEMPLATES.painting;
+    setEditArtwork((prev) => ({
+      ...prev,
+      title: template.title,
+      description: template.description,
+    }));
+    toast.success(`Default ${editArtwork.category || "Painting"} title & description filled.`);
+  };
+
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     if (!editArtwork || !user?.email) return;
@@ -414,7 +456,15 @@ export default function ManageArtworksPage() {
                     <tr key={art._id} className="hover:bg-(--hover-bg) transition-colors duration-150">
 
                       <td className="p-4 pl-6 flex items-center gap-3">
-                        <img src={art.image} alt={art.title} className="w-12 h-12 rounded-lg object-cover bg-(--hover-bg) border border-(--border-line)" />
+                        <div className="w-12 h-12 rounded-lg overflow-hidden bg-(--hover-bg) border border-(--border-line) shrink-0">
+                          <SafeImage
+                            src={art.image}
+                            alt={art.title}
+                            title={art.title}
+                            className="w-full h-full object-cover"
+                            fallbackClassName="p-0.5 text-[8px]"
+                          />
+                        </div>
                         <span className="font-bold text-(--text-main) truncate max-w-44">{art.title}</span>
                       </td>
 
@@ -567,7 +617,13 @@ export default function ManageArtworksPage() {
                 <div className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-(--background) border border-(--border-line) rounded-xl">
                   <div className="relative w-20 h-20 rounded-lg overflow-hidden border border-(--border-line) bg-(--hover-bg) flex items-center justify-center shrink-0">
                     {editArtwork.image ? (
-                      <img src={editArtwork.image} alt="Preview" className="w-full h-full object-cover" />
+                      <SafeImage
+                        src={editArtwork.image}
+                        alt={editArtwork.title || "Preview"}
+                        title={editArtwork.title}
+                        className="w-full h-full object-cover"
+                        fallbackClassName="p-1 text-[9px]"
+                      />
                     ) : (
                       <span className="text-[10px] text-(--text-muted) text-center px-1">No Image</span>
                     )}
@@ -600,7 +656,18 @@ export default function ManageArtworksPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase text-(--text-muted) mb-1">Description</label>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <label className="block text-[11px] font-bold uppercase text-(--text-muted)">Description</label>
+                  <button
+                    type="button"
+                    onClick={handleUseDefaultEditContent}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-(--hover-bg) hover:bg-[#df6742]/15 border border-(--border-line) hover:border-[#df6742]/40 text-[11px] font-semibold text-(--text-main) transition-all cursor-pointer active:scale-95"
+                    title="Fill default title and description based on category"
+                  >
+                    <Wand2 size={12} className="text-[#df6742]" />
+                    <span>Fill Default Title &amp; Description</span>
+                  </button>
+                </div>
                 <textarea
                   rows={3}
                   value={editArtwork.description || ""}

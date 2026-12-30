@@ -79,6 +79,47 @@ export default function AddArtPage() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  /**
+   * Populate default English title & description based on selected category
+   */
+  const DEFAULT_TEMPLATES = {
+    Painting: {
+      title: "Golden Horizon Canvas",
+      description:
+        "An original hand-painted artwork celebrating warm tones, rich texture, and expressive brushwork. Thoughtfully composed to bring depth, warmth, and timeless character to any modern living space or curated gallery wall.\n\nCreated with museum-grade pigments on stretched canvas and signed by the artist.",
+    },
+    "Digital Art": {
+      title: "Chromatic Dreams Edition",
+      description:
+        "A contemporary digital masterpiece blending vibrant color gradients, layered lighting, and futuristic composition. Designed with sharp detail to make a bold visual statement in homes, studios, or digital collections.\n\nDelivered as a high-resolution collector edition with verified authenticity.",
+    },
+    Sculpture: {
+      title: "Sculpted Echoes Form",
+      description:
+        "A tactile sculptural work exploring balance, organic curves, and spatial harmony. Hand-finished to catch natural light from every angle, turning everyday interiors into inspiring gallery spaces.\n\nIndividually crafted and certified as an original artist edition.",
+    },
+    Sketch: {
+      title: "Silent Lines Study",
+      description:
+        "An intimate monochrome sketch capturing raw emotion through delicate line work, shading, and minimalist restraint. Perfect for collectors who appreciate classic draftsmanship and understated elegance.\n\nHand-drawn on archival acid-free paper and signed by the artist.",
+    },
+    Photography: {
+      title: "Fleeting Light Capture",
+      description:
+        "A fine-art photograph preserving a fleeting moment of natural light, contrast, and stillness. Framed with editorial precision to evoke calm reflection and visual storytelling.\n\nPrinted on premium archival photographic paper for lasting brilliance.",
+    },
+  };
+
+  const handleUseDefaultContent = () => {
+    const template = DEFAULT_TEMPLATES[formData.category] || DEFAULT_TEMPLATES.Painting;
+    setFormData((prev) => ({
+      ...prev,
+      title: template.title,
+      description: template.description,
+    }));
+    toast.success(`Default ${formData.category} title & description filled.`);
+  };
+
 
   /**
    * Handle image file selection and upload to imgBB
@@ -611,7 +652,18 @@ export default function AddArtPage() {
 
           {/* Bottom Field: Description */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-text-muted">Artwork Description</label>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-text-muted">Artwork Description</label>
+              <button
+                type="button"
+                onClick={handleUseDefaultContent}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--hover-bg)] hover:bg-[#df6742]/15 border border-border-line hover:border-[#df6742]/40 text-xs font-semibold text-foreground transition-all cursor-pointer active:scale-95"
+                title="Fill default title and description based on selected category"
+              >
+                <Wand2 size={13} className="text-[#df6742]" />
+                <span>Fill Default Title &amp; Description</span>
+              </button>
+            </div>
             <textarea
               name="description" required rows={5} value={formData.description} onChange={handleChange}
               placeholder="Tell collectors about the inspiration, dynamic colors, or story behind this piece..."

@@ -11,6 +11,9 @@ import {
   CheckCircle2,
   User,
   Sparkles,
+  Copy,
+  Check,
+  CreditCard,
 } from "lucide-react";
 import Link from "next/link";
 import toast from "react-hot-toast";
@@ -30,6 +33,21 @@ function CheckoutContent() {
   const user = session?.user;
 
   const [isProcessing, setIsProcessing] = useState(false);
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  const TEST_CARD = {
+    number: "4242424242424242",
+    displayNumber: "4242 4242 4242 4242",
+    expiry: "12/28",
+    cvc: "424",
+  };
+
+  const copyTestValue = (value: string, field: string, label: string) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    toast.success(`${label} copied to clipboard.`);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
   // Validate parameters, check admin restrictions, and redirect if invalid
   useEffect(() => {
@@ -313,6 +331,45 @@ function CheckoutContent() {
               <div className="p-3 rounded-xl bg-[var(--hover-bg)] border border-[var(--border-line)] flex items-center gap-2.5 text-xs text-[var(--text-muted)]">
                 <Lock size={15} className="text-emerald-500 shrink-0" />
                 <span>256-bit encrypted checkout via Stripe.</span>
+              </div>
+
+              {/* Stripe Sandbox Test Card Quick Copy */}
+              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                    <CreditCard size={14} className="shrink-0" />
+                    <span>Stripe Test Card</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyTestValue(TEST_CARD.number, "number", "Test card number")}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 dark:text-amber-300 text-[11px] font-bold transition-colors cursor-pointer"
+                  >
+                    {copiedField === "number" ? <Check size={12} /> : <Copy size={12} />}
+                    <span>{copiedField === "number" ? "Copied" : "Copy Test Card"}</span>
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-main)]">
+                  <span>{TEST_CARD.displayNumber}</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => copyTestValue(TEST_CARD.expiry, "expiry", "Expiry date")}
+                      className="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border-line)] hover:border-amber-500/40 transition-colors cursor-pointer"
+                      title="Copy expiry date"
+                    >
+                      {copiedField === "expiry" ? "Copied" : TEST_CARD.expiry}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => copyTestValue(TEST_CARD.cvc, "cvc", "CVC")}
+                      className="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border-line)] hover:border-amber-500/40 transition-colors cursor-pointer"
+                      title="Copy CVC"
+                    >
+                      {copiedField === "cvc" ? "Copied" : `CVC ${TEST_CARD.cvc}`}
+                    </button>
+                  </div>
+                </div>
               </div>
 
               {/* Action Button */}

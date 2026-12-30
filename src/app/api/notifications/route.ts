@@ -16,14 +16,17 @@ export async function GET(req: Request) {
 
     const userEmail = user.email.toLowerCase();
     const userRole = (user.role || "user").toLowerCase();
+    const roleMatches =
+      userRole === "user" || userRole === "buyer"
+        ? ["user", "buyer", "all"]
+        : [userRole, "all"];
     const db = await getDB();
 
     const query: any = {
       $or: [
         { recipientEmail: userEmail },
         { recipientEmail: "all" },
-        { recipientRole: userRole },
-        { recipientRole: "all" },
+        { recipientRole: { $in: roleMatches } },
       ],
     };
 

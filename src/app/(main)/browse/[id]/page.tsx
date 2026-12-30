@@ -2,6 +2,10 @@ import { getDB } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import ArtworkDetailsClient from "@/components/artwork/ArtworkDetailsClient";
 
+function toPlainObject<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value));
+}
+
 export default async function ArtworkDetailsPage({ params }) {
   const { id } = await params;
  
@@ -118,15 +122,19 @@ export default async function ArtworkDetailsPage({ params }) {
             doc.status === "out_of_stock" ||
             (typeof doc.quantity === "number" && doc.quantity <= 0)
           );
-          return {
+          return toPlainObject({
             ...doc,
             _id: doc._id.toString(),
+            userId: doc.userId ? doc.userId.toString() : null,
+            artistId: doc.artistId ? doc.artistId.toString() : null,
+            buyerId: doc.buyerId ? doc.buyerId.toString() : null,
             isSold: isSoldDoc,
             status: isSoldDoc ? "sold" : (doc.status || "available"),
             quantity: typeof doc.quantity === "number" ? doc.quantity : (isSoldDoc ? 0 : 1),
+            soldAt: doc.soldAt ? new Date(doc.soldAt).toISOString() : null,
             createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : new Date().toISOString(),
             updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : new Date().toISOString(),
-          };
+          });
         });
       } catch (relatedErr) {
         console.warn("[DATABASE] Could not load related artworks:", relatedErr);
@@ -144,5 +152,10 @@ export default async function ArtworkDetailsPage({ params }) {
     );
   }
 
-  return <ArtworkDetailsClient artwork={artwork} relatedArtworks={relatedArtworks} />;
+  return (
+    <ArtworkDetailsClient
+      artwork={toPlainObject(artwork)}
+      relatedArtworks={toPlainObject(relatedArtworks)}
+    />
+  );
 }

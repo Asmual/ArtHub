@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
+import { motion } from "framer-motion";
 import Artcard from "@/components/artwork/Artcard";
 
 const ArtworkSkeleton = () => (
@@ -125,11 +126,16 @@ const FeaturedArtworks = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-4 gap-6 lg:gap-8">
             {loading
               ? Array.from({ length: 8 }).map((_, i) => <ArtworkSkeleton key={i} />)
-              : artworks.slice(0, 8).map((artwork) => (
-                  <Artcard
+              : artworks.slice(0, 8).map((artwork, i) => (
+                  <motion.div
                     key={artwork._id?.$oid || artwork._id?.toString() || artwork.id}
-                    artwork={artwork}
-                  />
+                    initial={{ opacity: 0, y: 22 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.38, delay: Math.min(i * 0.05, 0.3), ease: "easeOut" }}
+                  >
+                    <Artcard artwork={artwork} />
+                  </motion.div>
                 ))}
           </div>
         )}

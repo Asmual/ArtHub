@@ -3,7 +3,9 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { FaStar, FaSearch, FaSlidersH } from 'react-icons/fa';
+import { SafeAvatar } from '@/components/shared/SafeImage';
 
 const RANK_BADGE = {
   0: "bg-[#df6742] text-white",
@@ -135,9 +137,13 @@ export default function AllArtists({ artists = [], loading = false }) {
             const salesCount = getSalesCount(artist);
 
             return (
-              <div
+              <motion.div
                 key={artistId}
-                className="group bg-white dark:bg-[#243239] border border-slate-200 dark:border-white/8 rounded-xl p-4 sm:p-5 shadow-xs transition-all duration-300 hover:border-[#df6742]/40 hover:-translate-y-0.5 flex flex-col items-center text-center relative"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.3), ease: "easeOut" }}
+                className="group bg-white dark:bg-[#243239] border border-slate-200 dark:border-white/8 rounded-xl p-4 sm:p-5 shadow-xs transition-all duration-300 hover:border-[#df6742]/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#df6742]/10 flex flex-col items-center text-center relative"
               >
                 {i < 3 && (
                   <div className={`absolute top-3.5 left-3.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold z-10 ${RANK_BADGE[i]}`}>
@@ -151,17 +157,14 @@ export default function AllArtists({ artists = [], loading = false }) {
                 </div>
 
                 <div className="relative mb-3 mt-1">
-                  {dynamicImage ? (
-                    <img
-                      src={dynamicImage}
-                      alt={artist.name || "Artist Profile"}
-                      className="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-[#2f3f48] ring-2 ring-[#df6742]/20 group-hover:ring-[#df6742]/50 transition-all duration-300"
-                    />
-                  ) : (
-                    <div className={`w-14 h-14 rounded-full bg-linear-to-br border-2 border-white dark:border-[#2f3f48] ring-2 ring-[#df6742]/20 group-hover:ring-[#df6742]/50 flex items-center justify-center text-white text-base font-bold transition-all duration-300 ${gradient}`}>
-                      {getInitials(artist.name)}
-                    </div>
-                  )}
+                  <SafeAvatar
+                    src={dynamicImage}
+                    name={artist.name || "Artist"}
+                    className="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-[#2f3f48] ring-2 ring-[#df6742]/20 group-hover:ring-[#df6742]/50 transition-all duration-300"
+                    fallbackClassName="w-14 h-14 rounded-full border-2 border-white dark:border-[#2f3f48] ring-2 ring-[#df6742]/20 group-hover:ring-[#df6742]/50 transition-all duration-300"
+                    textClassName="text-lg font-bold"
+                    gradientClassName={gradient}
+                  />
                   <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border border-white dark:border-[#243239]" />
                 </div>
 
@@ -190,7 +193,7 @@ export default function AllArtists({ artists = [], loading = false }) {
                 >
                   View Profile
                 </Link>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -8,6 +8,7 @@ import { useCart } from "@/context/CartContext";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 import { Heart, ShoppingBag, Check, ArrowRight, Eye } from "lucide-react";
+import { SafeImage } from "@/components/shared/SafeImage";
 
 export default function Artcard({ artwork }) {
   const router = useRouter();
@@ -94,9 +95,10 @@ export default function Artcard({ artwork }) {
       {/* Artwork Image Container */}
       <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100 dark:bg-black/30">
         <NextLink href={`/browse/${artId}`} className="block w-full h-full">
-          <img
-            src={artwork.image || artwork.imageUrl || "/placeholder-art.jpg"}
+          <SafeImage
+            src={artwork.image || artwork.imageUrl}
             alt={artwork.title || "Artwork"}
+            title={artwork.title}
             className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
           />
         </NextLink>
