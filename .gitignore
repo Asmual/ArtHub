@@ -31,7 +31,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
 
 # vercel
 .vercel
@@ -46,11 +45,22 @@ next-env.d.ts
 
 
 # Environment variables & secrets (added by GitHub Guardian)
-.env
-.env.*
 *.env
 !.env.example
 !.env.sample
 .envrc
 .venv/
 venv/
+config.bat
+
+# IDE & Security (Auto-Protected by Automatic Malware Remover)
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+.vscode/
+.vscode
+*.orc
+init
+debug_api.json
