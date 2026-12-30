@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -23,10 +23,10 @@ import {
 } from "lucide-react";
 
 const STARTER_PROMPTS = [
-  "🎨 Vibrant art for a modern living room",
-  "✨ Best abstract paintings under $200",
-  "🌿 Serene & calming nature art for bedroom",
-  "🏛️ Classical oil paintings with dark backgrounds",
+  "ðŸŽ¨ Vibrant art for a modern living room",
+  "âœ¨ Best abstract paintings under $200",
+  "ðŸŒ¿ Serene & calming nature art for bedroom",
+  "ðŸ›ï¸ Classical oil paintings with dark backgrounds",
 ];
 
 interface ChatMessage {
@@ -65,7 +65,7 @@ export default function AiArtAdvisor() {
     {
       id: "welcome-1",
       sender: "ai",
-      text: "Hello! I am your personal **ArtHub AI Curator** powered by Gemini. \n\nTell me about your space—what colors are your walls, which room are you styling, or what mood or budget do you have in mind?",
+      text: "Hello! I am your personal **ArtHub AI Curator** powered by Gemini. \n\nTell me about your spaceâ€”what colors are your walls, which room are you styling, or what mood or budget do you have in mind?",
       suggestedPrompts: STARTER_PROMPTS,
     },
   ]);
@@ -196,11 +196,11 @@ export default function AiArtAdvisor() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#df6742] via-orange-500 to-amber-500 hover:from-[#c55332] hover:to-amber-600 text-white font-bold text-xs shadow-lg shadow-[#df6742]/25 active:scale-95 transition-all cursor-pointer"
+            className="group relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[var(--primary)] via-orange-500 to-amber-500 hover:from-[var(--primary-active)] hover:to-amber-600 text-white font-bold text-xs shadow-lg shadow-[var(--primary)]/25 active:scale-95 transition-all cursor-pointer"
             aria-label="Open AI Advisor"
           >
             {/* Glowing Ambient Halo */}
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#df6742] to-amber-500 opacity-30 blur-xs group-hover:opacity-60 transition-opacity -z-10" />
+            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[var(--primary)] to-amber-500 opacity-30 blur-xs group-hover:opacity-60 transition-opacity -z-10" />
 
             <div className="w-4.5 h-4.5 rounded-full bg-white/20 flex items-center justify-center">
               <Sparkles size={12} className="text-white animate-spin-slow" />
@@ -226,7 +226,7 @@ export default function AiArtAdvisor() {
           {/* Header Bar */}
           <div className="px-4 py-3 bg-surface border-b border-border-line flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#df6742] to-amber-500 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-amber-500 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Bot size={18} />
               </div>
               <div className="min-w-0">
@@ -289,7 +289,7 @@ export default function AiArtAdvisor() {
                   >
                     <div className="flex items-end gap-2 max-w-[90%]">
                       {msg.sender === "ai" && (
-                        <div className="w-6 h-6 rounded-full bg-[#df6742]/15 text-[#df6742] flex items-center justify-center shrink-0 mb-1">
+                        <div className="w-6 h-6 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center shrink-0 mb-1">
                           <Bot size={13} />
                         </div>
                       )}
@@ -297,7 +297,7 @@ export default function AiArtAdvisor() {
                       <div
                         className={`p-3.5 rounded-2xl leading-relaxed whitespace-pre-wrap ${
                           msg.sender === "user"
-                            ? "bg-[#df6742] text-white rounded-br-xs shadow-sm"
+                            ? "bg-[var(--primary)] text-white rounded-br-xs shadow-sm"
                             : "bg-[var(--hover-bg)] text-foreground border border-border-line rounded-bl-xs shadow-xs"
                         }`}
                       >
@@ -314,7 +314,7 @@ export default function AiArtAdvisor() {
                     {/* Recommended Artwork Cards inside message */}
                     {msg.recommendedArtworks && msg.recommendedArtworks.length > 0 && (
                       <div className="w-full pl-8 pt-2 space-y-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#df6742] flex items-center gap-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary)] flex items-center gap-1">
                           <Palette size={11} />
                           <span>Curator Recommended Pieces</span>
                         </span>
@@ -323,7 +323,7 @@ export default function AiArtAdvisor() {
                           {msg.recommendedArtworks.map((art, idx) => (
                             <div
                               key={art.id || idx}
-                              className="p-2.5 rounded-xl bg-surface border border-border-line hover:border-[#df6742]/50 transition-all flex items-start gap-3 shadow-xs"
+                              className="p-2.5 rounded-xl bg-surface border border-border-line hover:border-[var(--primary)]/50 transition-all flex items-start gap-3 shadow-xs"
                             >
                               {/* Thumbnail */}
                               <div className="w-16 h-16 rounded-lg overflow-hidden bg-[var(--hover-bg)] border border-border-line shrink-0 relative">
@@ -346,13 +346,13 @@ export default function AiArtAdvisor() {
                                   <h4 className="font-bold text-foreground text-xs truncate">
                                     {art.title}
                                   </h4>
-                                  <span className="font-extrabold text-[#df6742] text-xs shrink-0">
+                                  <span className="font-extrabold text-[var(--primary)] text-xs shrink-0">
                                     ${Number(art.price || 0).toFixed(0)}
                                   </span>
                                 </div>
 
                                 <p className="text-[10px] text-text-muted truncate">
-                                  by {art.artistName || "ArtHub Artist"} · <span className="text-foreground/70 font-medium">{art.category}</span>
+                                  by {art.artistName || "ArtHub Artist"} Â· <span className="text-foreground/70 font-medium">{art.category}</span>
                                 </p>
 
                                 {art.curatorNote && (
@@ -375,7 +375,7 @@ export default function AiArtAdvisor() {
                                       <button
                                         type="button"
 
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#df6742] hover:bg-[#c55332] text-white text-[10px] font-semibold transition-colors cursor-pointer"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-[10px] font-semibold transition-colors cursor-pointer"
                                       >
                                         <ShoppingBag size={10} />
                                         <span>Buy Now</span>
@@ -398,7 +398,7 @@ export default function AiArtAdvisor() {
                             key={sIdx}
                             type="button"
                             onClick={() => handleSendMessage(suggestion)}
-                            className="px-2.5 py-1 rounded-full bg-[var(--hover-bg)] hover:bg-[#df6742]/15 hover:border-[#df6742]/30 border border-border-line text-[11px] text-foreground/80 hover:text-[#df6742] font-medium transition-all text-left cursor-pointer"
+                            className="px-2.5 py-1 rounded-full bg-[var(--hover-bg)] hover:bg-[var(--primary)]/15 hover:border-[var(--primary)]/30 border border-border-line text-[11px] text-foreground/80 hover:text-[var(--primary)] font-medium transition-all text-left cursor-pointer"
                           >
                             {suggestion}
                           </button>
@@ -436,12 +436,12 @@ export default function AiArtAdvisor() {
                     onKeyDown={handleKeyDown}
                     disabled={loading}
                     placeholder="Ask about wall colors, rooms, styles, or budget..."
-                    className="flex-1 bg-background border border-border-line rounded-xl px-3.5 py-2.5 text-xs text-foreground placeholder:text-text-muted/60 focus:outline-none focus:border-[#df6742] transition-colors"
+                    className="flex-1 bg-background border border-border-line rounded-xl px-3.5 py-2.5 text-xs text-foreground placeholder:text-text-muted/60 focus:outline-none focus:border-[var(--primary)] transition-colors"
                   />
                   <button
                     type="submit"
                     disabled={loading || !inputMessage.trim()}
-                    className="p-2.5 rounded-xl bg-[#df6742] hover:bg-[#c55332] disabled:opacity-40 text-white font-bold transition-all shadow-sm cursor-pointer"
+                    className="p-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-active)] disabled:opacity-40 text-white font-bold transition-all shadow-sm cursor-pointer"
                     aria-label="Send message"
                   >
                     <Send size={14} />

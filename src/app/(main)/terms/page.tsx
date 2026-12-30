@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Scale, CheckCircle2, AlertCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -16,7 +16,7 @@ export default function TermsOfServicePage() {
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto max-w-4xl space-y-10">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 text-[#df6742] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 text-[var(--primary)] text-xs font-bold uppercase tracking-wider">
             <Scale size={14} />
             <span>Community Agreement</span>
           </div>
@@ -36,7 +36,7 @@ export default function TermsOfServicePage() {
           {/* Section 1 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <Sparkles size={18} className="text-[#df6742]" />
+              <Sparkles size={18} className="text-[var(--primary)]" />
               <span>1. Marketplace Purpose &amp; Membership</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -47,7 +47,7 @@ export default function TermsOfServicePage() {
           {/* Section 2 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-[#df6742]" />
+              <CheckCircle2 size={18} className="text-[var(--primary)]" />
               <span>2. Creator Commitments &amp; Authenticity</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -58,7 +58,7 @@ export default function TermsOfServicePage() {
           {/* Section 3 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <Scale size={18} className="text-[#df6742]" />
+              <Scale size={18} className="text-[var(--primary)]" />
               <span>3. Payments, Subscriptions &amp; Platform Fees</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -69,7 +69,7 @@ export default function TermsOfServicePage() {
           {/* Section 4 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <AlertCircle size={18} className="text-[#df6742]" />
+              <AlertCircle size={18} className="text-[var(--primary)]" />
               <span>4. Disallowed Content &amp; Account Suspension</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -82,7 +82,7 @@ export default function TermsOfServicePage() {
         <div className="text-center pt-4">
           <p className="text-xs text-[var(--text-muted)]">
             Have questions regarding our terms?{" "}
-            <Link href="/contact" className="text-[#df6742] hover:underline font-semibold">
+            <Link href="/contact" className="text-[var(--primary)] hover:underline font-semibold">
               Get in touch with support
             </Link>
             .

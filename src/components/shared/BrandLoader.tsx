@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { OrbitProgress } from "react-loading-indicators";
@@ -16,10 +16,10 @@ export default function BrandLoader({
     <div className="flex flex-col items-center justify-center gap-3 select-none">
       <OrbitProgress
         variant="spokes"
-        color="#ff9003"
+        color="var(--accent-light)"
         size={size === "lg" ? "medium" : "small"}
         text=""
-        textColor="#ff9600"
+        textColor="var(--primary)"
       />
       {text && (
         <p className="text-xs font-semibold text-slate-500 dark:text-neutral-400 tracking-wide">
@@ -31,7 +31,7 @@ export default function BrandLoader({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-[#2f3f48]/95 backdrop-blur-md transition-all">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/90 dark:bg-[var(--bg)]/95 backdrop-blur-md transition-all">
         {content}
       </div>
     );

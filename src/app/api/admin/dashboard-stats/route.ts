@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/api-guard";
+import { getScopeFilter } from "@/lib/demo-config";
 
 export const dynamic = "force-dynamic";
 
@@ -12,14 +13,16 @@ export async function GET(req) {
     }
 
     const db = await getDB();
+    const scope = getScopeFilter(authCheck.user);
 
     const [totalUsers, verifiedArtworks, transactionsCount, revenueResult, recentSales] = await Promise.all([
-      db.collection("user").countDocuments().catch(() => 0),
-      db.collection("artworks").countDocuments().catch(() => 0),
-      db.collection("orders").countDocuments().catch(() => 0),
+      db.collection("user").countDocuments(scope).catch(() => 0),
+      db.collection("artworks").countDocuments(scope).catch(() => 0),
+      db.collection("orders").countDocuments(scope).catch(() => 0),
       db
         .collection("orders")
         .aggregate([
+          { $match: scope },
           {
             $group: {
               _id: null,
@@ -31,7 +34,7 @@ export async function GET(req) {
         .catch(() => []),
       db
         .collection("orders")
-        .find({})
+        .find(scope)
         .sort({ date: -1, createdAt: -1 })
         .limit(5)
         .toArray()

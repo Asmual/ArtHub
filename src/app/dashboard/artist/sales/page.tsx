@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/set-state-in-effect */
+﻿/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -103,14 +103,14 @@ export default function SalesPage() {
        
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FaChartLine className="text-[#df6742] text-xl" /> Sales &amp; Revenue Reports
+            <FaChartLine className="text-[var(--primary)] text-xl" /> Sales &amp; Revenue Reports
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-1">Review ledger transactions generated dynamically from safe checkout operations.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-[var(--surface)] border border-[var(--border-line)] rounded-2xl p-5 flex items-center gap-4 shadow-md">
-            <div className="w-12 h-12 rounded-xl bg-[#df6742]/10 flex items-center justify-center text-[#df6742]">
+            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)]">
               <FaDollarSign className="text-xl" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export default function SalesPage() {
             {salesHistory.map((invoice) => (
               <div
                 key={invoice._id}
-                className="bg-[var(--background)] border border-[var(--border-line)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#df6742]/30 transition-all duration-200"
+                className="bg-[var(--background)] border border-[var(--border-line)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--primary)]/30 transition-all duration-200"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-semibold uppercase tracking-wide">

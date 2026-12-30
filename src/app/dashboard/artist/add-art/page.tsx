@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import NextLink from "next/link";
@@ -225,7 +225,7 @@ export default function AddArtPage() {
           suggestedPrice: 185,
           quantity: 10,
           tags: ["Original Artwork", "Canvas Art", "Fine Art", "Vibrant Palette", "Modern Decor"],
-          dominantColors: ["#df6742", "#eab308", "#1d9bf0", "#1e293b", "#f59e0b"],
+          dominantColors: ["var(--primary)", "#eab308", "#1d9bf0", "#1e293b", "#f59e0b"],
         };
       }
 
@@ -402,7 +402,7 @@ export default function AddArtPage() {
         {/* Header Block */}
         <div className="mb-6 border-b border-border-line pb-6">
           <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <FaPaintBrush className="text-[#df6742]" /> Upload<span className="text-[#df6742]">New Artwork</span>
+            <FaPaintBrush className="text-[var(--primary)]" /> Upload<span className="text-[var(--primary)]">New Artwork</span>
           </h1>
           <p className="text-xs text-text-muted mt-1">Fill in the details below to exhibit and showcase your dynamic artwork portfolio.</p>
         </div>
@@ -458,7 +458,7 @@ export default function AddArtPage() {
               <input
                 type="text" name="title" required value={formData.title} onChange={handleChange}
                 placeholder="e.g., The Golden Harvest"
-                className="bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#df6742] transition-all duration-200"
+                className="bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] transition-all duration-200"
               />
             </div>
 
@@ -468,7 +468,7 @@ export default function AddArtPage() {
               <input
                 type="text" name="artistName" value={currentArtistName} onChange={handleChange}
                 placeholder={user?.name || "Artist Name"}
-                className="bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#df6742] transition-all duration-200"
+                className="bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] transition-all duration-200"
               />
             </div>
 
@@ -478,7 +478,7 @@ export default function AddArtPage() {
               <div className="relative">
                 <select
                   name="category" value={formData.category} onChange={handleChange}
-                  className="w-full bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#df6742] appearance-none cursor-pointer"
+                  className="w-full bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] appearance-none cursor-pointer"
                 >
                   <option value="Painting">Painting</option>
                   <option value="Digital Art">Digital Art</option>
@@ -497,7 +497,7 @@ export default function AddArtPage() {
                 <input
                   type="number" name="price" required min="1" value={formData.price} onChange={handleChange}
                   placeholder="180"
-                  className="w-full bg-background border border-border-line text-foreground rounded-xl pl-9 pr-4 py-3 text-sm focus:outline-none focus:border-[#df6742] transition-all duration-200"
+                  className="w-full bg-background border border-border-line text-foreground rounded-xl pl-9 pr-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] transition-all duration-200"
                 />
                 <FaDollarSign className="absolute left-3.5 top-4 text-xs text-text-subtle" />
               </div>
@@ -509,7 +509,7 @@ export default function AddArtPage() {
               <input
                 type="number" name="quantity" required min="10" value={formData.quantity} onChange={handleChange}
                 placeholder="10"
-                className="w-full bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#df6742] transition-all duration-200 font-semibold"
+                className="w-full bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] transition-all duration-200 font-semibold"
               />
             </div>
           </div>
@@ -522,7 +522,7 @@ export default function AddArtPage() {
                 type="button"
                 onClick={handleAutoFillWithAi}
                 disabled={analyzingWithAi || uploadingImage || !imageUrl}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-[#df6742] to-amber-600 hover:from-[#c55332] hover:to-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-[var(--primary)] to-amber-600 hover:from-[var(--primary-active)] hover:to-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95"
                 title={!imageUrl ? "Upload an image first to auto-generate details with AI" : "Auto-fill artwork details with AI"}
               >
                 {analyzingWithAi ? (
@@ -533,7 +533,7 @@ export default function AddArtPage() {
                 ) : (
                   <>
                     <Sparkles size={13} />
-                    <span>✨ Auto Generate</span>
+                    <span>âœ¨ Auto Generate</span>
                   </>
                 )}
               </button>
@@ -556,14 +556,14 @@ export default function AddArtPage() {
                   bg-background border-2 border-dashed border-border-line
                   rounded-xl px-4 h-11.5 text-sm
                   transition-all duration-200
-                  cursor-pointer hover:border-[#df6742]
+                  cursor-pointer hover:border-[var(--primary)]
                   ${uploadingImage ? 'opacity-50 cursor-not-allowed' : ''}
-                  ${imagePreview ? 'border-[#df6742] bg-[#df6742]/5' : ''}
+                  ${imagePreview ? 'border-[var(--primary)] bg-[var(--primary)]/5' : ''}
                 `}
               >
                 {uploadingImage ? (
                   <div className="flex items-center gap-3">
-                    <FaSpinner className="text-lg text-[#df6742] animate-spin" />
+                    <FaSpinner className="text-lg text-[var(--primary)] animate-spin" />
                     <span className="text-text-muted text-xs">Uploading...</span>
                   </div>
                 ) : imagePreview ? (
@@ -577,7 +577,7 @@ export default function AddArtPage() {
                             className="object-cover"
                           />
                         </div>
-                        <span className="text-xs text-[#df6742] font-medium truncate max-w-50">✓ Image ready</span>
+                        <span className="text-xs text-[var(--primary)] font-medium truncate max-w-50">âœ“ Image ready</span>
                     </div>
                     <button
                       type="button"
@@ -605,7 +605,7 @@ export default function AddArtPage() {
               <div className="mt-2 p-4 rounded-xl bg-[var(--hover-bg)] border border-border-line space-y-3 animate-fadeIn">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-line pb-2.5">
                   <span className="text-xs font-bold text-foreground flex items-center gap-1.5 uppercase tracking-wider">
-                    <Sparkles size={13} className="text-[#df6742]" />
+                    <Sparkles size={13} className="text-[var(--primary)]" />
                     <span>Gemini AI Visual Insights</span>
                   </span>
                   {aiGeneratedData.suggestedPrice && (
@@ -639,7 +639,7 @@ export default function AddArtPage() {
                     {aiGeneratedData.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-md bg-[#df6742]/10 border border-[#df6742]/20 text-[#df6742] text-[10px] font-semibold"
+                        className="px-2 py-0.5 rounded-md bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-[10px] font-semibold"
                       >
                         #{tag}
                       </span>
@@ -657,17 +657,17 @@ export default function AddArtPage() {
               <button
                 type="button"
                 onClick={handleUseDefaultContent}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--hover-bg)] hover:bg-[#df6742]/15 border border-border-line hover:border-[#df6742]/40 text-xs font-semibold text-foreground transition-all cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--hover-bg)] hover:bg-[var(--primary)]/15 border border-border-line hover:border-[var(--primary)]/40 text-xs font-semibold text-foreground transition-all cursor-pointer active:scale-95"
                 title="Fill default title and description based on selected category"
               >
-                <Wand2 size={13} className="text-[#df6742]" />
+                <Wand2 size={13} className="text-[var(--primary)]" />
                 <span>Fill Default Title &amp; Description</span>
               </button>
             </div>
             <textarea
               name="description" required rows={5} value={formData.description} onChange={handleChange}
               placeholder="Tell collectors about the inspiration, dynamic colors, or story behind this piece..."
-              className="bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#df6742] transition-all duration-200 resize-none"
+              className="bg-background border border-border-line text-foreground rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--primary)] transition-all duration-200 resize-none"
             />
           </div>
 
@@ -677,8 +677,8 @@ export default function AddArtPage() {
               type="submit"
               className={`
                 w-full py-4 text-xs font-bold tracking-wider
-                bg-[#df6742] text-white hover:bg-[#ca5633]
-                rounded-xl shadow-lg shadow-[#df6742]/10
+                bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)]
+                rounded-xl shadow-lg shadow-[var(--primary)]/10
                 transition-all duration-200 uppercase
                 flex items-center justify-center gap-2
               `}

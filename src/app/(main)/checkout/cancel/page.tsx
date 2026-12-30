@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -42,14 +42,14 @@ function CancelContent() {
           {artworkId ? (
             <Link
               href={`/browse/${artworkId}`}
-              className="w-full bg-[#df6742] hover:bg-[#c55332] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#df6742]/10"
+              className="w-full bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[var(--primary)]/10"
             >
               <ArrowLeft className="w-4 h-4" /> Return to Artwork
             </Link>
           ) : (
             <Link
               href="/browse"
-              className="w-full bg-[#df6742] hover:bg-[#c55332] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#df6742]/10"
+              className="w-full bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[var(--primary)]/10"
             >
               <ShoppingBag className="w-4 h-4" /> Browse Artworks
             </Link>

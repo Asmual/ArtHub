@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import NextLink from "next/link";
@@ -23,7 +23,7 @@ const Footer = () => {
 
   return (
     <footer
-      className="bg-surface text-foreground border-t border-border-line"
+      className="bg-[var(--bg-deep)] text-[var(--text)] border-t border-[var(--border)]"
       style={{ fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif" }}
     >
       {/* Main Footer Content Grid */}
@@ -37,10 +37,10 @@ const Footer = () => {
                 alt="ArtHub Logo"
                 width={36}
                 height={36}
-                className="object-contain border-2 border-[#df6742] dark:border-[#df6742] rounded-full shadow-md"
+                className="object-contain border-2 border-[var(--primary)] dark:border-[var(--primary)] rounded-full shadow-md"
               />
               <span className="text-xl font-black tracking-tight text-slate-700 dark:text-white">
-                Art<span className="text-[#df6742]">Hub</span>
+                Art<span className="text-[var(--primary)]">Hub</span>
               </span>
             </NextLink>
             <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed">
@@ -55,7 +55,7 @@ const Footer = () => {
                 href="https://www.facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-white/60 hover:text-[#df6742] transition-colors p-1"
+                className="text-slate-500 dark:text-white/60 hover:text-[var(--primary)] transition-colors p-1"
                 aria-label="Facebook"
               >
                 <FaFacebookF className="w-5 h-5" />
@@ -64,7 +64,7 @@ const Footer = () => {
                 href="https://www.twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-white/60 hover:text-[#df6742] transition-colors p-1"
+                className="text-slate-500 dark:text-white/60 hover:text-[var(--primary)] transition-colors p-1"
                 aria-label="Twitter"
               >
                 <FaTwitter className="w-5 h-5" />
@@ -73,7 +73,7 @@ const Footer = () => {
                 href="https://www.instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-white/60 hover:text-[#df6742] transition-colors p-1"
+                className="text-slate-500 dark:text-white/60 hover:text-[var(--primary)] transition-colors p-1"
                 aria-label="Instagram"
               >
                 <FaInstagram className="w-5 h-5" />
@@ -83,14 +83,14 @@ const Footer = () => {
 
           {/* Column 2: Quick Navigation Links */}
           <div className="space-y-4 md:pl-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#df6742]">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--primary)]">
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <NextLink
                   href="/"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   Home
                 </NextLink>
@@ -98,7 +98,7 @@ const Footer = () => {
               <li>
                 <NextLink
                   href="/browse"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   Browse Artworks
                 </NextLink>
@@ -106,7 +106,7 @@ const Footer = () => {
               <li>
                 <NextLink
                   href="/all-artists"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   All Artists
                 </NextLink>
@@ -114,7 +114,7 @@ const Footer = () => {
               <li>
                 <NextLink
                   href="/about-us"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   About Us
                 </NextLink>
@@ -124,14 +124,14 @@ const Footer = () => {
 
           {/* Column 3: Legal & Support Links */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#df6742]">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--primary)]">
               Support & Legal
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <NextLink
                   href="/contact"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   Contact Support
                 </NextLink>
@@ -139,7 +139,7 @@ const Footer = () => {
               <li>
                 <NextLink
                   href="/privacy"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </NextLink>
@@ -147,7 +147,7 @@ const Footer = () => {
               <li>
                 <NextLink
                   href="/terms"
-                  className="text-slate-600 dark:text-white/70 hover:text-[#df6742] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
                 >
                   Terms of Service
                 </NextLink>
@@ -157,7 +157,7 @@ const Footer = () => {
 
           {/* Column 4: Newsletter Subscription */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#df6742]">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--primary)]">
               Stay Updated
             </h3>
             <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed">
@@ -174,12 +174,12 @@ const Footer = () => {
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter email"
                 aria-label="Email address for newsletter"
-                className="w-full px-4 py-2 bg-[var(--hover-bg)] border border-border-line rounded-xl text-sm text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-[var(--brand)] transition-colors"
+                className="w-full px-4 py-2 bg-[var(--surface-2)] border border-[var(--border)] rounded-full text-sm text-[var(--text)] placeholder:text-[var(--text-disabled)] focus:outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary-soft)] transition-colors"
                 required
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white text-sm font-bold rounded-xl transition-all active:scale-95 whitespace-nowrap cursor-pointer"
+                className="btn-primary-gradient px-5 py-2 text-sm whitespace-nowrap cursor-pointer"
               >
                 Subscribe
               </button>
@@ -189,7 +189,7 @@ const Footer = () => {
 
         {/* Bottom Bar Segment */}
         <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-white/70 font-medium">
-          <p>© {currentYear} ArtHub Gallery. All rights reserved.</p>
+          <p>Â© {currentYear} ArtHub Gallery. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Designed with passion for artists worldwide.
           </p>

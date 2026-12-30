@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -111,7 +111,7 @@ export default function SpecialOffersSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 bg-[var(--brand)]/10 text-[var(--brand)] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={13} />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)]" />
               <span>Collector Specials & Promotions</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -134,7 +134,7 @@ export default function SpecialOffersSection() {
         {/* 2 Promo Banners (Exactly matching the reference image layout) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Banner 1: Exclusive Offer For You! (15% OFF) */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50/90 via-purple-50/50 to-pink-50/30 dark:from-[#1e232e] dark:via-[#1c2227] dark:to-[#171c20] border border-indigo-100/80 dark:border-white/10 p-6 sm:p-8 flex items-center justify-between shadow-sm hover:shadow-md transition-all">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50/90 via-purple-50/50 to-pink-50/30 dark:from-[#1e232e] dark:via-[#1c2227] dark:to-[var(--bg-deep)] border border-indigo-100/80 dark:border-white/10 p-6 sm:p-8 flex items-center justify-between shadow-sm hover:shadow-md transition-all">
             {/* Left Content */}
             <div className="space-y-3 max-w-[65%] z-10">
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
@@ -183,7 +183,7 @@ export default function SpecialOffersSection() {
                 className="w-full h-full drop-shadow-xl relative z-10 animate-subtle-float"
               >
                 {/* Floating Confetti particles */}
-                <circle cx="20" cy="30" r="3" fill="#df6742" opacity="0.8" />
+                <circle cx="20" cy="30" r="3" fill="var(--primary)" opacity="0.8" />
                 <rect x="95" y="25" width="5" height="5" rx="1" fill="#818cf8" transform="rotate(25 95 25)" />
                 <circle cx="100" cy="65" r="2.5" fill="#f59e0b" />
                 <rect x="25" y="80" width="4" height="4" rx="1" fill="#ec4899" transform="rotate(45 25 80)" />
@@ -217,7 +217,7 @@ export default function SpecialOffersSection() {
           </div>
 
           {/* Banner 2: Deal Of The Day (Live Countdown Timer) */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-50/90 via-orange-50/40 to-amber-50/30 dark:from-[#2a1d1d] dark:via-[#1c2227] dark:to-[#171c20] border border-rose-100/80 dark:border-white/10 p-6 sm:p-8 flex items-center justify-between shadow-sm hover:shadow-md transition-all">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-50/90 via-orange-50/40 to-amber-50/30 dark:from-[#2a1d1d] dark:via-[#1c2227] dark:to-[var(--bg-deep)] border border-rose-100/80 dark:border-white/10 p-6 sm:p-8 flex items-center justify-between shadow-sm hover:shadow-md transition-all">
             {/* Left Content */}
             <div className="space-y-3 max-w-[65%] z-10">
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand)] block">
@@ -337,7 +337,7 @@ export default function SpecialOffersSection() {
             {offerArtworks.map((item) => (
               <div
                 key={item._id}
-                className="group relative bg-white dark:bg-[#1e262b] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 hover:border-[var(--brand)]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="group relative bg-white dark:bg-[var(--bg-deep)] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 hover:border-[var(--brand)]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 {/* Image Container with Discount Badge */}
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100 dark:bg-black/30">

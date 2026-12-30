@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -91,7 +91,7 @@ export default function AdminTransactionsPage() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FaExchangeAlt className="text-[#df6742] text-xl" /> Transaction Ledger
+            <FaExchangeAlt className="text-[var(--primary)] text-xl" /> Transaction Ledger
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-1">
             Monitor all platform payments and Stripe checkout records.
@@ -124,14 +124,14 @@ export default function AdminTransactionsPage() {
               placeholder="Search email, transaction ID, title..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[var(--background)] border border-[var(--border-line)] rounded-xl pl-9 pr-4 py-2.5 text-xs focus:outline-none focus:border-[#df6742]/60 transition-all text-[var(--text-main)]"
+              className="w-full bg-[var(--background)] border border-[var(--border-line)] rounded-xl pl-9 pr-4 py-2.5 text-xs focus:outline-none focus:border-[var(--primary)]/60 transition-all text-[var(--text-main)]"
             />
             <FaSearch className="absolute left-3 top-3.5 text-xs text-[var(--text-subtle)]" />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[var(--background)] border border-[var(--border-line)] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-[#df6742]/60 cursor-pointer text-[var(--text-muted)] w-full sm:w-auto"
+            className="bg-[var(--background)] border border-[var(--border-line)] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-[var(--primary)]/60 cursor-pointer text-[var(--text-muted)] w-full sm:w-auto"
           >
             <option value="all">All</option>
             <option value="paid">Paid</option>
@@ -171,7 +171,7 @@ export default function AdminTransactionsPage() {
                           {txn.artworkTitle || "Artwork"}
                         </span>
                       </td>
-                      <td className="p-4 font-bold text-[#df6742]">
+                      <td className="p-4 font-bold text-[var(--primary)]">
                         ${(Number(txn.price) || Number(txn.amount) || 0).toFixed(2)}
                       </td>
                       <td className="p-4 text-[var(--text-muted)] font-medium">

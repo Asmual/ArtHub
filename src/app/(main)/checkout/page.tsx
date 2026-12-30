@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -194,7 +194,7 @@ function CheckoutContent() {
             Direct Artist Purchase
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-main)] tracking-tight">
-            Order <span className="text-[#df6742]">Checkout</span>
+            Order <span className="text-[var(--primary)]">Checkout</span>
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-muted)]">
             Confirm your purchase details and proceed directly to Stripe for 100% secure checkout.
@@ -217,7 +217,7 @@ function CheckoutContent() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#df6742] shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[var(--primary)] shrink-0">
                   <Palette size={28} />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -229,7 +229,7 @@ function CheckoutContent() {
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-2xl font-black text-[#df6742]">
+                  <span className="text-2xl font-black text-[var(--primary)]">
                     ${orderPrice.toFixed(2)}
                   </span>
                   <span className="text-[10px] text-[var(--text-muted)] block">USD</span>
@@ -240,7 +240,7 @@ function CheckoutContent() {
             {/* Buyer Account Confirmation */}
             <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-2">
               <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
-                <User size={13} className="text-[#df6742]" />
+                <User size={13} className="text-[var(--primary)]" />
                 <span>Buyer Account</span>
               </span>
               <div className="flex items-center justify-between">
@@ -261,7 +261,7 @@ function CheckoutContent() {
             {/* ArtHub Collector Guarantees */}
             <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
-                <Sparkles size={13} className="text-[#df6742]" />
+                <Sparkles size={13} className="text-[var(--primary)]" />
                 <span>ArtHub Collector Assurances</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -319,7 +319,7 @@ function CheckoutContent() {
                 <div className="pt-3 border-t border-[var(--border-line)] flex justify-between items-baseline text-sm">
                   <span className="font-bold text-[var(--text-main)]">Total Due</span>
                   <div className="text-right">
-                    <span className="text-2xl font-black text-[#df6742]">
+                    <span className="text-2xl font-black text-[var(--primary)]">
                       ${orderPrice.toFixed(2)}
                     </span>
                     <span className="text-[10px] text-[var(--text-muted)] block">USD</span>
@@ -377,7 +377,7 @@ function CheckoutContent() {
                 type="button"
                 onClick={handleCheckout}
                 disabled={isProcessing || !artworkId}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#df6742] hover:bg-[#c55332] disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md shadow-[#df6742]/20 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-active)] disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md shadow-[var(--primary)]/20 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isProcessing ? (
                   <>

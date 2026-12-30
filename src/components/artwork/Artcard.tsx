@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React from "react";
@@ -89,11 +89,11 @@ export default function Artcard({ artwork }) {
 
   return (
     <div
-      className="group relative bg-white dark:bg-[#1e262b] rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/10 hover:border-[var(--brand)]/50 shadow-sm hover:shadow-2xl hover:shadow-[var(--brand)]/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="group relative bg-[var(--surface)] rounded-2xl overflow-hidden border border-[var(--border)] hover:border-[var(--primary)]/50 shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.55),0_0_0_1px_rgba(252,116,24,0.18)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+      style={{ fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif" }}
     >
       {/* Artwork Image Container */}
-      <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100 dark:bg-black/30">
+      <div className="relative aspect-4/3 w-full overflow-hidden bg-[var(--bg-deep)]">
         <NextLink href={`/browse/${artId}`} className="block w-full h-full">
           <SafeImage
             src={artwork.image || artwork.imageUrl}
@@ -127,7 +127,7 @@ export default function Artcard({ artwork }) {
 
           {/* Sales Indicator Badge if sold */}
           {artwork.salesCount > 0 && (
-            <span className="bg-[#df6742]/90 backdrop-blur-md text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border border-[#df6742]/40 shadow-xs">
+            <span className="bg-[var(--primary)]/90 backdrop-blur-md text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border border-[var(--primary)]/40 shadow-xs">
               {artwork.salesCount} Sold
             </span>
           )}
@@ -140,7 +140,7 @@ export default function Artcard({ artwork }) {
           aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
           className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-200 cursor-pointer shadow-md ${
             inWishlist
-              ? "bg-white dark:bg-[#1e262b] border-red-500/40 text-red-500 scale-105"
+              ? "bg-white dark:bg-[var(--bg-deep)] border-red-500/40 text-red-500 scale-105"
               : "bg-white/80 dark:bg-black/50 border-white/20 text-slate-600 dark:text-white/70 hover:text-red-500 hover:scale-110"
           }`}
         >
@@ -165,71 +165,71 @@ export default function Artcard({ artwork }) {
           {/* Title */}
           <NextLink
             href={`/browse/${artId}`}
-            className="block text-sm sm:text-base font-bold text-slate-800 dark:text-neutral-100 hover:text-[var(--brand)] transition-colors truncate"
+            className="block text-sm sm:text-base font-bold text-[var(--text)] hover:text-[var(--primary)] transition-colors truncate"
             title={artwork.title}
           >
             {artwork.title}
           </NextLink>
 
           {/* Artist Name with Direct Profile Link & Avatar Badge */}
-          <div className="flex items-center gap-1.5 mt-1">
-            <div className="w-4 h-4 rounded-full bg-gradient-to-tr from-[#df6742] to-[#b34928] text-[9px] font-black text-white flex items-center justify-center shrink-0 uppercase">
+          <div className="flex items-center gap-2 mt-1.5">
+            <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[var(--primary)] to-[var(--accent-light)] text-[9px] font-black text-[var(--on-primary)] flex items-center justify-center shrink-0 uppercase">
               {(artwork.artistName || "A")[0]}
             </div>
             {artwork.artistId ? (
               <NextLink
                 href={`/artists-profile/${artwork.artistId}`}
-                className="text-xs text-slate-500 dark:text-white/50 hover:text-[var(--brand)] dark:hover:text-[var(--brand)] transition-colors truncate font-medium"
+                className="text-xs text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors truncate font-medium"
               >
-                By <span className="font-semibold text-slate-700 dark:text-white/80">{artwork.artistName || "Independent Artist"}</span>
+                By <span className="font-semibold text-[var(--text)]/90">{artwork.artistName || "Independent Artist"}</span>
               </NextLink>
             ) : (
-              <p className="text-xs text-slate-500 dark:text-white/50 truncate font-medium">
-                By <span className="font-semibold text-slate-700 dark:text-white/80">{artwork.artistName || "Independent Artist"}</span>
+              <p className="text-xs text-[var(--text-muted)] truncate font-medium">
+                By <span className="font-semibold text-[var(--text)]/90">{artwork.artistName || "Independent Artist"}</span>
               </p>
             )}
           </div>
         </div>
 
         {/* Pricing & Interactive Action Area */}
-        <div className="pt-2 border-t border-slate-100 dark:border-white/5 flex flex-col gap-2.5">
+        <div className="pt-3 border-t border-[var(--border)] flex flex-col gap-3">
           {/* Price & Details Link */}
           <div className="flex items-baseline justify-between">
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-slate-400 dark:text-white/40 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-[var(--text-disabled)] uppercase tracking-wider">
                 Price
               </span>
-              <span className="text-lg font-black text-[var(--brand)]">
+              <span className="text-lg font-black text-[var(--accent-light)]">
                 ${Number(artwork.price || 0).toFixed(2)}
               </span>
             </div>
 
             <NextLink
               href={`/browse/${artId}`}
-              className="text-xs font-bold text-slate-500 dark:text-white/60 hover:text-[var(--brand)] transition-colors flex items-center gap-1 group/btn"
+              className="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors flex items-center gap-1 group/btn"
             >
               Details
               <ArrowRight size={12} className="group-hover/btn:translate-x-0.5 transition-transform" />
             </NextLink>
           </div>
 
-          {/* Action Buttons: Add to Cart & Buy Now (Uniform for all users, role/sold-out checks enforced on click via toast) */}
+          {/* Action Buttons: Add to Cart & Buy Now */}
           <div className="grid grid-cols-2 gap-2">
             {/* Add to Cart Button */}
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`flex items-center justify-center gap-1.5 text-xs font-bold py-2 px-2.5 rounded-xl border transition-all cursor-pointer active:scale-95 ${
+              className={`flex items-center justify-center gap-1.5 text-xs font-bold py-2 px-2.5 rounded-full border transition-all cursor-pointer active:scale-95 ${
                 inCart
-                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
+                  ? "bg-[var(--success)]/15 border-[var(--success)]/40 text-[var(--success)]"
                   : isSold
-                  ? "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-red-500/40"
-                  : "bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border-slate-200 dark:border-white/10 text-slate-700 dark:text-white"
+                  ? "bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-disabled)] hover:border-[var(--error)]/40"
+                  : "bg-[var(--surface-2)] hover:border-[var(--border-strong)] border-[var(--border)] text-[var(--text)]"
               }`}
             >
               {inCart ? (
                 <>
-                  <Check size={13} className="text-emerald-500" />
+                  <Check size={13} className="text-[var(--success)]" />
                   <span>In Cart</span>
                 </>
               ) : (
@@ -244,7 +244,7 @@ export default function Artcard({ artwork }) {
             <button
               type="button"
               onClick={handleBuyNow}
-              className="bg-gradient-to-r from-[var(--brand)] to-[#b34928] hover:opacity-95 text-white text-xs font-bold py-2 px-2.5 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1"
+              className="btn-primary-gradient text-xs py-2 px-2.5 cursor-pointer flex items-center justify-center gap-1"
             >
               <span>Buy Now</span>
               <ArrowRight size={12} />

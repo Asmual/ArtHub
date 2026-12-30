@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/static-components */
+﻿/* eslint-disable react-hooks/static-components */
 "use client";
 
 import React from "react";
@@ -35,7 +35,7 @@ export default function Sidebar() {
       href={href}
       className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide transition-all duration-200 ${
         isActive(href)
-          ? "bg-[#df6742] text-white shadow-md"
+          ? "bg-[var(--primary)] text-white shadow-md"
           : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--hover-bg)]"
       }`}
     >

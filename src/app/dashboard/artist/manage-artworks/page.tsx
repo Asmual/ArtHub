@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/set-state-in-effect */
+﻿/* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
@@ -426,12 +426,12 @@ export default function ManageArtworksPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
-              <FaThLarge className="text-[#df6742] text-xl" /> Manage Artworks
+              <FaThLarge className="text-[var(--primary)] text-xl" /> Manage Artworks
             </h1>
             <p className="text-xs text-(--text-muted) mt-1">Track and manage your dynamically registered museum inventory records.</p>
           </div>
           <div className="bg-(--surface) border border-(--border-line) px-4 py-2.5 rounded-xl text-xs font-semibold text-(--text-muted)">
-            Total Inventory: <span className="text-[#df6742] font-bold">{artworks.length} Items</span>
+            Total Inventory: <span className="text-[var(--primary)] font-bold">{artworks.length} Items</span>
           </div>
         </div>
 
@@ -470,7 +470,7 @@ export default function ManageArtworksPage() {
 
                       <td className="p-4 text-(--text-muted) font-medium">{art.category}</td>
 
-                      <td className="p-4 font-bold text-[#df6742]">${Number(art.price || 0).toFixed(2)}</td>
+                      <td className="p-4 font-bold text-[var(--primary)]">${Number(art.price || 0).toFixed(2)}</td>
 
                       <td className="p-4">
                         <div className="flex items-center justify-center gap-2">
@@ -518,7 +518,7 @@ export default function ManageArtworksPage() {
                         <div className="flex items-center justify-center gap-2">
                           <Link
                             href={`/browse/${art._id}`}
-                            className="p-2 bg-(--background) hover:bg-(--hover-bg) text-(--text-muted) hover:text-[#df6742] rounded-lg transition-colors border border-(--border-line)"
+                            className="p-2 bg-(--background) hover:bg-(--hover-bg) text-(--text-muted) hover:text-[var(--primary)] rounded-lg transition-colors border border-(--border-line)"
                             title="View Artwork Details"
                           >
                             <FaEye className="text-xs" />
@@ -561,9 +561,9 @@ export default function ManageArtworksPage() {
           <div className="bg-(--surface) border border-(--border-line) rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-(--text-main)">
             <div className="p-5 border-b border-(--border-line) flex items-center justify-between">
               <h2 className="text-base font-bold text-(--text-main) flex items-center gap-2">
-                <FaEdit className="text-[#df6742]" /> Edit Artwork Properties
+                <FaEdit className="text-[var(--primary)]" /> Edit Artwork Properties
               </h2>
-              <button type="button" onClick={() => setEditArtwork(null)} className="text-xs font-semibold text-(--text-muted) hover:text-(--text-main) transition-colors">✕</button>
+              <button type="button" onClick={() => setEditArtwork(null)} className="text-xs font-semibold text-(--text-muted) hover:text-(--text-main) transition-colors">âœ•</button>
             </div>
 
             <form onSubmit={handleEditSubmit} className="p-5 space-y-4">
@@ -574,7 +574,7 @@ export default function ManageArtworksPage() {
                   required
                   value={editArtwork.title || ""}
                   onChange={(e) => setEditArtwork({...editArtwork, title: e.target.value})}
-                  className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[#df6742] text-(--text-main) font-medium transition-all"
+                  className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[var(--primary)] text-(--text-main) font-medium transition-all"
                 />
               </div>
 
@@ -585,7 +585,7 @@ export default function ManageArtworksPage() {
                     type="text"
                     value={editArtwork.category || ""}
                     onChange={(e) => setEditArtwork({...editArtwork, category: e.target.value})}
-                    className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[#df6742] text-(--text-main) font-medium transition-all"
+                    className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[var(--primary)] text-(--text-main) font-medium transition-all"
                   />
                 </div>
                 <div>
@@ -596,7 +596,7 @@ export default function ManageArtworksPage() {
                     required
                     value={editArtwork.price || ""}
                     onChange={(e) => setEditArtwork({...editArtwork, price: e.target.value})}
-                    className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[#df6742] text-(--text-main) font-bold transition-all"
+                    className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[var(--primary)] text-(--text-main) font-bold transition-all"
                   />
                 </div>
                 <div>
@@ -607,7 +607,7 @@ export default function ManageArtworksPage() {
                     required
                     value={editArtwork.quantity ?? 1}
                     onChange={(e) => setEditArtwork({...editArtwork, quantity: e.target.value})}
-                    className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[#df6742] text-(--text-main) font-bold transition-all"
+                    className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[var(--primary)] text-(--text-main) font-bold transition-all"
                   />
                 </div>
               </div>
@@ -635,7 +635,7 @@ export default function ManageArtworksPage() {
                   </div>
 
                   <div className="w-full">
-                    <label className="flex flex-col items-center justify-center w-full h-20 border-2 border-dashed border-(--border-line) hover:border-[#df6742] rounded-xl cursor-pointer bg-(--surface) transition-all">
+                    <label className="flex flex-col items-center justify-center w-full h-20 border-2 border-dashed border-(--border-line) hover:border-[var(--primary)] rounded-xl cursor-pointer bg-(--surface) transition-all">
                       <div className="flex flex-col items-center justify-center pt-3 pb-3">
                         <FaUpload className="text-(--text-muted) text-sm mb-1" />
                         <p className="text-[10px] text-(--text-muted) font-medium">Click to upload new image</p>
@@ -649,7 +649,7 @@ export default function ManageArtworksPage() {
                       />
                     </label>
                     {editArtwork.image && (
-                      <p className="text-[10px] text-emerald-400 mt-1 truncate font-mono max-w-xs">✓ URL: {editArtwork.image}</p>
+                      <p className="text-[10px] text-emerald-400 mt-1 truncate font-mono max-w-xs">âœ“ URL: {editArtwork.image}</p>
                     )}
                   </div>
                 </div>
@@ -661,10 +661,10 @@ export default function ManageArtworksPage() {
                   <button
                     type="button"
                     onClick={handleUseDefaultEditContent}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-(--hover-bg) hover:bg-[#df6742]/15 border border-(--border-line) hover:border-[#df6742]/40 text-[11px] font-semibold text-(--text-main) transition-all cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-(--hover-bg) hover:bg-[var(--primary)]/15 border border-(--border-line) hover:border-[var(--primary)]/40 text-[11px] font-semibold text-(--text-main) transition-all cursor-pointer active:scale-95"
                     title="Fill default title and description based on category"
                   >
-                    <Wand2 size={12} className="text-[#df6742]" />
+                    <Wand2 size={12} className="text-[var(--primary)]" />
                     <span>Fill Default Title &amp; Description</span>
                   </button>
                 </div>
@@ -672,7 +672,7 @@ export default function ManageArtworksPage() {
                   rows={3}
                   value={editArtwork.description || ""}
                   onChange={(e) => setEditArtwork({...editArtwork, description: e.target.value})}
-                  className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[#df6742] text-(--text-main) font-medium transition-all resize-none"
+                  className="w-full bg-(--background) border border-(--border-line) px-3 py-2 rounded-xl text-xs outline-none focus:border-[var(--primary)] text-(--text-main) font-medium transition-all resize-none"
                 />
               </div>
 
@@ -687,7 +687,7 @@ export default function ManageArtworksPage() {
                 <button
                   type="submit"
                   disabled={submitting || uploadingImage}
-                  className="px-4 py-2 bg-[#df6742] hover:bg-[#c95633] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[#df6742]/10 disabled:opacity-50"
+                  className="px-4 py-2 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[var(--primary)]/10 disabled:opacity-50"
                 >
                   {submitting ? <FaSpinner className="animate-spin" /> : "Save Updates"}
                 </button>

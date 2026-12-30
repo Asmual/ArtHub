@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { FaArrowLeft } from "react-icons/fa";
@@ -20,7 +20,7 @@ export default function NotFound() {
           {/* Subtle glowing layer behind the text */}
           <div className="absolute inset-0 bg-[var(--brand)]/20 blur-3xl rounded-full scale-75 opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-          <h1 className="text-9xl md:text-[12rem] font-black tracking-tighter text-transparent bg-clip-text bg-linear-to-b from-[#df6742] via-[#e27655] to-[#df6742]/80 leading-none drop-shadow-[0_10px_20px_rgba(223,103,66,0.3)]">
+          <h1 className="text-9xl md:text-[12rem] font-black tracking-tighter text-transparent bg-clip-text bg-linear-to-b from-[var(--primary)] via-[var(--accent-light)] to-[var(--primary)]/80 leading-none drop-shadow-[0_10px_20px_rgba(223,103,66,0.3)]">
             404
           </h1>
         </div>
@@ -47,7 +47,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
           <Link
             href="/"
-            className="px-8 py-3.5 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold tracking-wide shadow-lg shadow-[#df6742]/20 hover:shadow-[#df6742]/40 transition-all duration-300 transform active:scale-95 text-sm md:text-base"
+            className="px-8 py-3.5 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-bold tracking-wide shadow-lg shadow-[var(--primary)]/20 hover:shadow-[var(--primary)]/40 transition-all duration-300 transform active:scale-95 text-sm md:text-base"
           >
             Back To Home
           </Link>

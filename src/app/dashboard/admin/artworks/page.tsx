@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -105,7 +105,7 @@ export default function AdminArtworksPage() {
             <Palette size={16} className="text-[var(--brand)]" />
             <h3 className="font-bold text-[var(--text-main)] text-base uppercase tracking-wider">Catalog Listings</h3>
           </div>
-          <span className="bg-[#df6742]/10 border border-[#df6742]/20 text-[#df6742] text-xs px-2.5 py-1 rounded-lg font-bold">
+          <span className="bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-xs px-2.5 py-1 rounded-lg font-bold">
             {artworks.length} Total Masterpieces
           </span>
         </div>
@@ -136,7 +136,7 @@ export default function AdminArtworksPage() {
                       <p className="text-xs text-[var(--text-muted)] mt-0.5 truncate">
                         By: <span className="text-[var(--text-main)] font-medium">{art.artistName || "Independent Artist"}</span>
                         {art.category && (
-                          <span className="ml-2 text-[var(--text-subtle)]">· {art.category}</span>
+                          <span className="ml-2 text-[var(--text-subtle)]">Â· {art.category}</span>
                         )}
                         {art.artistEmail && (
                           <span className="ml-2 text-[var(--text-subtle)]">({art.artistEmail})</span>
@@ -146,7 +146,7 @@ export default function AdminArtworksPage() {
                   </div>
 
                   <div className="flex items-center gap-3 ml-auto sm:ml-0 shrink-0">
-                    <span className="text-sm font-black text-[#df6742]">${art.price}</span>
+                    <span className="text-sm font-black text-[var(--primary)]">${art.price}</span>
 
                     {/* Stock Indicator */}
                     <div className="flex items-center gap-1.5 bg-[var(--background)] px-2.5 py-1 rounded-xl border border-[var(--border-line)]" title="Artwork stock (Artist managed)">

@@ -1,250 +1,231 @@
-"use client";
-import React, { useState } from "react";
+﻿"use client";
+import React from "react";
 import NextLink from "next/link";
 import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, EffectFade, Pagination, Navigation } from "swiper/modules";
-import { HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Compass,
+  Layers,
+  Palette,
+  UserPlus,
+  Users,
+} from "lucide-react";
 
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/pagination";
-
-const slidesData = [
+const HERO_FEATURES = [
   {
-    image: "/Images/HeroImage-1.PNG",
-    badge: "Welcome to ArtHub Gallery",
-    headingFirst: "Discover & Collect",
-    headingHighlight: "Extraordinary",
-    headingLast: "Artworks",
-    description:
-      "Explore a curated world of finest paintings, digital arts, and hand-crafted masterpieces created by passionate artists worldwide.",
+    icon: Palette,
+    title: "Create",
+    subtitle: "Bring your ideas to life",
   },
   {
-    image: "/Images/HeroImage-2.PNG",
-    badge: "Empower Global Creators",
-    headingFirst: "Support Real & Unique",
-    headingHighlight: "Talented",
-    headingLast: "Artists",
-    description:
-      "Connect directly with independent creators around the globe. Secure verified ownership of premium digital assets and physical masterpieces.",
+    icon: Compass,
+    title: "Explore",
+    subtitle: "Discover new art styles",
   },
   {
-    image: "/Images/HeroImage-3.PNG",
-    badge: "Curated Showcase System",
-    headingFirst: "Transform Spaces with",
-    headingHighlight: "Exquisite",
-    headingLast: "Vibes",
-    description:
-      "Dive deep into modern abstractions, classic landscapes, and cutting-edge digital renders tailored for art collectors and enthusiasts.",
+    icon: Layers,
+    title: "Collect",
+    subtitle: "Build your art collection",
+  },
+  {
+    icon: Users,
+    title: "Connect",
+    subtitle: "Collaborate with artists",
   },
 ];
 
-const badgeVariants: any = {
-  hidden: { opacity: 0, y: -16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.25 } },
-};
-
-const headingVariants: any = {
-  hidden: { opacity: 0, y: 32 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.1 },
-  },
-  exit: { opacity: 0, y: 20, transition: { duration: 0.25 } },
-};
-
-const highlightVariants: any = {
-  hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
-  visible: {
-    opacity: 1,
-    clipPath: "inset(0 0% 0 0)",
-    transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.3 },
-  },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
-};
-
-const descVariants: any = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.42 },
-  },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
-};
-
-const btnContainerVariants: any = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.55 } },
-  exit: {},
-};
-
-const btnVariants: any = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-  exit: { opacity: 0, transition: { duration: 0.15 } },
-};
+const HERO_STATS = [
+  { value: "50K+", label: "Artworks" },
+  { value: "12K+", label: "Artists" },
+  { value: "100K+", label: "Art Lovers" },
+];
 
 const Hero = ({ currentUser }: { currentUser?: any }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [animKey, setAnimKey] = useState(0);
-
   const isArtist = currentUser?.role === "artist";
   const artistTargetLink = isArtist ? "/dashboard/artist" : "/register";
 
-  const handleSlideChange = (swiper) => {
-    setActiveIndex(swiper.realIndex);
-    setAnimKey((k) => k + 1);
-  };
-
-  const slide = slidesData[activeIndex];
-
   return (
-    <div
-      className="w-full h-[calc(100vh-64px)] sm:h-[calc(100vh-35px)] relative bg-[#2f3f48] overflow-hidden custom-swiper-container"
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
+    <section
+      className="relative w-full min-h-screen bg-[var(--bg)] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24"
+      style={{ fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif" }}
     >
-      <Swiper
-        modules={[Autoplay, EffectFade, Pagination, Navigation]}
-        effect="fade"
-        fadeEffect={{ crossFade: true }}
-        autoplay={{ delay: 5000, disableOnInteraction: false }}
-        navigation={{ nextEl: ".custom-next", prevEl: ".custom-prev" }}
-        pagination={{ clickable: true }}
-        loop
-        onSlideChange={handleSlideChange}
-        className="h-full w-full"
-      >
-        {slidesData.map((s, i) => (
-          <SwiperSlide key={i} className="relative h-full w-full">
-            {/* Background Image Setup */}
-            <div className="absolute inset-0 z-0">
-              <Image
-                src={s.image}
-                alt={`ArtHub slide ${i + 1}`}
-                fill
-                priority={i === 0}
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-[#2f3f48]/62" />
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      {/* Full-bleed Shared Background Image Behind Both Navbar & Hero (never tinted or recolored) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <Image
+          src="/Images/Arthub-hero.jpeg"
+          alt="ArtHub hero background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center lg:object-[75%_30%]"
+        />
 
-      {/* Floating Content Layer Layered Securely Over Sliders */}
-      <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-        <div className="w-[95%] sm:w-[90%] md:w-[85%] lg:w-[80%] 2xl:w-[70%] mx-auto px-4 text-center text-white space-y-6 pt-0 sm:pt-7.5">
-          {/* Badge */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`badge-${animKey}`}
-              variants={badgeVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="inline-flex items-center gap-2 bg-[#df6742]/20 border border-[#df6742]/40 px-4 py-1.5 rounded-full select-none"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#df6742] animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#df6742]">
-                {slide.badge}
-              </span>
-            </motion.div>
-          </AnimatePresence>
+        {/* Light left scrim ONLY on mobile/small screens or far-left edge so the artwork shines brightly */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(16,17,22,0.72) 0%, rgba(16,17,22,0.38) 38%, rgba(16,17,22,0.06) 65%, rgba(16,17,22,0) 100%)",
+          }}
+        />
+        {/* Soft bottom fade into next section */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(16,17,22,0) 0%, rgba(16,17,22,0.75) 65%, #101116 100%)",
+          }}
+        />
+      </div>
 
-          {/* Heading */}
-          <AnimatePresence mode="wait">
-            <motion.h1
-              key={`heading-${animKey}`}
-              variants={headingVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight"
-            >
-              {slide.headingFirst}
-              <br />
-              <motion.span
-                key={`highlight-${animKey}`}
-                variants={highlightVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                className="inline-block text-[#df6742]"
+      {/* Main Left-Aligned Hero Content */}
+      <div className="relative z-10 w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6 my-auto py-8 sm:py-12">
+        <div className="max-w-xl lg:max-w-[560px] space-y-6">
+          {/* Pill Badge (Clean, no AI sparkles icon) */}
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[rgba(34,30,32,0.72)] backdrop-blur-md border border-[var(--border)] text-xs font-semibold text-[var(--text)]"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
+            <span>Digital Art Platform</span>
+          </motion.div>
+
+          {/* Headline with gradient italic accent & hand-drawn orange swoosh */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+            className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.1] text-[var(--text)]"
+          >
+            Discover, Create &amp;
+            <br />
+            Collect{" "}
+            <span className="relative inline-block">
+              <span className="text-gradient-brand italic pr-1">Modern Art</span>
+              {/* Brushstroke swoosh underline */}
+              <svg
+                viewBox="0 0 260 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-3.5 -mt-1.5 pointer-events-none select-none"
+                aria-hidden="true"
               >
-                {slide.headingHighlight}
-              </motion.span>{" "}
-              {slide.headingLast}
-            </motion.h1>
-          </AnimatePresence>
+                <path
+                  d="M3 13.5C58 5.5 162 2.5 257 6.5"
+                  stroke="url(#heroBrushGrad)"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                />
+                <defs>
+                  <linearGradient id="heroBrushGrad" x1="3" y1="10" x2="257" y2="10" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#FF9A3D" />
+                    <stop offset="1" stopColor="#FC6D10" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+          </motion.h1>
 
-          {/* Description */}
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={`desc-${animKey}`}
-              variants={descVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="text-base sm:text-lg text-white/75 max-w-2xl mx-auto font-medium leading-relaxed"
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
+            className="text-sm sm:text-[15px] text-[#d4d1da] max-w-md leading-relaxed font-medium"
+          >
+            A creative space for artists, designers, and art lovers to explore
+            unique digital and modern artwork.
+          </motion.p>
+
+          {/* Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.24, ease: "easeOut" }}
+            className="flex flex-wrap items-center gap-4 pt-1"
+          >
+            <NextLink
+              href="/browse"
+              className="btn-primary-gradient inline-flex items-center gap-2 px-7 py-3.5 text-sm"
             >
-              {slide.description}
-            </motion.p>
-          </AnimatePresence>
+              <span>Explore Art</span>
+              <ArrowRight size={16} />
+            </NextLink>
 
-          {/* Core Navigation Actions */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`btns-${animKey}`}
-              variants={btnContainerVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 pointer-events-auto"
+            <NextLink
+              href={artistTargetLink}
+              className="btn-secondary-pill inline-flex items-center gap-2 px-7 py-3.5 text-sm bg-[rgba(16,17,22,0.35)] backdrop-blur-sm"
             >
-              <motion.div variants={btnVariants}>
-                <NextLink
-                  href="/browse"
-                  className="inline-block px-8 py-3.5 bg-[#df6742] hover:bg-[#c55332] text-white font-bold rounded-xl shadow-lg shadow-[#df6742]/20 transition-all active:scale-95 text-sm tracking-wide"
-                >
-                  Explore Artworks
-                </NextLink>
-              </motion.div>
+              <UserPlus size={16} />
+              <span>{isArtist ? "Artist Dashboard" : "Join as Artist"}</span>
+            </NextLink>
+          </motion.div>
 
-              <motion.div variants={btnVariants}>
-                <NextLink
-                  href={artistTargetLink}
-                  className="inline-block px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/20 backdrop-blur-md transition-all active:scale-95 text-sm tracking-wide"
-                >
-                  {isArtist ? "Go to Dashboard" : "Join as an Artist"}
-                </NextLink>
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
+          {/* Stats Row */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.32, ease: "easeOut" }}
+            className="flex flex-wrap items-center gap-6 sm:gap-9 pt-4"
+          >
+            {HERO_STATS.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`${
+                  idx > 0 ? "pl-6 sm:pl-9 border-l border-white/15" : ""
+                }`}
+              >
+                <p className="text-2xl sm:text-[26px] font-extrabold text-[var(--text)] leading-none tracking-tight">
+                  {stat.value}
+                </p>
+                <p className="text-xs font-medium text-[var(--text-muted)] mt-1.5">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
-      <button className="custom-prev absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 bg-transparent border-none text-white/35 hover:text-white/90 transition-colors duration-300 outline-none select-none hidden sm:block">
-        <HiOutlineChevronLeft size={44} strokeWidth={1} />
-      </button>
-      <button className="custom-next absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 bg-transparent border-none text-white/35 hover:text-white/90 transition-colors duration-300 outline-none select-none hidden sm:block">
-        <HiOutlineChevronRight size={44} strokeWidth={1} />
-      </button>
-    </div>
+      {/* Bottom Frosted Glass Feature Strip */}
+      <div className="relative z-10 w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6 pb-8 sm:pb-10">
+        <div
+          className="rounded-2xl px-5 sm:px-7 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 border border-white/12 shadow-[0_16px_48px_rgba(0,0,0,0.45)]"
+          style={{
+            background: "rgba(24, 21, 22, 0.56)",
+            backdropFilter: "blur(18px)",
+            WebkitBackdropFilter: "blur(18px)",
+          }}
+        >
+          {HERO_FEATURES.map((feat, idx) => {
+            const Icon = feat.icon;
+            return (
+              <div
+                key={feat.title}
+                className={`flex items-center gap-4 ${
+                  idx > 0 ? "lg:pl-6 lg:border-l lg:border-white/12" : ""
+                }`}
+              >
+                <div className="w-11 h-11 rounded-full border border-white/25 bg-white/5 flex items-center justify-center shrink-0 text-[var(--text)]">
+                  <Icon size={20} strokeWidth={1.7} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[var(--text)] leading-tight">
+                    {feat.title}
+                  </p>
+                  <p className="text-xs text-[#c7c4ce] mt-0.5 truncate">
+                    {feat.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 

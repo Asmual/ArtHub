@@ -182,7 +182,7 @@ export default function PricingSection({ isFullPage = false }) {
         {/* Compact Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 border border-[var(--brand)]/25 text-[var(--brand)] text-[11px] font-bold tracking-wider uppercase">
-            <Sparkles size={13} className="text-[var(--brand)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)]" />
             <span>Artist Memberships & Pricing</span>
           </div>
 

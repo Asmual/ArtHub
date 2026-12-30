@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { ShieldCheck, Lock, Eye, FileText, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto max-w-4xl space-y-10">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 text-[#df6742] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 text-[var(--primary)] text-xs font-bold uppercase tracking-wider">
             <ShieldCheck size={14} />
             <span>Privacy &amp; Data Protection</span>
           </div>
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
           {/* Section 1 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <Eye size={18} className="text-[#df6742]" />
+              <Eye size={18} className="text-[var(--primary)]" />
               <span>1. Information We Collect</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
           {/* Section 2 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <Lock size={18} className="text-[#df6742]" />
+              <Lock size={18} className="text-[var(--primary)]" />
               <span>2. How We Protect Your Financial Details</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
           {/* Section 3 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <FileText size={18} className="text-[#df6742]" />
+              <FileText size={18} className="text-[var(--primary)]" />
               <span>3. Intellectual Property Rights</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -74,12 +74,12 @@ export default function PrivacyPolicyPage() {
           {/* Section 4 */}
           <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-3">
             <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-[#df6742]" />
+              <CheckCircle2 size={18} className="text-[var(--primary)]" />
               <span>4. Your Data Rights &amp; Inquiries</span>
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
               You maintain the right to view, update, or request deletion of your account data at any time through your Profile Dashboard. For inquiries regarding our privacy practices, reach our support team via our{" "}
-              <Link href="/contact" className="text-[#df6742] hover:underline font-semibold">
+              <Link href="/contact" className="text-[var(--primary)] hover:underline font-semibold">
                 Contact Page
               </Link>
               .

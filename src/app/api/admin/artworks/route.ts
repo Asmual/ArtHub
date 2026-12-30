@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/api-guard";
+import { getScopeFilter } from "@/lib/demo-config";
 
 export const dynamic = "force-dynamic";
 
@@ -12,9 +13,10 @@ export async function GET(req) {
     }
 
     const db = await getDB();
+    const scope = getScopeFilter(authCheck.user);
     const artworks = await db
       .collection("artworks")
-      .find({})
+      .find(scope)
       .sort({ createdAt: -1 })
       .toArray();
 

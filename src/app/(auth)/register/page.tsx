@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useState, useEffect, Suspense } from "react";
 import NextLink from "next/link";
 import Image from "next/image";
@@ -111,10 +111,10 @@ const RegisterForm = () => {
 
   return (
     <div
-      className="min-h-[calc(100vh-64px)] w-full flex items-center justify-center bg-[#243239] px-4 py-12"
+      className="min-h-[calc(100vh-64px)] w-full flex items-center justify-center bg-[var(--surface)] px-4 py-12"
       style={{ fontFamily: "'Montserrat', sans-serif" }}
     >
-      <div className="w-full max-w-md bg-[#2f3f48] rounded-2xl shadow-2xl border border-white/10 p-8 space-y-6">
+      <div className="w-full max-w-md bg-[var(--bg)] rounded-2xl shadow-2xl border border-white/10 p-8 space-y-6">
         {/* Header Section */}
         <div className="text-center space-y-2">
           <NextLink
@@ -129,7 +129,7 @@ const RegisterForm = () => {
               className="object-contain"
             />
             <span className="text-2xl font-bold tracking-tight text-white">
-              Art<span className="text-[#df6742]">Hub</span>
+              Art<span className="text-[var(--primary)]">Hub</span>
             </span>
           </NextLink>
           <h2 className="text-xl font-bold text-white pt-2">Create Account</h2>
@@ -153,7 +153,7 @@ const RegisterForm = () => {
                 onClick={() => handleRoleSelect("buyer")}
                 className={`flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-bold transition-all ${
                   formData.role === "buyer"
-                    ? "bg-[#df6742] text-white border-[#df6742] shadow-lg shadow-[#df6742]/20"
+                    ? "bg-[var(--primary)] text-white border-[var(--primary)] shadow-lg shadow-[var(--primary)]/20"
                     : "bg-white/5 text-white/60 border-white/10 hover:border-white/20 hover:bg-white/10"
                 }`}
               >
@@ -167,7 +167,7 @@ const RegisterForm = () => {
                 onClick={() => handleRoleSelect("artist")}
                 className={`flex items-center justify-center gap-2 py-3 rounded-xl border text-sm font-bold transition-all ${
                   formData.role === "artist"
-                    ? "bg-[#df6742] text-white border-[#df6742] shadow-lg shadow-[#df6742]/20"
+                    ? "bg-[var(--primary)] text-white border-[var(--primary)] shadow-lg shadow-[var(--primary)]/20"
                     : "bg-white/5 text-white/60 border-white/10 hover:border-white/20 hover:bg-white/10"
                 }`}
               >
@@ -194,7 +194,7 @@ const RegisterForm = () => {
                 placeholder="John Doe"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full pl-11 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#df6742] transition-colors"
+                className="w-full pl-11 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--primary)] transition-colors"
                 required
                 disabled={loading}
               />
@@ -218,7 +218,7 @@ const RegisterForm = () => {
                 placeholder="yourname@example.com"
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full pl-11 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#df6742] transition-colors"
+                className="w-full pl-11 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--primary)] transition-colors"
                 required
                 disabled={loading}
               />
@@ -239,10 +239,10 @@ const RegisterForm = () => {
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
-                placeholder="••••••••"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                 value={formData.password}
                 onChange={handleInputChange}
-                className="w-full pl-11 pr-10 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#df6742] transition-colors"
+                className="w-full pl-11 pr-10 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--primary)] transition-colors"
                 required
                 disabled={loading}
               />
@@ -276,10 +276,10 @@ const RegisterForm = () => {
               <input
                 type={showPassword ? "text" : "password"}
                 name="confirmPassword"
-                placeholder="••••••••"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                 value={formData.confirmPassword}
                 onChange={handleInputChange}
-                className="w-full pl-11 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#df6742] transition-colors"
+                className="w-full pl-11 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--primary)] transition-colors"
                 required
                 disabled={loading}
               />
@@ -290,7 +290,7 @@ const RegisterForm = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-[#df6742] hover:bg-[#c55332] text-white text-sm font-bold rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-[#df6742]/10 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-sm font-bold rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-[var(--primary)]/10 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Creating Account..." : "Sign Up"}
           </button>
@@ -321,7 +321,7 @@ const RegisterForm = () => {
           Already have an account?{" "}
           <NextLink
             href="/login"
-            className="text-[#df6742] hover:underline font-bold"
+            className="text-[var(--primary)] hover:underline font-bold"
           >
             Log In Here
           </NextLink>
@@ -335,7 +335,7 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[calc(100vh-64px)] w-full flex items-center justify-center bg-[#243239] text-white text-xs">
+        <div className="min-h-[calc(100vh-64px)] w-full flex items-center justify-center bg-[var(--surface)] text-white text-xs">
           Loading registration...
         </div>
       }

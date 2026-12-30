@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/set-state-in-effect */
+﻿/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
@@ -146,20 +146,20 @@ export default function BrowseArtworksClient({
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#2f3f48] py-12 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-white dark:bg-[var(--bg)] py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto space-y-8">
         
         {/* Top Header Toolbar */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 dark:border-neutral-500/40 pb-6">
           <div>
             <h1 className="text-3xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-              <span className="text-[#df6742]">Explore</span> Artworks
+              <span className="text-[var(--primary)]">Explore</span> Artworks
             </h1>
           </div>
 
           <NextLink
             href="/"
-            className="inline-flex items-center gap-2 bg-slate-100 dark:bg-[#1e262b] hover:bg-slate-200 dark:hover:bg-black/20 text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 transition-all duration-200 shadow-sm"
+            className="inline-flex items-center gap-2 bg-slate-100 dark:bg-[var(--bg-deep)] hover:bg-slate-200 dark:hover:bg-black/20 text-slate-700 dark:text-white/90 hover:text-slate-900 dark:hover:text-white text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/5 transition-all duration-200 shadow-sm"
           >
             <svg
               width="16"
@@ -181,7 +181,7 @@ export default function BrowseArtworksClient({
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
           
           {/* Left Panel: Filters Sidebar - Sticky on Desktop with safe height & scroll */}
-          <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] overflow-y-auto bg-slate-50 dark:bg-[#2f3f48] border border-slate-200 dark:border-neutral-500/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+          <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7.5rem)] overflow-y-auto bg-slate-50 dark:bg-[var(--bg)] border border-slate-200 dark:border-neutral-500/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-neutral-500/40 pb-2.5">
               <h2 className="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider">
                 Filters
@@ -209,7 +209,7 @@ export default function BrowseArtworksClient({
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-400 bg-transparent border border-slate-300 dark:border-neutral-500/40 rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:border-[#df6742]"
+                  className="w-full text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-400 bg-transparent border border-slate-300 dark:border-neutral-500/40 rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:border-[var(--primary)]"
                 />
                 <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
                   <svg
@@ -240,7 +240,7 @@ export default function BrowseArtworksClient({
                   setSelectedCategory(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full text-xs text-slate-800 dark:text-white bg-white dark:bg-[#243239] border border-slate-300 dark:border-neutral-500/40 rounded-xl px-3 py-2 focus:outline-none focus:border-[#df6742] cursor-pointer"
+                className="w-full text-xs text-slate-800 dark:text-white bg-white dark:bg-[var(--surface)] border border-slate-300 dark:border-neutral-500/40 rounded-xl px-3 py-2 focus:outline-none focus:border-[var(--primary)] cursor-pointer"
               >
                 <option value="All">All Categories</option>
                 <option value="Painting">Painting</option>
@@ -268,7 +268,7 @@ export default function BrowseArtworksClient({
                       }}
                       className={`py-1.5 text-[11px] font-bold rounded-lg transition-all text-center cursor-pointer ${
                         isSelected
-                          ? "bg-[#df6742] text-white shadow-xs"
+                          ? "bg-[var(--primary)] text-white shadow-xs"
                           : "text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
                       }`}
                     >
@@ -291,19 +291,19 @@ export default function BrowseArtworksClient({
                     placeholder="Min $"
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
-                    className="w-1/2 text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-400 bg-transparent border border-slate-300 dark:border-neutral-500/40 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#df6742]"
+                    className="w-1/2 text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-400 bg-transparent border border-slate-300 dark:border-neutral-500/40 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)]"
                   />
                   <input
                     type="number"
                     placeholder="Max $"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    className="w-1/2 text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-400 bg-transparent border border-slate-300 dark:border-neutral-500/40 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#df6742]"
+                    className="w-1/2 text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-400 bg-transparent border border-slate-300 dark:border-neutral-500/40 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-[#df6742] hover:bg-[#c55332] active:scale-[0.98] text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-all shadow-sm shadow-[#df6742]/20 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full bg-[var(--primary)] hover:bg-[var(--primary-active)] active:scale-[0.98] text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-all shadow-sm shadow-[var(--primary)]/20 flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>Apply Price</span>
                 </button>
@@ -330,7 +330,7 @@ export default function BrowseArtworksClient({
                     setSortBy(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="text-xs font-semibold text-slate-800 dark:text-white bg-white dark:bg-[#2f3f48] border border-slate-300 dark:border-neutral-500/40 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#df6742] cursor-pointer"
+                  className="text-xs font-semibold text-slate-800 dark:text-white bg-white dark:bg-[var(--bg)] border border-slate-300 dark:border-neutral-500/40 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[var(--primary)] cursor-pointer"
                 >
                   <option value="newest">Newest Listed</option>
                   <option value="oldest">Oldest Listed</option>
@@ -361,7 +361,7 @@ export default function BrowseArtworksClient({
                 </p>
                 <button
                   onClick={handleReset}
-                  className="mt-3 text-sm font-bold text-[#df6742] hover:underline"
+                  className="mt-3 text-sm font-bold text-[var(--primary)] hover:underline"
                 >
                   Clear all filters
                 </button>
@@ -374,7 +374,7 @@ export default function BrowseArtworksClient({
                 <button
                   disabled={currentPage === 1}
                   onClick={() => handlePageChange(currentPage - 1)}
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-[#1e262b] border border-slate-200 dark:border-white/5 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-200 dark:hover:bg-black/20 text-slate-700 dark:text-white transition-colors"
+                  className="p-2 rounded-xl bg-slate-100 dark:bg-[var(--bg-deep)] border border-slate-200 dark:border-white/5 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-200 dark:hover:bg-black/20 text-slate-700 dark:text-white transition-colors"
                 >
                   <svg
                     width="16"
@@ -398,8 +398,8 @@ export default function BrowseArtworksClient({
                       onClick={() => handlePageChange(pageNumber)}
                       className={`w-9 h-9 rounded-xl text-xs font-bold transition-all ${
                         currentPage === pageNumber
-                          ? "bg-[#df6742] text-white"
-                          : "bg-slate-100 dark:bg-[#1e262b] text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 hover:bg-slate-200 dark:hover:bg-black/20"
+                          ? "bg-[var(--primary)] text-white"
+                          : "bg-slate-100 dark:bg-[var(--bg-deep)] text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 hover:bg-slate-200 dark:hover:bg-black/20"
                       }`}
                     >
                       {pageNumber}
@@ -410,7 +410,7 @@ export default function BrowseArtworksClient({
                 <button
                   disabled={currentPage === totalPages}
                   onClick={() => handlePageChange(currentPage + 1)}
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-[#1e262b] border border-slate-200 dark:border-white/5 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-200 dark:hover:bg-black/20 text-slate-700 dark:text-white transition-colors"
+                  className="p-2 rounded-xl bg-slate-100 dark:bg-[var(--bg-deep)] border border-slate-200 dark:border-white/5 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-200 dark:hover:bg-black/20 text-slate-700 dark:text-white transition-colors"
                 >
                   <svg
                     width="16"
