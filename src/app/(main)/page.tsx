@@ -1,4 +1,6 @@
 import CategorySection from "@/components/home/CategorySection";
+import CollectorJourneySection from "@/components/home/CollectorJourneySection";
+import CuratedShowcaseSection from "@/components/home/CuratedShowcaseSection";
 import FeaturedArtworks from "@/components/home/FeaturedArtworks";
 import SpecialOffersSection from "@/components/home/SpecialOffersSection";
 import Hero from "@/components/home/Hero";
@@ -9,6 +11,12 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <SmoothSection>
+        <CuratedShowcaseSection />
+      </SmoothSection>
+      <SmoothSection>
+        <CollectorJourneySection />
+      </SmoothSection>
       <SmoothSection>
         <FeaturedArtworks />
       </SmoothSection>
@@ -24,5 +32,3 @@ export default function Home() {
     </main>
   );
 }
-
-
