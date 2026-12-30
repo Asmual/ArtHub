@@ -361,7 +361,7 @@ export default function AdminSubscriptionsPage() {
                           {sub.plan !== "free" && (
                             <button
                               type="button"
-                              onClick={() => handleOpenAction(sub, "unsubscribe")}
+
                               className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-[11px] font-semibold transition-colors cursor-pointer"
                               title="Cancel subscription and revert to free"
                             >
@@ -373,7 +373,7 @@ export default function AdminSubscriptionsPage() {
                           {sub.status === "suspended" ? (
                             <button
                               type="button"
-                              onClick={() => handleOpenAction(sub, "reactivate")}
+
                               className="p-1 rounded-lg text-emerald-400 hover:bg-emerald-500/10"
                               title="Reactivate Subscription"
                             >
@@ -382,7 +382,7 @@ export default function AdminSubscriptionsPage() {
                           ) : (
                             <button
                               type="button"
-                              onClick={() => handleOpenAction(sub, "suspend")}
+
                               className="p-1 rounded-lg text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                               title="Suspend Subscription"
                             >

@@ -119,7 +119,8 @@ export default function CartDrawer() {
             <button
               type="button"
               onClick={() => setIsCartOpen(false)}
-              className="p-1.5 rounded-lg text-foreground/60 hover:text-foreground hover:bg-[var(--hover-bg)] transition-colors"
+              aria-label="Close cart drawer"
+              className="p-1.5 rounded-lg text-foreground/60 hover:text-foreground hover:bg-[var(--hover-bg)] transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -182,7 +183,8 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => removeFromCart(item._id)}
-                        className="text-foreground/30 hover:text-red-400 p-1 rounded transition-colors shrink-0"
+                        aria-label={`Remove ${item.title} from cart`}
+                        className="text-foreground/30 hover:text-red-400 p-1 rounded transition-colors shrink-0 cursor-pointer"
                         title="Remove item"
                       >
                         <Trash2 size={14} />

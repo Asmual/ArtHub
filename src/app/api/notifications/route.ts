@@ -1,56 +1,22 @@
 import { NextResponse } from "next/server";
 import { getDB } from "@/lib/mongodb";
 import { getAuthenticatedUser } from "@/lib/api-guard";
-import { verifyJwt } from "@/lib/jwt";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   try {
-    let user = await getAuthenticatedUser(req);
-    let userEmail = user?.email?.toLowerCase();
-    let userRole = (user?.role || "user").toLowerCase();
-
-    // Fallback: check Authorization Bearer or query param
-    if (!userEmail) {
-      const authHeader = req.headers.get("authorization");
-      if (authHeader?.startsWith("Bearer ")) {
-        const decoded = verifyJwt(authHeader.split(" ")[1]);
-        if (decoded?.email) {
-          userEmail = decoded.email.toLowerCase();
-          userRole = (decoded.role || "user").toLowerCase();
-        }
-      }
+    const user = await getAuthenticatedUser(req);
+    if (!user?.email) {
+      return NextResponse.json(
+        { success: false, data: [], notifications: [], unreadCount: 0, message: "Authentication required." },
+        { status: 401 }
+      );
     }
 
-    if (!userEmail) {
-      const { searchParams } = new URL(req.url);
-      const queryEmail = searchParams.get("email");
-      if (queryEmail) {
-        userEmail = queryEmail.toLowerCase();
-      }
-    }
-
-    if (!userEmail) {
-      // If still not authenticated, gracefully return empty notifications without a noisy 401
-      return NextResponse.json({
-        success: true,
-        data: [],
-        notifications: [],
-        unreadCount: 0,
-      });
-    }
-
+    const userEmail = user.email.toLowerCase();
+    const userRole = (user.role || "user").toLowerCase();
     const db = await getDB();
-
-    // Find user's role if not known
-    if (!userRole || userRole === "user") {
-      const userDoc: any = await db.collection("user").findOne({ email: userEmail }) ||
-                           await db.collection("users").findOne({ email: userEmail });
-      if (userDoc?.role) {
-        userRole = userDoc.role.toLowerCase();
-      }
-    }
 
     const query: any = {
       $or: [

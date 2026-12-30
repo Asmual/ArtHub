@@ -55,6 +55,7 @@ const getDashboardLinks = (role) => {
       { href: "/dashboard/admin/subscriptions", label: "Artist Subscriptions", icon: Crown },
       { href: "/dashboard/admin/artworks", label: "Manage All Artworks", icon: Shield },
       { href: "/dashboard/admin/transactions", label: "View All Transactions", icon: CreditCard },
+      { href: "/dashboard/admin/analytics", label: "Analytics Overview", icon: TrendingUp },
       { href: "/dashboard/admin/charts", label: "Charts & Analytics", icon: BarChart2 },
       { href: "/dashboard/admin/profile", label: "Profile Management", icon: User },
     ];
@@ -383,12 +384,12 @@ const Navbar = () => {
           : "bg-[color-mix(in_srgb,var(--background)_88%,transparent)] backdrop-blur-lg backdrop-saturate-150 border-b border-border-line shadow-xs"
       } text-foreground`}
       style={{
-        fontFamily: "'Montserrat', sans-serif",
+        fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif",
         WebkitBackdropFilter: isScrolled ? "blur(20px) saturate(180%)" : "blur(12px) saturate(150%)",
       }}
     >
-      <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6 w-full">
-        <div className="flex items-center h-16 gap-4">
+      <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6">
+        <div className="flex items-center h-16 gap-3 lg:gap-4">
 
           {/* BRAND LOGO */}
           <NextLink href="/" className="flex items-center gap-2.5 group shrink-0">
@@ -405,7 +406,7 @@ const Navbar = () => {
           </NextLink>
 
           {/* DESKTOP SEARCH BAR */}
-          <div ref={desktopSearchRef} className="hidden md:block flex-1 mx-3 lg:mx-6 max-w-xs lg:max-w-sm relative">
+          <div ref={desktopSearchRef} className="hidden lg:block flex-1 mx-2 xl:mx-6 max-w-xs xl:max-w-sm relative">
             <form onSubmit={handleSearchSubmit}>
               <div className={`flex items-center w-full border rounded-full px-3.5 py-1.5 gap-2 transition-all duration-200 ${
                 isSearchFocused
@@ -438,7 +439,7 @@ const Navbar = () => {
           </div>
 
           {/* DESKTOP NAV LINKS */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-6 shrink-0">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
             <NavLink href="/" active={isActive("/")}>Home</NavLink>
             <NavLink href="/browse" active={isActive("/browse")}>Browse Artworks</NavLink>
             <NavLink href="/all-artists" active={isActive("/all-artists")}>All Artists</NavLink>
@@ -446,14 +447,14 @@ const Navbar = () => {
             <NavLink href="/pricing" active={isActive("/pricing")}>Pricing</NavLink>
           </div>
 
-          {/* DESKTOP AUTH & UTILITIES SECTION */}
-          <div className="hidden md:flex items-center ml-auto gap-3 shrink-0">
-            {/* WISHLIST BUTTON */}
+          {/* RIGHT UTILITIES (Shared single NotificationBell avoids duplicate polling) */}
+          <div className="flex items-center ml-auto gap-1.5 sm:gap-2 lg:gap-3 shrink-0">
+            {/* Desktop Wishlist & Cart */}
             <button
               type="button"
               onClick={() => setIsWishlistOpen(true)}
               aria-label="Wishlist"
-              className="relative p-2 rounded-xl text-foreground/75 hover:text-red-500 hover:bg-[var(--hover-bg)] transition-colors cursor-pointer"
+              className="hidden lg:flex relative p-2 rounded-xl text-foreground/75 hover:text-red-500 hover:bg-[var(--hover-bg)] transition-colors cursor-pointer"
             >
               <Heart size={20} />
               {wishlistCount > 0 && (
@@ -463,14 +464,13 @@ const Navbar = () => {
               )}
             </button>
 
-            {/* SHOPPING CART BUTTON */}
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Cart"
-              className="relative p-2 rounded-xl text-foreground/75 hover:text-[var(--brand)] hover:bg-[var(--hover-bg)] transition-colors cursor-pointer"
+              className="relative p-2 rounded-xl text-foreground/75 hover:text-[var(--brand)] hover:bg-[var(--hover-bg)] lg:bg-transparent bg-[var(--hover-bg)] lg:border-0 border border-border-line transition-colors cursor-pointer"
             >
-              <ShoppingBag size={20} />
+              <ShoppingBag size={19} />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-[var(--brand)] text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow-sm">
                   {cartCount > 9 ? "9+" : cartCount}
@@ -478,100 +478,76 @@ const Navbar = () => {
               )}
             </button>
 
-            {/* NOTIFICATIONS */}
+            {/* Single NotificationBell instance across all viewports */}
             <NotificationBell />
 
             <ThemeToggle />
 
-            {isPending ? (
-              <div className="w-9 h-9 rounded-full border-2 border-border-line animate-pulse bg-[var(--hover-bg)]" />
-            ) : user ? (
-              <div ref={avatarRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setIsAvatarOpen((p) => !p)}
-                  className="cursor-pointer hover:scale-105 transition-transform focus:outline-none"
-                >
-                  <AvatarImage user={user} hasValidImage={hasValidImage} onImageError={handleImageError} />
-                </button>
-                {isAvatarOpen && (
-                  <AvatarDropdown
-                    user={user}
-                    hasValidImage={hasValidImage}
-                    onImageError={handleImageError}
-                    onNavigateProfile={navigateToProfile}
-                    onLogout={handleLogout}
-                    dashboardLinks={dashboardLinks}
-                    onClose={() => setIsAvatarOpen(false)}
-                    isActive={isActive}
-                  />
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center gap-3">
-                <NextLink
-                  href="/login"
-                  className="text-foreground hover:text-[var(--brand)] text-sm font-bold transition-colors px-3 py-2 border border-[var(--border-strong)] rounded-xl hover:bg-[var(--hover-bg)]"
-                >
-                  Login
-                </NextLink>
-                <NextLink
-                  href="/register"
-                  className="bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white px-5 py-2 rounded-full text-sm font-bold shadow-md transition-all"
-                >
-                  Sign Up
-                </NextLink>
-              </div>
-            )}
-          </div>
-
-          {/* MOBILE CONTROLS */}
-          <div className="flex md:hidden items-center gap-1.5 ml-auto">
-            <button
-              type="button"
-              onClick={() => setIsWishlistOpen(true)}
-              aria-label="Wishlist"
-              className="relative p-2 rounded-xl text-foreground/75 hover:text-red-500 bg-[var(--hover-bg)] border border-border-line transition-colors cursor-pointer"
-            >
-              <Heart size={18} />
-              {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-bold rounded-full w-3.5 h-3.5 flex items-center justify-center">
-                  {wishlistCount}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsCartOpen(true)}
-              aria-label="Shopping Cart"
-              className="relative p-2 rounded-xl text-foreground/75 hover:text-[var(--brand)] bg-[var(--hover-bg)] border border-border-line transition-colors cursor-pointer"
-            >
-              <ShoppingBag size={18} />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[var(--brand)] text-white text-[9px] font-bold rounded-full w-3.5 h-3.5 flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-            <NotificationBell />
-            <ThemeToggle />
+            {/* Mobile Search Toggle */}
             <button
               type="button"
               onClick={() => setIsMobileSearchOpen((p) => !p)}
               aria-label="Toggle search"
-              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+              className={`lg:hidden p-2 rounded-xl border transition-colors cursor-pointer ${
                 isMobileSearchOpen
                   ? "text-[var(--brand)] bg-[var(--brand)]/10 border-[var(--brand)]/30"
-                  : "text-foreground/80 bg-[var(--hover-bg)] border-border-line hover:bg-[var(--hover-bg)]"
+                  : "text-foreground/80 bg-[var(--hover-bg)] border-border-line"
               }`}
             >
               <Search size={18} />
             </button>
+
+            {/* Desktop Auth / Avatar */}
+            <div className="hidden lg:flex items-center gap-3">
+              {isPending ? (
+                <div className="w-9 h-9 rounded-full border-2 border-border-line animate-pulse bg-[var(--hover-bg)]" />
+              ) : user ? (
+                <div ref={avatarRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setIsAvatarOpen((p) => !p)}
+                    aria-label="Account menu"
+                    className="cursor-pointer hover:scale-105 transition-transform focus:outline-none"
+                  >
+                    <AvatarImage user={user} hasValidImage={hasValidImage} onImageError={handleImageError} />
+                  </button>
+                  {isAvatarOpen && (
+                    <AvatarDropdown
+                      user={user}
+                      hasValidImage={hasValidImage}
+                      onImageError={handleImageError}
+                      onNavigateProfile={navigateToProfile}
+                      onLogout={handleLogout}
+                      dashboardLinks={dashboardLinks}
+                      onClose={() => setIsAvatarOpen(false)}
+                      isActive={isActive}
+                    />
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center gap-3">
+                  <NextLink
+                    href="/login"
+                    className="text-foreground hover:text-[var(--brand)] text-sm font-bold transition-colors px-3 py-2 border border-[var(--border-strong)] rounded-xl hover:bg-[var(--hover-bg)]"
+                  >
+                    Login
+                  </NextLink>
+                  <NextLink
+                    href="/register"
+                    className="bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white px-5 py-2 rounded-full text-sm font-bold shadow-md transition-all"
+                  >
+                    Sign Up
+                  </NextLink>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile/Tablet Menu Toggle */}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((p) => !p)}
               aria-label="Toggle menu"
-              className="p-2 rounded-xl bg-[var(--hover-bg)] border border-border-line text-foreground hover:text-[var(--brand)] transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-xl bg-[var(--hover-bg)] border border-border-line text-foreground hover:text-[var(--brand)] transition-colors cursor-pointer"
             >
               {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -584,7 +560,7 @@ const Navbar = () => {
       {isMobileSearchOpen && (
         <div
           ref={mobileSearchRef}
-          className="absolute top-16 left-0 w-full md:hidden bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] backdrop-blur-2xl border-t border-white/10 shadow-xl z-50 px-4 py-3"
+          className="absolute top-16 left-0 w-full lg:hidden bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] backdrop-blur-2xl border-t border-white/10 shadow-xl z-50 px-4 py-3"
         >
           <form onSubmit={handleSearchSubmit}>
             <div className="flex items-center border border-border-line bg-[var(--hover-bg)] rounded-full px-4 py-2 gap-2 focus-within:border-[var(--brand)]/50 transition-colors">
@@ -618,7 +594,7 @@ const Navbar = () => {
 
       {/* MOBILE DRAWER MENU */}
       {isMobileMenuOpen && (
-        <div className="absolute top-16 left-0 w-full md:hidden bg-[color-mix(in_srgb,var(--surface)_94%,transparent)] backdrop-blur-2xl border-t border-white/10 shadow-2xl z-50 max-h-[calc(100vh-64px)] overflow-y-auto">
+        <div className="absolute top-16 left-0 w-full lg:hidden bg-[color-mix(in_srgb,var(--surface)_94%,transparent)] backdrop-blur-2xl border-t border-white/10 shadow-2xl z-50 max-h-[calc(100vh-64px)] overflow-y-auto">
           <div className="flex flex-col items-center gap-2 px-6 pt-5 pb-6">
 
             <NextLink

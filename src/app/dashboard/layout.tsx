@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Sidebar from "./components/Sidebar";
 import Navbar from "@/components/shared/Navbar";
 import { usePathname, useRouter } from "next/navigation";
@@ -14,6 +14,12 @@ export default function DashboardLayout({ children }) {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
 
+  useEffect(() => {
+    if (!isPending && !user) {
+      router.replace(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
+    }
+  }, [isPending, user, pathname, router]);
+
   // 1. Loading state while authentication credentials resolve
   if (isPending) {
     return (
@@ -26,9 +32,8 @@ export default function DashboardLayout({ children }) {
     );
   }
 
-  // 2. Unauthenticated access: redirect to login
+  // 2. Unauthenticated access: show loader while useEffect redirects
   if (!user) {
-    router.replace(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
     return (
       <div className="flex flex-col min-h-screen bg-background text-foreground">
         <Navbar />

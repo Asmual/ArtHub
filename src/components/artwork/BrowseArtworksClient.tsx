@@ -94,7 +94,8 @@ export default function BrowseArtworksClient({
     }
 
     if (selectedCategory !== "All") {
-      result = result.filter((art) => art.category === selectedCategory);
+      const targetCat = selectedCategory.toLowerCase();
+      result = result.filter((art) => art.category?.toLowerCase() === targetCat);
     }
 
     if (availability === "Available") {
@@ -114,6 +115,10 @@ export default function BrowseArtworksClient({
       result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     } else if (sortBy === "oldest") {
       result.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+    } else if (sortBy === "price-asc") {
+      result.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+    } else if (sortBy === "price-desc") {
+      result.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
     }
 
     return result;

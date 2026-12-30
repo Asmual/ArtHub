@@ -448,7 +448,7 @@ export default function AdminUsersDashboard() {
                             {/* Role Selector */}
                             <select
                               value={u.role || "user"}
-                              onChange={(e) => handleRoleChangeTrigger(u, e.target.value)}
+
                               className="bg-[var(--background)] border border-[var(--border-line)] text-[var(--text-main)] text-[11px] font-bold py-1 px-2 rounded-lg outline-none focus:border-[#df6742] cursor-pointer transition-colors"
                             >
                               <option value="user">User</option>
@@ -459,7 +459,7 @@ export default function AdminUsersDashboard() {
                             {/* Block / Unblock Button */}
                             <button
                               type="button"
-                              onClick={() => handleToggleBlock(u)}
+
                               title={isBlocked ? "Unblock user" : "Block user"}
                               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                                 isBlocked
@@ -473,7 +473,7 @@ export default function AdminUsersDashboard() {
                             {/* Send Notice Button */}
                             <button
                               type="button"
-                              onClick={() => triggerSendNotice(u)}
+
                               title="Send direct notice to user/artist"
                               className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 hover:bg-blue-500 hover:text-white transition-colors cursor-pointer"
                             >
@@ -483,7 +483,7 @@ export default function AdminUsersDashboard() {
                             {/* Delete User Button */}
                             <button
                               type="button"
-                              onClick={() => triggerDeletePrompt(u)}
+
                               title="Delete user"
                               className="p-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
                             >

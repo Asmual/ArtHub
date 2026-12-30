@@ -82,24 +82,34 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
 
     const artId = (artwork._id || artwork.id).toString();
+    const maxStock = typeof artwork.quantity === "number" && artwork.quantity > 0 ? artwork.quantity : undefined;
+    const requestedQty = typeof artwork.selectedQuantity === "number" && artwork.selectedQuantity > 0
+      ? artwork.selectedQuantity
+      : 1;
     const existingIndex = cartItems.findIndex(
       (item) => (item._id || item.id || "").toString() === artId
     );
 
-    const addQuantity = typeof artwork.quantity === "number" && artwork.quantity > 0 ? artwork.quantity : 1;
-
     if (existingIndex > -1) {
+      const currentQty = cartItems[existingIndex].quantity || 1;
+      const nextQty = currentQty + requestedQty;
+      if (maxStock !== undefined && nextQty > maxStock) {
+        toast.error(`Only ${maxStock} item(s) available in stock.`);
+        return;
+      }
       setCartItems((prev) =>
         prev.map((item, idx) =>
           idx === existingIndex
-            ? { ...item, quantity: (item.quantity || 1) + addQuantity }
+            ? { ...item, quantity: nextQty }
             : item
         )
       );
-      toast.success(`Updated cart quantity (+${addQuantity})`);
+      toast.success(`Updated cart quantity (${nextQty})`);
       setIsCartOpen(true);
       return;
     }
+
+    const initialQty = maxStock !== undefined ? Math.min(requestedQty, maxStock) : requestedQty;
 
     const itemToAdd: CartItem = {
       _id: artId,
@@ -110,7 +120,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       artistName: artwork.artistName || artwork.artist?.name || "Original Artist",
       artistEmail: artwork.artistEmail || artwork.userEmail || "",
       category: artwork.category || "Artwork",
-      quantity: addQuantity,
+      quantity: initialQty,
     };
 
     setCartItems((prev) => [itemToAdd, ...prev]);
@@ -174,6 +184,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setWishlistItems((prev) => prev.filter((item) => (item._id || item.id || "").toString() !== artId));
       toast.success("Removed from wishlist");
     } else {
+      const isSold = Boolean(
+        artwork.isSold === true ||
+        artwork.status === "sold" ||
+        artwork.status === "out_of_stock" ||
+        (typeof artwork.quantity === "number" && artwork.quantity <= 0)
+      );
       const itemToAdd: CartItem = {
         _id: artId,
         id: artId,
@@ -182,6 +198,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         price: Number(artwork.price || 0),
         artistName: artwork.artistName || artwork.artist?.name || "Original Artist",
         category: artwork.category || "Artwork",
+        isSold,
       };
       setWishlistItems((prev) => [itemToAdd, ...prev]);
       toast.success("Saved to wishlist!");
@@ -196,7 +213,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   // Aggregated calculations
-  const cartCount = cartItems.length;
+  const cartCount = cartItems.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
   const wishlistCount = wishlistItems.length;
   const cartTotal = cartItems.reduce(
     (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1),

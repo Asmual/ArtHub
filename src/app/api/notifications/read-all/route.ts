@@ -6,23 +6,23 @@ export const dynamic = "force-dynamic";
 
 export async function PATCH(req: Request) {
   try {
-    let user = await getAuthenticatedUser(req);
-    let userEmail = user?.email?.toLowerCase();
-
-    if (!userEmail) {
-      const { searchParams } = new URL(req.url);
-      userEmail = searchParams.get("email")?.toLowerCase();
-    }
-
-    if (!userEmail) {
+    const user = await getAuthenticatedUser(req);
+    if (!user?.email) {
       return NextResponse.json({ error: true, message: "Authentication required." }, { status: 401 });
     }
 
+    const userEmail = user.email.toLowerCase();
+    const userRole = (user.role || "user").toLowerCase();
     const db = await getDB();
 
     await db.collection("notifications").updateMany(
       {
-        $or: [{ recipientEmail: userEmail }, { recipientEmail: "all" }],
+        $or: [
+          { recipientEmail: userEmail },
+          { recipientEmail: "all" },
+          { recipientRole: userRole },
+          { recipientRole: "all" },
+        ],
         read: { $ne: true },
       },
       {

@@ -374,7 +374,7 @@ export default function AiArtAdvisor() {
                                       </Link>
                                       <button
                                         type="button"
-                                        onClick={() => handleAdvisorBuyNow(art)}
+
                                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#df6742] hover:bg-[#c55332] text-white text-[10px] font-semibold transition-colors cursor-pointer"
                                       >
                                         <ShoppingBag size={10} />

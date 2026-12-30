@@ -31,7 +31,7 @@ export default async function BrowseArtworksPage({ searchParams }) {
 
   try {
     const db = await getDB();
-    const finalFilter: any = {};
+    const finalFilter: any = { isDraft: { $ne: true } };
 
     // 1. Search Logic (Title, Category, Artist Name, or Artist Email)
     if (search.trim() && search !== "undefined" && search !== "null") {

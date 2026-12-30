@@ -31,6 +31,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       updateDoc.status = status;
     }
     if (role) {
+      const allowedRoles = ["user", "artist", "admin"];
+      if (!allowedRoles.includes(role)) {
+        return NextResponse.json({ error: true, message: "Invalid role assigned." }, { status: 400 });
+      }
       updateDoc.role = role;
     }
 
@@ -65,6 +69,20 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       }).catch((e: any) => console.warn("Failed to insert notification:", e.message));
     }
 
+    if (updatedUser?.email && role) {
+      await db.collection("notifications").insertOne({
+        recipientEmail: updatedUser.email.toLowerCase(),
+        recipientRole: role,
+        sender: "admin",
+        title: "Account Role Updated",
+        message: `Your ArtHub account role has been updated to "${role.toUpperCase()}" by Platform Administration.`,
+        type: "account_status",
+        severity: "info",
+        read: false,
+        createdAt: new Date(),
+      }).catch((e: any) => console.warn("Failed to insert role notification:", e.message));
+    }
+
     return NextResponse.json({
       success: true,
       message: "User updated successfully.",
@@ -94,7 +112,38 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
       query = { $or: [{ _id: new ObjectId(id) }, { id }] };
     }
 
-    const result = await db.collection("user").deleteOne(query);
+    const targetUser: any = await db.collection("user").findOne(query);
+    if (!targetUser) {
+      return NextResponse.json({ error: true, message: "User not found." }, { status: 404 });
+    }
+
+    if (
+      targetUser.email &&
+      authCheck.user.email &&
+      targetUser.email.toLowerCase() === authCheck.user.email.toLowerCase()
+    ) {
+      return NextResponse.json(
+        { error: true, message: "Administrators cannot delete their own active account." },
+        { status: 400 }
+      );
+    }
+
+    if (targetUser.email) {
+      await db.collection("notifications").insertOne({
+        recipientEmail: targetUser.email.toLowerCase(),
+        recipientRole: targetUser.role || "user",
+        sender: "admin",
+        senderEmail: authCheck.user.email,
+        title: "Account Removed by Administration",
+        message: "Your ArtHub account has been permanently removed by Platform Administration. If you believe this was an error, please contact support.",
+        type: "account_status",
+        severity: "error",
+        read: false,
+        createdAt: new Date(),
+      }).catch((e: any) => console.warn("Failed to log deletion notification:", e.message));
+    }
+
+    const result = await db.collection("user").deleteOne({ _id: targetUser._id });
 
     if (result.deletedCount === 0) {
       return NextResponse.json({ error: true, message: "User not found." }, { status: 404 });

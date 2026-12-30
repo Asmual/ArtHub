@@ -2,10 +2,10 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { ShieldCheck, Eye, Palette, ExternalLink, Lock } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ShieldCheck, Palette, ExternalLink, Lock, Eye } from "lucide-react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 import DashboardContentLoader from "@/components/dashboard/DashboardContentLoader";
 import { getAuthToken } from "@/lib/auth-utils";
 

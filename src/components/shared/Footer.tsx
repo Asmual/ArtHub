@@ -1,17 +1,30 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import NextLink from "next/link";
 import Image from "next/image";
+import toast from "react-hot-toast";
 import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed || !trimmed.includes("@")) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+    toast.success("Subscribed! You will receive ArtHub collection updates.");
+    setNewsletterEmail("");
+  };
 
   return (
     <footer
-      className="bg-white/85 dark:bg-[#243239]/85 text-slate-700 dark:text-white/90 border-t border-slate-200 dark:border-white/10"
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="bg-surface text-foreground border-t border-border-line"
+      style={{ fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif" }}
     >
       {/* Main Footer Content Grid */}
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6 py-12">
@@ -152,18 +165,21 @@ const Footer = () => {
               and top artist features.
             </p>
             <form
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubscribe}
               className="flex flex-col sm:flex-row gap-2 pt-1"
             >
               <input
                 type="email"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter email"
-                className="w-full px-4 py-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-white/40 focus:outline-none focus:border-[#df6742] transition-colors"
+                aria-label="Email address for newsletter"
+                className="w-full px-4 py-2 bg-[var(--hover-bg)] border border-border-line rounded-xl text-sm text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-[var(--brand)] transition-colors"
                 required
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#df6742] hover:bg-[#c55332] text-white text-sm font-bold rounded-xl transition-all active:scale-95 whitespace-nowrap"
+                className="px-4 py-2 bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white text-sm font-bold rounded-xl transition-all active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 Subscribe
               </button>

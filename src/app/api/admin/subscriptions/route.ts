@@ -110,6 +110,7 @@ export async function PUT(req: Request) {
 
     if (targetPlan) {
       updateDoc.plan = targetPlan;
+      updateDoc.subscriptionTier = targetPlan;
     }
 
     const currentSub = ((await db.collection("user").findOne({ email })) as any)?.subscription || {};
@@ -122,6 +123,20 @@ export async function PUT(req: Request) {
 
     await db.collection("user").updateOne({ email }, { $set: updateDoc });
     await db.collection("users").updateOne({ email }, { $set: updateDoc });
+
+    // Notify artist about subscription status update
+    await db.collection("notifications").insertOne({
+      recipientEmail: email.toLowerCase(),
+      recipientRole: "artist",
+      sender: "admin",
+      senderEmail: authCheck.user.email,
+      title: "Subscription Status Updated",
+      message: `Your artist subscription plan is now "${(updateDoc.plan || currentSub.plan || "free").toUpperCase()}" (Status: ${targetStatus.toUpperCase()}).`,
+      type: "account_status",
+      severity: targetStatus === "suspended" || targetStatus === "canceled" ? "warning" : "info",
+      read: false,
+      createdAt: now,
+    }).catch((e: any) => console.warn("Failed to insert subscription notification:", e.message));
 
     return NextResponse.json({
       success: true,
