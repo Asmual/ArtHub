@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDB } from "@/lib/mongodb";
 import { getAuthenticatedUser } from "@/lib/api-guard";
+import { getScopeFilter, isDemoUser } from "@/lib/demo-config";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,8 @@ export async function GET(req: Request) {
     const limit = parseInt(searchParams.get("limit") || "50", 10);
 
     const db = await getDB();
-    const filter: any = {};
+    const authUser = await getAuthenticatedUser(req);
+    const filter: any = { ...getScopeFilter(authUser) };
 
     if (email) {
       filter.$or = [
@@ -132,11 +134,13 @@ export async function POST(req: Request) {
 
     const qty = typeof body.quantity === "number" ? body.quantity : 1;
     const isSold = qty === 0;
+    const demoFlag = isDemoUser(authUser);
     const doc = {
       ...body,
       quantity: qty,
       isSold,
       status: isSold ? "sold" : "available",
+      isDemo: demoFlag,
       createdAt: new Date(),
       updatedAt: new Date(),
     };

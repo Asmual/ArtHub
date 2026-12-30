@@ -1,0 +1,162 @@
+@plugin "daisyui";
+@import "@heroui/styles";
+
+/* ============================================
+   FIX: Bind Tailwind's `dark:` variant strictly to
+   the app's manual theme toggle (.dark class or
+   [data-theme="dark"]), NOT to the OS/browser
+   `prefers-color-scheme`. Without this, `dark:`
+   utilities were falling back to system preference,
+   which is why the Filters panel background and
+   input text stayed dark even when the app was
+   switched to Light mode.
+============================================ */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================
+   THEME TOKENS
+   Default = Dark Mode
+   Light Mode = Soft Gray (not pure white)
+============================================ */
+
+:root {
+  /* Dark theme (default) */
+  --background: #2f3f48;
+  --surface: #243239;
+  --surface-elevated: #2b3a42;
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-subtle: rgba(255, 255, 255, 0.35);
+  --border-line: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --hover-bg: rgba(255, 255, 255, 0.06);
+  --brand: #df6742;
+  --brand-hover: #c55332;
+}
+
+.light,
+[data-theme="light"] {
+  /* Light theme (soft gray, easy on eyes) */
+  --background: #f3f4f6;
+  --surface: #ffffff;
+  --surface-elevated: #fafafa;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --border-line: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --hover-bg: rgba(15, 23, 42, 0.05);
+  --brand: #df6742;
+  --brand-hover: #c55332;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text-main);
+  --color-surface: var(--surface);
+  --color-border-line: var(--border-line);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background-color: var(--background);
+}
+
+/* FIX: color-scheme must follow the active theme, not be
+   hardcoded to "dark" for every page. A forced
+   `color-scheme: dark` makes the browser render native
+   form controls (input text, placeholders, autofill,
+   scrollbars) with dark-mode defaults even while the app
+   is visually in Light mode — this was the direct cause
+   of invisible white input text in Light mode. */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-main);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Swiper pagination */
+.custom-swiper-container .swiper-pagination {
+  bottom: 2rem !important;
+}
+.custom-swiper-container .swiper-pagination-bullet {
+  width: 0.5rem !important;
+  height: 0.5rem !important;
+  margin-left: 0.375rem !important;
+  margin-right: 0.375rem !important;
+  background-color: rgba(255, 255, 255, 0.35) !important;
+  opacity: 1 !important;
+  transition: all 350ms !important;
+}
+.custom-swiper-container .swiper-pagination-bullet-active {
+  width: 2rem !important;
+  background-color: var(--brand) !important;
+  border-radius: 9999px !important;
+}
+
+/* ============================================
+   LENIS SMOOTH SCROLLING
+   Provides inertial, buttery-smooth scrolling
+   across all viewports and devices.
+   ============================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ============================================
+   DRAWER & MODAL ANIMATIONS
+============================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out both;
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

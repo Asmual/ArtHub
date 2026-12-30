@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/purity */
+﻿/* eslint-disable react-hooks/purity */
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
@@ -767,11 +767,11 @@ const ReviewSection = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-neutral-700/40">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <MessageSquare className="w-5 h-5 text-[#df6742]" />
+            <MessageSquare className="w-5 h-5 text-[var(--primary)]" />
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Customer Reviews & Ratings
             </h2>
-            <span className="text-xs font-bold bg-[#df6742]/10 dark:bg-[#df6742]/20 text-[#df6742] px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-bold bg-[var(--primary)]/10 dark:bg-[var(--primary)]/20 text-[var(--primary)] px-2.5 py-0.5 rounded-full">
               {reviewCount}
             </span>
           </div>
@@ -811,7 +811,7 @@ const ReviewSection = ({
           </div>
           <Link
             href="/login"
-            className="bg-[#df6742] hover:bg-[#c5522f] text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-sm shrink-0"
+            className="bg-[var(--primary)] hover:bg-[#c5522f] text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-all shadow-sm shrink-0"
           >
             Sign In to Review
           </Link>
@@ -900,7 +900,7 @@ const ReviewSection = ({
               onChange={(e) => setText(e.target.value)}
               placeholder="What do you think of this artwork? Share framing, texture, brushwork, aesthetic quality..."
               rows={3}
-              className="w-full text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-500 bg-white dark:bg-black/30 border border-slate-200 dark:border-neutral-700/80 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-[#df6742]/30 focus:border-[#df6742] transition-all resize-none"
+              className="w-full text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-neutral-500 bg-white dark:bg-black/30 border border-slate-200 dark:border-neutral-700/80 rounded-xl p-3.5 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 focus:border-[var(--primary)] transition-all resize-none"
             />
           </div>
 
@@ -908,7 +908,7 @@ const ReviewSection = ({
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-700 dark:text-neutral-300 flex items-center gap-1.5">
-                <Camera className="w-4 h-4 text-[#df6742]" />
+                <Camera className="w-4 h-4 text-[var(--primary)]" />
                 Attach Photos / Screenshots (Max 3):
               </span>
               <span className="text-slate-400 font-medium">
@@ -956,7 +956,7 @@ const ReviewSection = ({
                 />
                 <label
                   htmlFor="review-image-upload"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-dashed border-slate-300 dark:border-neutral-700 text-xs font-semibold text-slate-600 dark:text-neutral-300 hover:border-[#df6742] hover:text-[#df6742] transition-colors cursor-pointer bg-white/60 dark:bg-black/20"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-dashed border-slate-300 dark:border-neutral-700 text-xs font-semibold text-slate-600 dark:text-neutral-300 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors cursor-pointer bg-white/60 dark:bg-black/20"
                 >
                   <Camera className="w-4 h-4" />
                   <span>
@@ -975,7 +975,7 @@ const ReviewSection = ({
             <button
               type="submit"
               disabled={submitting || uploadingImages || !text.trim()}
-              className="bg-[#df6742] hover:bg-[#c5522f] disabled:bg-slate-300 dark:disabled:bg-neutral-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed active:scale-[0.98]"
+              className="bg-[var(--primary)] hover:bg-[#c5522f] disabled:bg-slate-300 dark:disabled:bg-neutral-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed active:scale-[0.98]"
             >
               {(submitting || uploadingImages) && <AppSpinner size="small" />}
               {uploadingImages ? "Uploading Images..." : "Submit Review"}
@@ -1100,7 +1100,7 @@ const ReviewSection = ({
                         value={editText}
                         onChange={(e) => setEditText(e.target.value)}
                         rows={2}
-                        className="w-full text-sm text-slate-800 dark:text-white bg-slate-50 dark:bg-black/30 border border-slate-300 dark:border-neutral-700 rounded-xl p-3 focus:outline-none focus:border-[#df6742] transition-colors resize-none"
+                        className="w-full text-sm text-slate-800 dark:text-white bg-slate-50 dark:bg-black/30 border border-slate-300 dark:border-neutral-700 rounded-xl p-3 focus:outline-none focus:border-[var(--primary)] transition-colors resize-none"
                       />
 
                       {/* Edit existing images */}
@@ -1126,7 +1126,7 @@ const ReviewSection = ({
                           type="button"
                           disabled={savingEdit || !editText.trim()}
                           onClick={() => handleUpdate(rev._id)}
-                          className="bg-[#df6742] hover:bg-[#c5522f] disabled:bg-slate-300 dark:disabled:bg-neutral-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer"
+                          className="bg-[var(--primary)] hover:bg-[#c5522f] disabled:bg-slate-300 dark:disabled:bg-neutral-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                           {savingEdit && <AppSpinner size="small" />}
                           Save Changes
@@ -1155,7 +1155,7 @@ const ReviewSection = ({
                               key={i}
                               type="button"
 
-                              className="relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-700 hover:border-[#df6742] transition-all group cursor-pointer"
+                              className="relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-neutral-700 hover:border-[var(--primary)] transition-all group cursor-pointer"
                               title="Click to zoom photo"
                             >
                               <Image

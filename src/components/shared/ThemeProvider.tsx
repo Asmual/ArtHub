@@ -8,6 +8,7 @@ export function ThemeProvider({ children }) {
     <NextThemeProvider
       attribute="data-theme"
       defaultTheme="dark"
+      forcedTheme="dark"
       enableSystem={false}
       disableTransitionOnChange
     >

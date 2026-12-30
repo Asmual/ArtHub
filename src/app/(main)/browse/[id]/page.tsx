@@ -1,4 +1,4 @@
-import { getDB } from "@/lib/mongodb";
+﻿import { getDB } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import ArtworkDetailsClient from "@/components/artwork/ArtworkDetailsClient";
 
@@ -11,7 +11,7 @@ export default async function ArtworkDetailsPage({ params }) {
  
   if (!id || !ObjectId.isValid(id)) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#2f3f48] flex items-center justify-center text-slate-700 dark:text-white">
+      <div className="min-h-screen bg-slate-50 dark:bg-[var(--bg)] flex items-center justify-center text-slate-700 dark:text-white">
         <p className="text-lg font-semibold">Invalid Artwork Identifier!</p>
       </div>
     );
@@ -146,7 +146,7 @@ export default async function ArtworkDetailsPage({ params }) {
 
   if (!artwork) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#1e262b] flex items-center justify-center text-slate-700 dark:text-white">
+      <div className="min-h-screen bg-slate-50 dark:bg-[var(--bg-deep)] flex items-center justify-center text-slate-700 dark:text-white">
         <p className="text-lg font-semibold">Artwork Not Found!</p>
       </div>
     );

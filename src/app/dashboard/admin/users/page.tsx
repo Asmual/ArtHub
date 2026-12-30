@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
@@ -346,7 +346,7 @@ export default function AdminUsersDashboard() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-6 rounded-2xl border border-[var(--border-line)] shadow-xl">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-[#df6742]/10 text-[#df6742] rounded-xl border border-[#df6742]/20">
+            <div className="p-3 bg-[var(--primary)]/10 text-[var(--primary)] rounded-xl border border-[var(--primary)]/20">
               <Users size={24} />
             </div>
             <div>
@@ -361,7 +361,7 @@ export default function AdminUsersDashboard() {
               placeholder="Search by name, email or role..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[#df6742] rounded-xl transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--primary)] rounded-xl transition-all"
             />
           </div>
         </div>
@@ -401,7 +401,7 @@ export default function AdminUsersDashboard() {
                                 className="w-9 h-9 rounded-full object-cover border border-[var(--border-line)] shrink-0"
                               />
                             ) : (
-                              <div className="w-9 h-9 rounded-full bg-[#df6742] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                              <div className="w-9 h-9 rounded-full bg-[var(--primary)] text-white flex items-center justify-center font-bold text-xs shrink-0">
                                 {(u.name || u.email || "U").charAt(0).toUpperCase()}
                               </div>
                             )}
@@ -449,7 +449,7 @@ export default function AdminUsersDashboard() {
                             <select
                               value={u.role || "user"}
 
-                              className="bg-[var(--background)] border border-[var(--border-line)] text-[var(--text-main)] text-[11px] font-bold py-1 px-2 rounded-lg outline-none focus:border-[#df6742] cursor-pointer transition-colors"
+                              className="bg-[var(--background)] border border-[var(--border-line)] text-[var(--text-main)] text-[11px] font-bold py-1 px-2 rounded-lg outline-none focus:border-[var(--primary)] cursor-pointer transition-colors"
                             >
                               <option value="user">User</option>
                               <option value="artist">Artist</option>
@@ -526,7 +526,7 @@ export default function AdminUsersDashboard() {
                 </span>
               </p>
               <p className="pt-1">
-                From <span className="text-[#df6742] font-black uppercase">{targetUser.role || "user"}</span> to{" "}
+                From <span className="text-[var(--primary)] font-black uppercase">{targetUser.role || "user"}</span> to{" "}
                 <span className="text-emerald-400 font-black uppercase">{selectedNewRole}</span>.
               </p>
             </div>
@@ -541,7 +541,7 @@ export default function AdminUsersDashboard() {
               <button
                 onClick={confirmRoleMutation}
                 disabled={isUpdating}
-                className="px-4 py-2 bg-[#df6742] hover:bg-[#b34928] text-xs font-semibold rounded-xl text-white shadow-lg transition-all uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-xs font-semibold rounded-xl text-white shadow-lg transition-all uppercase tracking-wider flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
               >
                 {isUpdating ? (
                   <>

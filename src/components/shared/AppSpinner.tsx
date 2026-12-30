@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { OrbitProgress } from "react-loading-indicators";
@@ -25,8 +25,8 @@ export interface AppSpinnerProps {
 
 export default function AppSpinner({
   size = "small",
-  color = "#ff9003",
-  textColor = "#ff9600",
+  color = "var(--accent-light)",
+  textColor = "var(--primary)",
   variant = "spokes",
   text = "",
   className = "",

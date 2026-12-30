@@ -36,7 +36,7 @@ function generateArtCuratorMetadata(imageUrl = "") {
     tags: ["Original Artwork", "Canvas Art", "Fine Art", "Vibrant Palette", "Modern Decor", "Gallery Pick"],
     suggestedPrice,
     quantity: 10,
-    dominantColors: ["#df6742", "#eab308", "#1d9bf0", "#1e293b", "#f59e0b"],
+    dominantColors: ["#FC7418", "#FF9A3D", "#60A5FA", "#19181D", "#FBBF24"],
   };
 }
 

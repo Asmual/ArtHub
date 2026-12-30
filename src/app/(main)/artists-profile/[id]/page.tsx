@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -51,7 +51,7 @@ const PLAN_BADGES = {
   },
   pro: {
     label: "Pro Artist",
-    badgeClass: "bg-[#df6742]/10 text-[#df6742] border-[#df6742]/30",
+    badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border-[var(--primary)]/30",
     icon: Sparkles,
   },
   basic: {
@@ -172,11 +172,11 @@ export default function ArtistProfilePage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#1e262b] flex flex-col items-center justify-center text-center px-4">
+      <div className="min-h-screen bg-white dark:bg-[var(--bg-deep)] flex flex-col items-center justify-center text-center px-4">
         <p className="text-slate-500 dark:text-white/60 text-sm mb-4">{error}</p>
         <button
           onClick={() => router.back()}
-          className="text-[#df6742] text-xs font-bold hover:underline flex items-center gap-1 cursor-pointer"
+          className="text-[var(--primary)] text-xs font-bold hover:underline flex items-center gap-1 cursor-pointer"
         >
           <ArrowLeft size={14} /> Go back
         </button>
@@ -207,7 +207,7 @@ export default function ArtistProfilePage() {
     },
     {
       label: "Rating & Reviews",
-      value: "5.0 ★",
+      value: "5.0 â˜…",
       icon: <Star size={18} />,
       color: "text-amber-500 bg-amber-500/10 border-amber-500/20",
     },
@@ -215,13 +215,13 @@ export default function ArtistProfilePage() {
       label: "Market Volume",
       value: formatRevenue(stats.totalRevenue),
       icon: <DollarSign size={18} />,
-      color: "text-[#df6742] bg-[#df6742]/10 border-[#df6742]/20",
+      color: "text-[var(--primary)] bg-[var(--primary)]/10 border-[var(--primary)]/20",
     },
   ];
 
   return (
     <div
-      className="min-h-screen bg-slate-50 dark:bg-[#1e262b] pb-24 w-full text-slate-800 dark:text-white transition-colors"
+      className="min-h-screen bg-slate-50 dark:bg-[var(--bg-deep)] pb-24 w-full text-slate-800 dark:text-white transition-colors"
       style={{ fontFamily: "'Montserrat', sans-serif" }}
     >
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6 pt-8 sm:pt-10">
@@ -230,7 +230,7 @@ export default function ArtistProfilePage() {
         <div className="mb-6">
           <NextLink
             href="/all-artists"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#243239] border border-slate-200 dark:border-white/10 hover:border-[#df6742] dark:hover:border-[#df6742] text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition-all shadow-sm group"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface)] border border-slate-200 dark:border-white/10 hover:border-[var(--primary)] dark:hover:border-[var(--primary)] text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition-all shadow-sm group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
             <span>Back to All Artists</span>
@@ -238,7 +238,7 @@ export default function ArtistProfilePage() {
         </div>
 
         {/* Clean, Elegant Profile Header (Banner Completely Removed) */}
-        <div className="bg-white dark:bg-[#243239] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
+        <div className="bg-white dark:bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
           <div className="flex flex-col lg:flex-row items-center lg:items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-white/10">
             
             {/* Left: Avatar & Identity Details */}
@@ -252,12 +252,12 @@ export default function ArtistProfilePage() {
                     className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-2 border-slate-200 dark:border-white/15 shadow-lg"
                   />
                 ) : (
-                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-[#df6742] to-[#9c3819] border-2 border-white/20 flex items-center justify-center text-3xl sm:text-4xl font-black text-white shadow-lg">
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[#9c3819] border-2 border-white/20 flex items-center justify-center text-3xl sm:text-4xl font-black text-white shadow-lg">
                     {getInitials(artist?.name)}
                   </div>
                 )}
                 {/* Active Presence Dot */}
-                <span className="absolute bottom-1.5 right-1.5 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-[#243239] shadow-sm" />
+                <span className="absolute bottom-1.5 right-1.5 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-[var(--surface)] shadow-sm" />
               </div>
 
               {/* Identity & Badges */}
@@ -282,7 +282,7 @@ export default function ArtistProfilePage() {
                 </h1>
 
                 {/* Specialty */}
-                <p className="text-xs sm:text-sm text-[#df6742] font-semibold uppercase tracking-wider">
+                <p className="text-xs sm:text-sm text-[var(--primary)] font-semibold uppercase tracking-wider">
                   {artist?.specialty || artist?.speciality || "Fine Art & Contemporary Painting"}
                 </p>
 
@@ -326,7 +326,7 @@ export default function ArtistProfilePage() {
                 </a>
                 <a
                   href={`mailto:${artist?.email || "artist@arthub.com"}`}
-                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-white/60 hover:text-[#df6742] hover:border-[#df6742]/40 transition-colors"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-white/60 hover:text-[var(--primary)] hover:border-[var(--primary)]/40 transition-colors"
                   title="Contact Artist"
                 >
                   <MdEmail size={15} />
@@ -335,7 +335,7 @@ export default function ArtistProfilePage() {
 
               <NextLink
                 href={`/browse?artistId=${artistId}`}
-                className="bg-[#df6742] hover:bg-[#ca5633] text-white px-6 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all shadow-md active:scale-95 text-center"
+                className="bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-6 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all shadow-md active:scale-95 text-center"
               >
                 Browse Collections
               </NextLink>
@@ -355,13 +355,13 @@ export default function ArtistProfilePage() {
           {STAT_ITEMS.map(({ label, value, icon, color }) => (
             <div
               key={label}
-              className="bg-white dark:bg-[#243239] border border-slate-200 dark:border-white/10 rounded-2xl p-5 flex items-center justify-between shadow-sm group hover:border-[#df6742]/40 transition-all"
+              className="bg-white dark:bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-2xl p-5 flex items-center justify-between shadow-sm group hover:border-[var(--primary)]/40 transition-all"
             >
               <div>
                 <span className="text-[11px] text-slate-400 dark:text-white/50 uppercase font-bold tracking-wider block mb-1">
                   {label}
                 </span>
-                <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white group-hover:text-[#df6742] transition-colors">
+                <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white group-hover:text-[var(--primary)] transition-colors">
                   {value}
                 </span>
               </div>
@@ -377,7 +377,7 @@ export default function ArtistProfilePage() {
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
             <h2 className="text-xl font-extrabold text-slate-800 dark:text-white tracking-tight flex items-center gap-2.5">
               <span>Creator Masterpieces</span>
-              <span className="bg-[#df6742]/10 text-[#df6742] text-xs font-bold px-2.5 py-0.5 rounded-full">
+              <span className="bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-bold px-2.5 py-0.5 rounded-full">
                 {artworks.length} Total
               </span>
             </h2>
@@ -385,7 +385,7 @@ export default function ArtistProfilePage() {
               <button
                 type="button"
                 onClick={() => setShowAll(!showAll)}
-                className="text-[#df6742] text-xs font-bold hover:text-[#ca5633] transition-colors uppercase tracking-wider cursor-pointer"
+                className="text-[var(--primary)] text-xs font-bold hover:text-[var(--primary-hover)] transition-colors uppercase tracking-wider cursor-pointer"
               >
                 {showAll ? "Show Less" : "See All Masterworks"}
               </button>
@@ -393,7 +393,7 @@ export default function ArtistProfilePage() {
           </div>
 
           {artworks.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 border border-slate-200 dark:border-white/10 rounded-3xl bg-white dark:bg-[#243239] shadow-sm">
+            <div className="flex flex-col items-center justify-center py-20 border border-slate-200 dark:border-white/10 rounded-3xl bg-white dark:bg-[var(--surface)] shadow-sm">
               <Palette size={36} className="text-slate-300 dark:text-white/20 mb-3" />
               <p className="text-slate-400 dark:text-white/40 text-sm font-semibold">
                 No cataloged artworks found for this artist yet.

@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import { ObjectId } from "mongodb";
 import { getDB } from "@/lib/mongodb";
 import BrowseArtworksClient from "@/components/artwork/BrowseArtworksClient";
@@ -31,7 +31,7 @@ export default async function BrowseArtworksPage({ searchParams }) {
 
   try {
     const db = await getDB();
-    const finalFilter: any = { isDraft: { $ne: true } };
+    const finalFilter: any = { isDraft: { $ne: true }, isDemo: { $ne: true } };
 
     // 1. Search Logic (Title, Category, Artist Name, or Artist Email)
     if (search.trim() && search !== "undefined" && search !== "null") {
@@ -213,7 +213,7 @@ export default async function BrowseArtworksPage({ searchParams }) {
     <Suspense
       key={JSON.stringify(params)} // Forces Suspense to trigger loading state when URL search parameters change
       fallback={
-        <div className="min-h-screen bg-slate-50 dark:bg-[#2f3f48] flex items-center justify-center">
+        <div className="min-h-screen bg-slate-50 dark:bg-[var(--bg)] flex items-center justify-center">
           <p className="text-slate-600 dark:text-white text-sm font-medium animate-pulse">
             Querying Catalog Databases...
           </p>

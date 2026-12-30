@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -149,7 +149,7 @@ export default function AdminDashboardOverview({ session: initialSession }) {
        value: dashboardData.totalUsers.toLocaleString(),
        icon: Users,
        change: "Registered accounts",
-       color: "text-[#df6742]",
+       color: "text-[var(--primary)]",
      },
      {
        label: "Verified Artworks",
@@ -238,7 +238,7 @@ export default function AdminDashboardOverview({ session: initialSession }) {
            <h2 className="text-base font-bold text-[var(--text-main)]">Recent Sales</h2>
            <Link
              href="/dashboard/admin/transactions"
-             className="text-xs font-bold text-[#df6742] bg-[#df6742]/5 hover:bg-[#df6742]/10 border border-[#df6742]/10 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all"
+             className="text-xs font-bold text-[var(--primary)] bg-[var(--primary)]/5 hover:bg-[var(--primary)]/10 border border-[var(--primary)]/10 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all"
            >
              View All <ArrowUpRight className="w-3.5 h-3.5" />
            </Link>
@@ -296,7 +296,7 @@ export default function AdminDashboardOverview({ session: initialSession }) {
            </p>
            <Link
              href="/dashboard/admin/charts"
-             className="inline-flex items-center gap-2 bg-[#df6742] hover:bg-[#c95835] text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-colors shadow-md w-fit"
+             className="inline-flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-colors shadow-md w-fit"
            >
              Launch Charts <ArrowUpRight className="w-4 h-4" />
            </Link>

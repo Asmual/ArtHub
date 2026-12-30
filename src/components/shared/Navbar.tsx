@@ -8,7 +8,6 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
 import toast from "react-hot-toast";
-import ThemeToggle from "@/components/shared/ThemeToggle";
 import {
   ChevronDown, Search, LayoutDashboard, ShoppingBag, ImageIcon,
   User, Palette, PlusSquare, TrendingUp, Users, Shield, CreditCard,
@@ -80,11 +79,13 @@ const NavLink = ({ href, children, active }) => (
   <NextLink
     href={href}
     className={`text-sm font-semibold tracking-wide transition-colors duration-200 relative py-1 whitespace-nowrap ${
-      active ? "text-[var(--brand)]" : "text-foreground/90 hover:text-[var(--brand)]"
+      active ? "text-[var(--text)]" : "text-[var(--text-muted)] hover:text-[var(--text)]"
     }`}
   >
     {children}
-    {active && <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[var(--brand)] rounded-full" />}
+    {active && (
+      <span className="absolute -bottom-0.5 left-0 w-full h-0.5 bg-[var(--primary)] rounded-full transition-all duration-200" />
+    )}
   </NextLink>
 );
 
@@ -169,66 +170,80 @@ const AvatarDropdown = ({
       ? "Artist"
       : "Buyer";
 
+  const rolePath = user?.role === "admin" ? "admin" : user?.role === "artist" ? "artist" : "user";
+  const dashboardHref = `/dashboard/${rolePath}`;
+  const profileHref = `/dashboard/${rolePath}/profile`;
+
   return (
-    <div className="absolute right-0 top-full mt-2 w-64 bg-[color-mix(in_srgb,var(--surface)_90%,transparent)] backdrop-blur-xl border border-white/10 dark:border-white/10 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.25)] z-50 overflow-hidden">
-      {/* Compact Header: Avatar + Name + Role Badge */}
-      <div className="px-3.5 py-2.5 bg-transparent border-b border-border-line flex items-center gap-3">
+    <div className="absolute right-0 top-full mt-2.5 w-72 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-[0_18px_48px_rgba(0,0,0,0.55)] z-50 overflow-hidden">
+      {/* Header: Avatar + Name + Role Badge */}
+      <div className="px-4 py-4 border-b border-[var(--border)] flex items-center gap-3.5">
         <button
           onClick={onNavigateProfile}
           type="button"
           className="cursor-pointer focus:outline-none shrink-0"
-          title="View Profile"
+          title="Profile Management"
         >
           <AvatarImage
             user={user}
             hasValidImage={hasValidImage}
             onImageError={onImageError}
-            size="w-9 h-9"
-            iconSize={18}
-            ringClass="ring-2 ring-[var(--brand)]/40"
+            size="w-11 h-11"
+            iconSize={22}
+            ringClass="ring-2 ring-[var(--primary)]/50"
           />
         </button>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold text-foreground truncate leading-tight">
+          <p className="text-sm font-bold text-[var(--text)] truncate leading-tight">
             {user?.name || "ArtHub User"}
           </p>
-          <span className={`inline-block px-2 py-0.5 mt-1 rounded-full text-[9px] font-bold uppercase tracking-wider text-white ${getRoleBadgeColor(user?.role)}`}>
+          <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
+            {user?.email || ""}
+          </p>
+          <span className={`inline-block px-2.5 py-0.5 mt-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white ${getRoleBadgeColor(user?.role)}`}>
             {roleDisplay}
           </span>
         </div>
       </div>
 
-      {/* DASHBOARD CONTROLS IN AVATAR DROPDOWN */}
-      {dashboardLinks.length > 0 && (
-        <div className="p-1.5 border-b border-border-line max-h-60 overflow-y-auto">
-          <div className="space-y-0.5">
-            {dashboardLinks.map(({ href, label, icon: Icon }) => (
-              <NextLink
-                key={href}
-                href={href}
-                onClick={onClose}
-                className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                  isActive(href)
-                    ? "bg-[var(--brand)] text-white shadow-xs"
-                    : "text-foreground/80 hover:text-[var(--brand)] hover:bg-[var(--hover-bg)]"
-                }`}
-              >
-                <Icon size={14} className="shrink-0" />
-                <span>{label}</span>
-              </NextLink>
-            ))}
-          </div>
-        </div>
-      )}
+      {/* Essential Account Actions Only: View Dashboard & Profile Management */}
+      <div className="p-2 border-b border-[var(--border)] space-y-1">
+        <NextLink
+          href={dashboardHref}
+          onClick={onClose}
+          className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+            isActive(dashboardHref)
+              ? "bg-[var(--primary)] text-[var(--on-primary)]"
+              : "text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--primary)]"
+          }`}
+        >
+          <LayoutDashboard size={18} className="shrink-0" />
+          <span>View Dashboard</span>
+        </NextLink>
 
-      <div className="p-1.5 bg-transparent">
+        <button
+          type="button"
+          onClick={onNavigateProfile}
+          className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer text-left ${
+            isActive(profileHref)
+              ? "bg-[var(--primary)] text-[var(--on-primary)]"
+              : "text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--primary)]"
+          }`}
+        >
+          <User size={18} className="shrink-0" />
+          <span>Profile Management</span>
+        </button>
+      </div>
+
+      {/* Logout */}
+      <div className="p-2">
         <button
           type="button"
           onClick={onLogout}
-          className="flex items-center gap-2.5 w-full px-3 py-1.5 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 transition-colors group cursor-pointer"
+          className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold text-[var(--error)] hover:bg-[var(--error)]/10 transition-colors group cursor-pointer"
         >
-          <LogOut size={14} className="group-hover:translate-x-0.5 transition-transform" />
-          Logout
+          <LogOut size={18} className="shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          <span>Logout</span>
         </button>
       </div>
     </div>
@@ -372,20 +387,26 @@ const Navbar = () => {
   };
 
   const isActive = (path) => pathname === path;
+  const isHomePage = pathname === "/";
   const dashboardLinks = user ? getDashboardLinks(user.role) : [];
   const hasValidImage = isValidImageUrl(user?.image) && !imageError;
   const handleImageError = () => setImageError(true);
 
   return (
     <nav
-      className={`sticky top-0 z-50 h-16 flex items-center transition-all duration-300 ${
-        isScrolled
-          ? "bg-[color-mix(in_srgb,var(--background)_80%,transparent)] backdrop-blur-xl backdrop-saturate-180 border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.18)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.38)]"
-          : "bg-[color-mix(in_srgb,var(--background)_88%,transparent)] backdrop-blur-lg backdrop-saturate-150 border-b border-border-line shadow-xs"
-      } text-foreground`}
+      className={`${
+        isHomePage ? "fixed top-0 left-0 right-0" : "sticky top-0"
+      } z-50 h-16 flex items-center transition-all duration-300 ${
+        isHomePage && !isScrolled
+          ? "bg-transparent border-b border-transparent shadow-none"
+          : isScrolled
+          ? "bg-[color-mix(in_srgb,var(--bg)_84%,transparent)] backdrop-blur-xl border-b border-[var(--border)] shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]"
+          : "bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] backdrop-blur-lg border-b border-[var(--border)]"
+      } text-[var(--text)]`}
       style={{
         fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif",
-        WebkitBackdropFilter: isScrolled ? "blur(20px) saturate(180%)" : "blur(12px) saturate(150%)",
+        WebkitBackdropFilter:
+          isHomePage && !isScrolled ? "none" : "blur(18px) saturate(160%)",
       }}
     >
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto px-2 sm:px-4 lg:px-6">
@@ -405,41 +426,8 @@ const Navbar = () => {
             </span>
           </NextLink>
 
-          {/* DESKTOP SEARCH BAR */}
-          <div ref={desktopSearchRef} className="hidden lg:block flex-1 mx-2 xl:mx-6 max-w-xs xl:max-w-sm relative">
-            <form onSubmit={handleSearchSubmit}>
-              <div className={`flex items-center w-full border rounded-full px-3.5 py-1.5 gap-2 transition-all duration-200 ${
-                isSearchFocused
-                  ? "border-[var(--brand)]/60 bg-[var(--hover-bg)] shadow-xs"
-                  : "border-border-line bg-[var(--hover-bg)]/60 hover:border-[var(--border-strong)]"
-              }`}>
-                <Search size={15} className={`shrink-0 ${isSearchFocused ? "text-[var(--brand)]" : "text-foreground/40"}`} />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onFocus={() => setIsSearchFocused(true)}
-                  placeholder="Search artworks by title or artist..."
-                  className="bg-transparent text-foreground text-sm placeholder-foreground/35 outline-none w-full"
-                />
-                {searchQuery && (
-                  <button type="button" onClick={() => setSearchQuery("")} className="text-foreground/40 hover:text-foreground/70 shrink-0 cursor-pointer">
-                    <X size={13} />
-                  </button>
-                )}
-              </div>
-            </form>
-            {isSearchFocused && searchQuery.trim() && (
-              <SearchSuggestions
-                isSearching={isSearching}
-                searchResults={searchResults}
-                onClose={closeDesktopSearch}
-              />
-            )}
-          </div>
-
-          {/* DESKTOP NAV LINKS */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
+          {/* DESKTOP NAV LINKS (Centered) */}
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7 mx-auto shrink-0">
             <NavLink href="/" active={isActive("/")}>Home</NavLink>
             <NavLink href="/browse" active={isActive("/browse")}>Browse Artworks</NavLink>
             <NavLink href="/all-artists" active={isActive("/all-artists")}>All Artists</NavLink>
@@ -447,8 +435,41 @@ const Navbar = () => {
             <NavLink href="/pricing" active={isActive("/pricing")}>Pricing</NavLink>
           </div>
 
-          {/* RIGHT UTILITIES (Shared single NotificationBell avoids duplicate polling) */}
-          <div className="flex items-center ml-auto gap-1.5 sm:gap-2 lg:gap-3 shrink-0">
+          {/* RIGHT UTILITIES */}
+          <div className="flex items-center ml-auto lg:ml-0 gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
+            {/* Compact Desktop Search Bar on Right Side */}
+            <div ref={desktopSearchRef} className="hidden lg:block w-36 xl:w-48 relative mr-1">
+              <form onSubmit={handleSearchSubmit}>
+                <div className={`flex items-center w-full border rounded-full px-3 py-1.5 gap-1.5 transition-all duration-200 ${
+                  isSearchFocused
+                    ? "border-[var(--primary)]/70 bg-[var(--surface-2)] shadow-xs"
+                    : "border-[var(--border)] bg-[var(--surface-2)]/60 hover:border-[var(--border-strong)]"
+                }`}>
+                  <Search size={14} className={`shrink-0 ${isSearchFocused ? "text-[var(--primary)]" : "text-[var(--text-muted)]"}`} />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onFocus={() => setIsSearchFocused(true)}
+                    placeholder="Search art..."
+                    className="bg-transparent text-[var(--text)] text-xs placeholder-[var(--text-disabled)] outline-none w-full"
+                  />
+                  {searchQuery && (
+                    <button type="button" onClick={() => setSearchQuery("")} className="text-[var(--text-muted)] hover:text-[var(--text)] shrink-0 cursor-pointer">
+                      <X size={12} />
+                    </button>
+                  )}
+                </div>
+              </form>
+              {isSearchFocused && searchQuery.trim() && (
+                <SearchSuggestions
+                  isSearching={isSearching}
+                  searchResults={searchResults}
+                  onClose={closeDesktopSearch}
+                />
+              )}
+            </div>
+
             {/* Desktop Wishlist & Cart */}
             <button
               type="button"
@@ -472,16 +493,14 @@ const Navbar = () => {
             >
               <ShoppingBag size={19} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[var(--brand)] text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow-sm">
+                <span className="absolute -top-1 -right-1 bg-[var(--primary)] text-[var(--on-primary)] text-[10px] font-black rounded-full w-4 h-4 flex items-center justify-center shadow-sm">
                   {cartCount > 9 ? "9+" : cartCount}
                 </span>
               )}
             </button>
 
-            {/* Single NotificationBell instance across all viewports */}
-            <NotificationBell />
-
-            <ThemeToggle />
+            {/* Show NotificationBell strictly inside Dashboard routes */}
+            {pathname.startsWith("/dashboard") && <NotificationBell />}
 
             {/* Mobile Search Toggle */}
             <button

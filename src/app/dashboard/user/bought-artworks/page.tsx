@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -73,8 +73,8 @@ export default function BoughtArtworksPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/5 pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-orange-50 dark:bg-[#df6742]/10 rounded-xl border border-[#df6742]/20">
-            <Palette className="w-5 h-5 text-[#df6742]" />
+          <div className="p-2.5 bg-orange-50 dark:bg-[var(--primary)]/10 rounded-xl border border-[var(--primary)]/20">
+            <Palette className="w-5 h-5 text-[var(--primary)]" />
           </div>
           <div>
             <h1 className="text-xl font-bold">My Art Collection</h1>
@@ -84,7 +84,7 @@ export default function BoughtArtworksPage() {
 
         <Link
           href="/dashboard/user"
-          className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-white/60 hover:text-[#df6742] bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 px-4 py-2 rounded-xl border border-slate-200 dark:border-white/5 transition-all w-fit"
+          className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-white/60 hover:text-[var(--primary)] bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 px-4 py-2 rounded-xl border border-slate-200 dark:border-white/5 transition-all w-fit"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
@@ -92,7 +92,7 @@ export default function BoughtArtworksPage() {
 
       {/* Empty State */}
       {orders.length === 0 ? (
-        <div className="text-center py-16 bg-white dark:bg-[#243239] rounded-2xl border border-slate-200 dark:border-white/5 space-y-3 shadow-sm">
+        <div className="text-center py-16 bg-white dark:bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/5 space-y-3 shadow-sm">
           <Palette className="w-10 h-10 mx-auto text-slate-300 dark:text-white/20" />
           <p className="text-sm font-medium text-slate-600 dark:text-white/60">Your Gallery is Empty</p>
           <p className="text-xs text-slate-400 dark:text-white/30 max-w-xs mx-auto">
@@ -100,7 +100,7 @@ export default function BoughtArtworksPage() {
           </p>
           <Link
             href="/browse"
-            className="inline-block mt-2 bg-[#df6742] hover:bg-[#c55332] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+            className="inline-block mt-2 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors shadow-md"
           >
             Explore Artworks
           </Link>
@@ -119,7 +119,7 @@ export default function BoughtArtworksPage() {
             return (
               <div
                 key={orderId}
-                className="bg-white dark:bg-[#243239] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 shadow-sm hover:border-slate-300 dark:hover:border-white/10 transition-all flex flex-col group"
+                className="bg-white dark:bg-[var(--surface)] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 shadow-sm hover:border-slate-300 dark:hover:border-white/10 transition-all flex flex-col group"
               >
                 {/* Artwork Image Container */}
                 <div className="relative aspect-4/3 bg-slate-100 dark:bg-black/20 w-full overflow-hidden border-b border-slate-200 dark:border-white/5">
@@ -165,7 +165,7 @@ export default function BoughtArtworksPage() {
                     {artworkId ? (
                       <Link
                         href={`/browse/${artworkId}`}
-                        className="flex items-center gap-1.5 text-xs font-bold text-[#df6742] bg-orange-50 dark:bg-[#df6742]/5 hover:bg-orange-100 dark:hover:bg-[#df6742]/10 border border-[#df6742]/10 px-3.5 py-2 rounded-xl transition-all group/btn"
+                        className="flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] bg-orange-50 dark:bg-[var(--primary)]/5 hover:bg-orange-100 dark:hover:bg-[var(--primary)]/10 border border-[var(--primary)]/10 px-3.5 py-2 rounded-xl transition-all group/btn"
                       >
                         View Art
                         <ExternalLink className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />

@@ -1,90 +1,133 @@
 @plugin "daisyui";
 @import "@heroui/styles";
 
-/* ============================================
-   FIX: Bind Tailwind's `dark:` variant strictly to
-   the app's manual theme toggle (.dark class or
-   [data-theme="dark"]), NOT to the OS/browser
-   `prefers-color-scheme`. Without this, `dark:`
-   utilities were falling back to system preference,
-   which is why the Filters panel background and
-   input text stayed dark even when the app was
-   switched to Light mode.
-============================================ */
+/* Bind Tailwind's dark: variant strictly to explicit dark mode */
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /* ============================================
-   THEME TOKENS
-   Default = Dark Mode
-   Light Mode = Soft Gray (not pure white)
+   ARTHUB THEME TOKENS (Single Source of Truth)
+   Deep Obsidian & Fiery Orange Accent
 ============================================ */
+:root,
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
 
-:root {
-  /* Dark theme (default) */
-  --background: #2f3f48;
-  --surface: #243239;
-  --surface-elevated: #2b3a42;
-  --text-main: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.55);
-  --text-subtle: rgba(255, 255, 255, 0.35);
-  --border-line: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --hover-bg: rgba(255, 255, 255, 0.06);
-  --brand: #df6742;
-  --brand-hover: #c55332;
-}
+  /* Core Brand Tokens */
+  --bg: #101116;
+  --bg-deep: #0b0c10;
+  --surface: #19181d;
+  --surface-2: #222227;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --text: #ffffff;
+  --text-muted: #a9a6b0;
+  --text-disabled: #6e6b75;
+  --primary: #fc7418;
+  --primary-hover: #ff8a33;
+  --primary-active: #f4570b;
+  --primary-soft: rgba(252, 116, 24, 0.14);
+  --on-primary: #1a0d04;
+  --accent-light: #ff9a3d;
+  --gradient: linear-gradient(90deg, #ff9a3d, #fc6d10);
+  --glow: 0 8px 24px rgba(252, 116, 24, 0.30);
+  --glass-bg: rgba(34, 30, 32, 0.60);
 
-.light,
-[data-theme="light"] {
-  /* Light theme (soft gray, easy on eyes) */
-  --background: #f3f4f6;
-  --surface: #ffffff;
-  --surface-elevated: #fafafa;
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-subtle: #64748b;
-  --border-line: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --hover-bg: rgba(15, 23, 42, 0.05);
-  --brand: #df6742;
-  --brand-hover: #c55332;
+  /* Semantic Status Tokens */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --info: #60a5fa;
+
+  /* Backward-compatible aliases mapped strictly to the new tokens */
+  --background: var(--bg);
+  --surface-elevated: var(--surface-2);
+  --text-main: var(--text);
+  --text-subtle: var(--text-disabled);
+  --border-line: var(--border);
+  --hover-bg: var(--surface-2);
+  --brand: var(--primary);
+  --brand-hover: var(--primary-hover);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--text-main);
+  --color-background: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-foreground: var(--text);
   --color-surface: var(--surface);
-  --color-border-line: var(--border-line);
+  --color-surface-2: var(--surface-2);
+  --color-border-line: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-on-primary: var(--on-primary);
+  --color-accent-light: var(--accent-light);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
-  background-color: var(--background);
-}
-
-/* FIX: color-scheme must follow the active theme, not be
-   hardcoded to "dark" for every page. A forced
-   `color-scheme: dark` makes the browser render native
-   form controls (input text, placeholders, autofill,
-   scrollbars) with dark-mode defaults even while the app
-   is visually in Light mode — this was the direct cause
-   of invisible white input text in Light mode. */
-.dark,
-[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-.light,
-[data-theme="light"] {
-  color-scheme: light;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--text-main);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-montserrat), "Montserrat", Arial, Helvetica, sans-serif;
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Reusable Theme Utilities */
+.btn-primary-gradient {
+  background: var(--gradient);
+  color: var(--on-primary);
+  box-shadow: var(--glow);
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary-gradient:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 28px rgba(252, 116, 24, 0.40);
+}
+
+.btn-primary-gradient:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-pill {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary-pill:hover {
+  background: var(--surface-2);
+  border-color: var(--primary);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.text-gradient-brand {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Swiper pagination */
@@ -102,15 +145,13 @@ body {
 }
 .custom-swiper-container .swiper-pagination-bullet-active {
   width: 2rem !important;
-  background-color: var(--brand) !important;
+  background-color: var(--primary) !important;
   border-radius: 9999px !important;
 }
 
 /* ============================================
    LENIS SMOOTH SCROLLING
-   Provides inertial, buttery-smooth scrolling
-   across all viewports and devices.
-   ============================================ */
+============================================ */
 html.lenis,
 html.lenis body {
   height: auto;

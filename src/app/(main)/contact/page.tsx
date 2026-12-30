@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -38,12 +38,12 @@ export default function ContactSupportPage() {
       <div className="w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto max-w-5xl space-y-12">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 text-[#df6742] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand)]/10 text-[var(--primary)] text-xs font-bold uppercase tracking-wider">
             <MessageSquare size={14} />
             <span>Customer Care &amp; Curator Desk</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-[var(--text-main)] tracking-tight">
-            Contact <span className="text-[#df6742]">ArtHub Support</span>
+            Contact <span className="text-[var(--primary)]">ArtHub Support</span>
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-xl mx-auto">
             Have a question about an artwork purchase, artist membership, or collector inquiry? We are here to help you every step of the way.
@@ -60,7 +60,7 @@ export default function ContactSupportPage() {
               </h3>
 
               <div className="flex items-start gap-3 text-xs">
-                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-[#df6742] flex items-center justify-center shrink-0 border border-orange-500/20">
+                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-[var(--primary)] flex items-center justify-center shrink-0 border border-orange-500/20">
                   <Mail size={18} />
                 </div>
                 <div>
@@ -70,17 +70,17 @@ export default function ContactSupportPage() {
               </div>
 
               <div className="flex items-start gap-3 text-xs">
-                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-[#df6742] flex items-center justify-center shrink-0 border border-orange-500/20">
+                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-[var(--primary)] flex items-center justify-center shrink-0 border border-orange-500/20">
                   <Clock size={18} />
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text-main)] block">Curator Hours</span>
-                  <span className="text-[var(--text-muted)]">Monday – Saturday: 9:00 AM – 8:00 PM (EST)</span>
+                  <span className="text-[var(--text-muted)]">Monday â€“ Saturday: 9:00 AM â€“ 8:00 PM (EST)</span>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 text-xs">
-                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-[#df6742] flex items-center justify-center shrink-0 border border-orange-500/20">
+                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-[var(--primary)] flex items-center justify-center shrink-0 border border-orange-500/20">
                   <MapPin size={18} />
                 </div>
                 <div>
@@ -93,7 +93,7 @@ export default function ContactSupportPage() {
             {/* Quick FAQ note */}
             <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-line)] shadow-sm space-y-2">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-main)] flex items-center gap-1.5">
-                <HelpCircle size={14} className="text-[#df6742]" />
+                <HelpCircle size={14} className="text-[var(--primary)]" />
                 <span>Common Inquiries</span>
               </h4>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -121,7 +121,7 @@ export default function ContactSupportPage() {
                       setMessage("");
                       setSubject("");
                     }}
-                    className="px-5 py-2 rounded-xl bg-[var(--hover-bg)] text-xs font-bold text-[var(--text-main)] hover:text-[#df6742] transition-colors cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-[var(--hover-bg)] text-xs font-bold text-[var(--text-main)] hover:text-[var(--primary)] transition-colors cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -143,7 +143,7 @@ export default function ContactSupportPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your full name"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[#df6742]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--primary)]"
                       />
                     </div>
 
@@ -157,7 +157,7 @@ export default function ContactSupportPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[#df6742]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--primary)]"
                       />
                     </div>
                   </div>
@@ -171,7 +171,7 @@ export default function ContactSupportPage() {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Artwork inquiry, subscription question, feedback..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[#df6742]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--primary)]"
                     />
                   </div>
 
@@ -185,13 +185,13 @@ export default function ContactSupportPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="How can our curator or technical team assist you?"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[#df6742] resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border-line)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--primary)] resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3 px-4 rounded-xl bg-[#df6742] hover:bg-[#c55332] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md shadow-[#df6742]/20 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 px-4 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-md shadow-[var(--primary)]/20 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Transmit Message</span>
                     <Send size={14} />

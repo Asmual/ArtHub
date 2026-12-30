@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/api-guard";
+import { getScopeFilter } from "@/lib/demo-config";
 
 export const dynamic = "force-dynamic";
 
@@ -19,15 +20,16 @@ export async function GET(req: Request) {
     }
 
     const db = await getDB();
+    const scope = getScopeFilter(authCheck.user);
 
-    // Fetch all artists and users
+    // Fetch all artists and users within current real/demo scope
     const users = await db
       .collection("user")
-      .find({}, { projection: { password: 0, hashedPassword: 0 } })
+      .find(scope, { projection: { password: 0, hashedPassword: 0 } })
       .toArray();
 
-    // Get artwork counts for each user
-    const artworks = await db.collection("artworks").find({}).toArray();
+    // Get artwork counts for each user within current real/demo scope
+    const artworks = await db.collection("artworks").find(scope).toArray();
     const artworkCountMap: Record<string, number> = {};
 
     artworks.forEach((art: any) => {

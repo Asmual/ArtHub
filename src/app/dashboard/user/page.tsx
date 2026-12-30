@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react-hooks/preserve-manual-memoization */
 "use client";
@@ -154,13 +154,13 @@ export default function UserDashboardLanding() {
       )}
 
       {/* 1. Sleek & Compact Welcome Header Banner */}
-      <div className="bg-white dark:bg-[#243239] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/5 relative overflow-hidden shadow-xs">
-        <div className="absolute -right-8 -top-8 w-36 h-36 bg-[#df6742]/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="bg-white dark:bg-[var(--surface)] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/5 relative overflow-hidden shadow-xs">
+        <div className="absolute -right-8 -top-8 w-36 h-36 bg-[var(--primary)]/10 rounded-full blur-2xl pointer-events-none" />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-orange-50 dark:bg-[#df6742]/10 border border-[#df6742]/20 rounded-md">
-              <Sparkles size={11} className="text-[#df6742]" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#df6742]">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-orange-50 dark:bg-[var(--primary)]/10 border border-[var(--primary)]/20 rounded-md">
+              <Sparkles size={11} className="text-[var(--primary)]" />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary)]">
                 Collector Portal
               </span>
             </div>
@@ -175,7 +175,7 @@ export default function UserDashboardLanding() {
           <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
             <Link
               href="/browse"
-              className="inline-flex items-center gap-1.5 bg-[#df6742] hover:bg-[#c55332] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-xs"
             >
               <Palette size={13} />
               <span>Browse Art</span>
@@ -187,7 +187,7 @@ export default function UserDashboardLanding() {
       {/* 2. Compact Overview Stat Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         {/* Total Purchases */}
-        <div className="bg-white dark:bg-[#243239] p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center justify-between shadow-xs">
+        <div className="bg-white dark:bg-[var(--surface)] p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center justify-between shadow-xs">
           <div className="space-y-0.5">
             <p className="text-[10px] font-bold text-slate-400 dark:text-white/40 uppercase tracking-wider">
               Total Purchases
@@ -203,13 +203,13 @@ export default function UserDashboardLanding() {
               Original pieces acquired
             </span>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-[#df6742]/10 border border-[#df6742]/20 flex items-center justify-center text-[#df6742] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-[var(--primary)]/10 border border-[var(--primary)]/20 flex items-center justify-center text-[var(--primary)] shrink-0">
             <ShoppingBag size={18} />
           </div>
         </div>
 
         {/* Account Security */}
-        <div className="bg-white dark:bg-[#243239] p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center justify-between shadow-xs">
+        <div className="bg-white dark:bg-[var(--surface)] p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center justify-between shadow-xs">
           <div className="space-y-0.5">
             <p className="text-[10px] font-bold text-slate-400 dark:text-white/40 uppercase tracking-wider">
               Collector Status
@@ -227,7 +227,7 @@ export default function UserDashboardLanding() {
         </div>
 
         {/* Payment Protection */}
-        <div className="bg-white dark:bg-[#243239] p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center justify-between shadow-xs">
+        <div className="bg-white dark:bg-[var(--surface)] p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center justify-between shadow-xs">
           <div className="space-y-0.5">
             <p className="text-[10px] font-bold text-slate-400 dark:text-white/40 uppercase tracking-wider">
               Payment Gateway
@@ -249,7 +249,7 @@ export default function UserDashboardLanding() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
         {/* Left Column: Quick Actions (Compact) */}
         <div className="lg:col-span-4 space-y-3.5">
-          <div className="bg-white dark:bg-[#243239] p-4 rounded-2xl border border-slate-200 dark:border-white/5 shadow-xs space-y-3">
+          <div className="bg-white dark:bg-[var(--surface)] p-4 rounded-2xl border border-slate-200 dark:border-white/5 shadow-xs space-y-3">
             <div className="border-b border-slate-200 dark:border-white/5 pb-2">
               <h3 className="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider">
                 Quick Actions
@@ -264,37 +264,37 @@ export default function UserDashboardLanding() {
                 href="/dashboard/user/purchase-history"
                 className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-black/10 hover:bg-orange-50/50 dark:hover:bg-white/5 rounded-xl border border-slate-200 dark:border-white/5 transition-colors group text-xs font-semibold"
               >
-                <span className="text-slate-700 dark:text-white/80 group-hover:text-[#df6742] transition-colors">
+                <span className="text-slate-700 dark:text-white/80 group-hover:text-[var(--primary)] transition-colors">
                   Purchase History
                 </span>
-                <ChevronRight size={14} className="text-slate-400 group-hover:text-[#df6742] group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight size={14} className="text-slate-400 group-hover:text-[var(--primary)] group-hover:translate-x-0.5 transition-all" />
               </Link>
 
               <Link
                 href="/dashboard/user/bought-artworks"
                 className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-black/10 hover:bg-orange-50/50 dark:hover:bg-white/5 rounded-xl border border-slate-200 dark:border-white/5 transition-colors group text-xs font-semibold"
               >
-                <span className="text-slate-700 dark:text-white/80 group-hover:text-[#df6742] transition-colors">
+                <span className="text-slate-700 dark:text-white/80 group-hover:text-[var(--primary)] transition-colors">
                   My Art Collection
                 </span>
-                <ChevronRight size={14} className="text-slate-400 group-hover:text-[#df6742] group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight size={14} className="text-slate-400 group-hover:text-[var(--primary)] group-hover:translate-x-0.5 transition-all" />
               </Link>
 
               <Link
                 href="/dashboard/user/profile"
                 className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-black/10 hover:bg-orange-50/50 dark:hover:bg-white/5 rounded-xl border border-slate-200 dark:border-white/5 transition-colors group text-xs font-semibold"
               >
-                <span className="text-slate-700 dark:text-white/80 group-hover:text-[#df6742] transition-colors">
+                <span className="text-slate-700 dark:text-white/80 group-hover:text-[var(--primary)] transition-colors">
                   Profile &amp; Security
                 </span>
-                <ChevronRight size={14} className="text-slate-400 group-hover:text-[#df6742] group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight size={14} className="text-slate-400 group-hover:text-[var(--primary)] group-hover:translate-x-0.5 transition-all" />
               </Link>
             </div>
           </div>
 
           {/* Collector Perks Box */}
-          <div className="p-3.5 rounded-xl bg-orange-50/40 dark:bg-[#df6742]/5 border border-[#df6742]/20 space-y-1.5">
-            <h4 className="text-[11px] font-bold text-[#df6742] uppercase tracking-wider flex items-center gap-1.5">
+          <div className="p-3.5 rounded-xl bg-orange-50/40 dark:bg-[var(--primary)]/5 border border-[var(--primary)]/20 space-y-1.5">
+            <h4 className="text-[11px] font-bold text-[var(--primary)] uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles size={12} />
               <span>Collector Privileges</span>
             </h4>
@@ -306,7 +306,7 @@ export default function UserDashboardLanding() {
 
         {/* Right Column: Recent Purchases (Contained & Responsive) */}
         <div className="lg:col-span-8">
-          <div className="bg-white dark:bg-[#243239] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/5 shadow-xs space-y-3">
+          <div className="bg-white dark:bg-[var(--surface)] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/5 pb-2.5">
               <div>
                 <h3 className="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider">
@@ -318,7 +318,7 @@ export default function UserDashboardLanding() {
               </div>
               <Link
                 href="/dashboard/user/purchase-history"
-                className="text-xs font-bold text-[#df6742] hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[var(--primary)] hover:underline flex items-center gap-1"
               >
                 <span>View All</span>
                 <ArrowRight size={12} />
@@ -342,7 +342,7 @@ export default function UserDashboardLanding() {
                   <div className="pt-1">
                     <Link
                       href="/browse"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#df6742] hover:bg-[#c55332] text-white text-xs font-bold rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-xs font-bold rounded-lg transition-colors"
                     >
                       <Palette size={12} />
                       <span>Browse Masterpieces</span>
@@ -372,7 +372,7 @@ export default function UserDashboardLanding() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <Palette size={18} className="text-[#df6742]" />
+                            <Palette size={18} className="text-[var(--primary)]" />
                           )}
                         </div>
 
@@ -384,7 +384,7 @@ export default function UserDashboardLanding() {
                             {targetArtworkId && (
                               <Link
                                 href={`/browse/${targetArtworkId}`}
-                                className="text-slate-400 hover:text-[#df6742] shrink-0 transition-colors"
+                                className="text-slate-400 hover:text-[var(--primary)] shrink-0 transition-colors"
                                 title="Inspect Artwork"
                               >
                                 <ExternalLink size={11} />

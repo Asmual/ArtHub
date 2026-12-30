@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { FaChartBar, FaUsers, FaPalette, FaDollarSign, FaChartLine, FaChartPie } from "react-icons/fa";
@@ -7,7 +7,7 @@ import { authClient } from "@/lib/auth-client";
 import DashboardContentLoader from "@/components/dashboard/DashboardContentLoader";
 import { getAuthToken } from "@/lib/auth-utils";
 
-const CATEGORY_COLORS = ["bg-[#df6742]", "bg-blue-500", "bg-emerald-500", "bg-amber-500", "bg-purple-500"];
+const CATEGORY_COLORS = ["bg-[var(--primary)]", "bg-blue-500", "bg-emerald-500", "bg-amber-500", "bg-purple-500"];
 
 export default function AnalyticsPage() {
   const { data: session, isPending: authLoading } = authClient.useSession();
@@ -103,7 +103,7 @@ export default function AnalyticsPage() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <FaChartBar className="text-[#df6742] text-xl" /> Platform Analytics
+            <FaChartBar className="text-[var(--primary)] text-xl" /> Platform Analytics
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-1">
             Real-time tracking of marketplace performance, users, and category distribution.
@@ -114,7 +114,7 @@ export default function AnalyticsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: "Gross Revenue", value: `$${metrics.platformGrossRevenue.toLocaleString()}`, icon: FaDollarSign, color: "text-emerald-400", bg: "bg-emerald-500/10" },
-            { label: "Registered Users", value: metrics.totalUsers.toLocaleString(), icon: FaUsers, color: "text-[#df6742]", bg: "bg-[#df6742]/10" },
+            { label: "Registered Users", value: metrics.totalUsers.toLocaleString(), icon: FaUsers, color: "text-[var(--primary)]", bg: "bg-[var(--primary)]/10" },
             { label: "Active Artists", value: `${metrics.activeArtists} Artists`, icon: FaChartLine, color: "text-blue-400", bg: "bg-blue-500/10" },
             { label: "Total Artworks", value: `${metrics.totalArtworksPublished} Items`, icon: FaPalette, color: "text-amber-400", bg: "bg-amber-500/10" },
           ].map(({ label, value, icon: Icon, color, bg }, i) => (
@@ -136,7 +136,7 @@ export default function AnalyticsPage() {
           {/* Category Distribution */}
           <div className="lg:col-span-7 bg-[var(--surface)] border border-[var(--border-line)] rounded-2xl p-6 shadow-xl space-y-6">
             <div className="flex items-center gap-2 border-b border-[var(--border-line)] pb-3">
-              <FaChartPie className="text-[#df6742] text-sm" />
+              <FaChartPie className="text-[var(--primary)] text-sm" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Artworks by Category</h3>
             </div>
 
@@ -165,12 +165,12 @@ export default function AnalyticsPage() {
           {/* Summary Panel */}
           <div className="lg:col-span-5 bg-[var(--surface)] border border-[var(--border-line)] rounded-2xl p-6 shadow-xl space-y-4">
             <div className="flex items-center gap-2 border-b border-[var(--border-line)] pb-3">
-              <FaChartLine className="text-[#df6742] text-sm" />
+              <FaChartLine className="text-[var(--primary)] text-sm" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Platform Summary</h3>
             </div>
             <div className="space-y-3">
               {[
-                { label: "Total Users", value: metrics.totalUsers, color: "text-[#df6742]" },
+                { label: "Total Users", value: metrics.totalUsers, color: "text-[var(--primary)]" },
                 { label: "Total Artists", value: metrics.activeArtists, color: "text-blue-400" },
                 { label: "Artworks Listed", value: metrics.totalArtworksPublished, color: "text-amber-400" },
                 { label: "Total Revenue", value: `$${metrics.platformGrossRevenue.toLocaleString()}`, color: "text-emerald-400" },

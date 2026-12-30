@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 /* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react-hooks/preserve-manual-memoization */
 /* eslint-disable react-hooks/exhaustive-deps */
@@ -257,7 +257,7 @@ export default function ProfileManagement({ role: explicitRole }) {
     artist: {
       title: "Verified Artist",
       subtitle: "Visual Creator & Gallery Exhibition Contributor",
-      badgeClass: "bg-[#df6742]/10 text-[#df6742] border-[#df6742]/20",
+      badgeClass: "bg-[var(--primary)]/10 text-[var(--primary)] border-[var(--primary)]/20",
       icon: Palette,
       statLabel: "Account Status",
       statValue: "Exhibiting Artist",
@@ -292,7 +292,7 @@ export default function ProfileManagement({ role: explicitRole }) {
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-slate-200 dark:border-white/10 overflow-hidden bg-slate-100 dark:bg-[#0f172a] shadow-md relative">
                 {isUploading && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/70 z-20 text-white">
-                    <RefreshCcw className="animate-spin w-6 h-6 text-[#df6742] mb-1" />
+                    <RefreshCcw className="animate-spin w-6 h-6 text-[var(--primary)] mb-1" />
                     <span className="text-[10px] font-bold">Uploading...</span>
                   </div>
                 )}
@@ -312,7 +312,7 @@ export default function ProfileManagement({ role: explicitRole }) {
 
               {/* Upload Action Button */}
               <label
-                className="absolute -bottom-1 -right-1 bg-[#df6742] hover:bg-[#c55332] text-white p-2 rounded-xl cursor-pointer shadow-md hover:scale-105 transition-all border-2 border-white dark:border-[#1e293b] flex items-center justify-center group/btn"
+                className="absolute -bottom-1 -right-1 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white p-2 rounded-xl cursor-pointer shadow-md hover:scale-105 transition-all border-2 border-white dark:border-[#1e293b] flex items-center justify-center group/btn"
                 title="Change Profile Photo"
               >
                 <Camera size={15} />
@@ -348,7 +348,7 @@ export default function ProfileManagement({ role: explicitRole }) {
 
           {/* Member Badge on Right */}
           <div className="hidden md:flex items-center gap-2 bg-slate-50 dark:bg-white/5 px-4 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300 text-xs font-semibold">
-            <Sparkles size={15} className="text-[#df6742]" />
+            <Sparkles size={15} className="text-[var(--primary)]" />
             ArtHub Verified Member
           </div>
         </div>
@@ -392,7 +392,7 @@ export default function ProfileManagement({ role: explicitRole }) {
           {/* Role Privileges Card */}
           <div className="bg-white dark:bg-[#1e293b] rounded-2xl p-6 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-4">
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-400 flex items-center gap-2">
-              <RoleIcon size={16} className="text-[#df6742]" />
+              <RoleIcon size={16} className="text-[var(--primary)]" />
               Role Highlights
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -421,7 +421,7 @@ export default function ProfileManagement({ role: explicitRole }) {
                 {/* Full Name */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 ml-1">
-                    Full Name <span className="text-[#df6742]">*</span>
+                    Full Name <span className="text-[var(--primary)]">*</span>
                   </label>
                   <div className="relative">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500" size={18} />
@@ -431,7 +431,7 @@ export default function ProfileManagement({ role: explicitRole }) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Enter your full name"
-                      className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[#df6742] focus:ring-2 focus:ring-[#df6742]/20 focus:outline-none transition-all"
+                      className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -469,7 +469,7 @@ export default function ProfileManagement({ role: explicitRole }) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[#df6742] focus:ring-2 focus:ring-[#df6742]/20 focus:outline-none transition-all"
+                      className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -487,7 +487,7 @@ export default function ProfileManagement({ role: explicitRole }) {
                       value={specialty}
                       onChange={(e) => setSpecialty(e.target.value)}
                       placeholder={role === "artist" ? "e.g. Oil Painting, Digital Art" : "e.g. Fine Art Enthusiast"}
-                      className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[#df6742] focus:ring-2 focus:ring-[#df6742]/20 focus:outline-none transition-all"
+                      className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 focus:outline-none transition-all"
                     />
                     <datalist id="specialties-list">
                       {ART_SPECIALTIES.map((spec) => (
@@ -520,7 +520,7 @@ export default function ProfileManagement({ role: explicitRole }) {
                         ? "Tell collectors about your artistic vision, influences, creative background, and exhibition philosophy..."
                         : "Write a short bio about your passions, collection interests, and love for art..."
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[#df6742] focus:ring-2 focus:ring-[#df6742]/20 focus:outline-none transition-all resize-none"
+                    className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-11 pr-4 text-slate-800 dark:text-white text-sm focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20 focus:outline-none transition-all resize-none"
                   />
                 </div>
               </div>
@@ -530,7 +530,7 @@ export default function ProfileManagement({ role: explicitRole }) {
                 <button
                   type="submit"
                   disabled={isUpdating || isUploading}
-                  className="w-full sm:w-auto bg-[#df6742] hover:bg-[#c55332] text-white font-bold py-3.5 px-8 rounded-xl shadow-lg shadow-[#df6742]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:active:scale-100 cursor-pointer"
+                  className="w-full sm:w-auto bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white font-bold py-3.5 px-8 rounded-xl shadow-lg shadow-[var(--primary)]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:active:scale-100 cursor-pointer"
                 >
                   {isUpdating ? (
                     <RefreshCcw className="w-5 h-5 animate-spin" />

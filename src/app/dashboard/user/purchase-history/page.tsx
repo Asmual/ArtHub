@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -78,7 +78,7 @@ export default function PurchaseHistoryPage() {
         </div>
         <Link
           href="/dashboard/user"
-          className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-white/60 hover:text-[#df6742] bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 px-4 py-2 rounded-xl border border-slate-200 dark:border-white/5 transition-all"
+          className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-white/60 hover:text-[var(--primary)] bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 px-4 py-2 rounded-xl border border-slate-200 dark:border-white/5 transition-all"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
@@ -86,13 +86,13 @@ export default function PurchaseHistoryPage() {
 
       {/* Empty State */}
       {orders.length === 0 ? (
-        <div className="text-center py-16 bg-white dark:bg-[#243239] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm space-y-3">
+        <div className="text-center py-16 bg-white dark:bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm space-y-3">
           <ShoppingCart className="w-10 h-10 mx-auto text-slate-300 dark:text-white/20" />
           <p className="text-sm font-medium text-slate-600 dark:text-white/60">No purchases found</p>
           <p className="text-xs text-slate-400 dark:text-white/30">You have not completed any artwork purchases yet.</p>
           <Link
             href="/browse"
-            className="inline-block mt-2 bg-[#df6742] hover:bg-[#c55332] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+            className="inline-block mt-2 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors shadow-md"
           >
             Explore Marketplace
           </Link>
@@ -109,7 +109,7 @@ export default function PurchaseHistoryPage() {
             return (
               <div
                 key={orderId}
-                className="bg-white dark:bg-[#243239] border border-slate-200 dark:border-white/5 p-4 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm hover:border-slate-300 dark:hover:border-white/10 transition-all"
+                className="bg-white dark:bg-[var(--surface)] border border-slate-200 dark:border-white/5 p-4 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm hover:border-slate-300 dark:hover:border-white/10 transition-all"
               >
                 {/* Artwork Thumbnail and Info */}
                 <div className="flex items-center gap-4 min-w-0 flex-1">
@@ -130,7 +130,7 @@ export default function PurchaseHistoryPage() {
                       {targetArtworkId && (
                         <Link
                           href={`/browse/${targetArtworkId}`}
-                          className="text-slate-400 hover:text-[#df6742] transition-colors"
+                          className="text-slate-400 hover:text-[var(--primary)] transition-colors"
                           title="View Artwork"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />

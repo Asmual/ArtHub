@@ -1,14 +1,15 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
 import { useCart } from "@/context/CartContext";
 import ReviewSection from "./ReviewSection";
 import Artcard from "./Artcard";
+import { SafeImage, SafeAvatar } from "@/components/shared/SafeImage";
 import toast from "react-hot-toast";
 import {
   ShoppingBag,
@@ -19,13 +20,18 @@ import {
   ShieldCheck,
   Maximize2,
   X,
-  Palette,
   Check,
   ArrowRight,
-  Info,
   CreditCard,
   Plus,
   Minus,
+  Truck,
+  Award,
+  Share2,
+  Calendar,
+  Layers,
+  Tag,
+  Package,
 } from "lucide-react";
 
 interface ArtworkDetailsClientProps {
@@ -73,7 +79,8 @@ export default function ArtworkDetailsClient({
   const isOwner = Boolean(
     userEmail &&
       artistEmail &&
-      (userEmail === artistEmail || (artistId && user?.id?.toString() === artistId.toString()))
+      (userEmail === artistEmail ||
+        (artistId && user?.id?.toString() === artistId.toString()))
   );
   const isArtist = user?.role === "artist" || isOwner;
 
@@ -83,7 +90,8 @@ export default function ArtworkDetailsClient({
       artwork?.status === "out_of_stock" ||
       (typeof artwork?.quantity === "number" && artwork.quantity <= 0)
   );
-  const stockQty = typeof artwork?.quantity === "number" ? artwork.quantity : (isSold ? 0 : 1);
+  const stockQty =
+    typeof artwork?.quantity === "number" ? artwork.quantity : isSold ? 0 : 1;
 
   const inCart = isInCart(artId);
   const inWishlist = isInWishlist(artId);
@@ -92,20 +100,21 @@ export default function ArtworkDetailsClient({
     Boolean(isSold) &&
     Boolean(
       (artwork?.buyerId &&
-        (artwork.buyerId === user?.id || artwork.buyerId?.toString() === user?.id?.toString())) ||
+        (artwork.buyerId === user?.id ||
+          artwork.buyerId?.toString() === user?.id?.toString())) ||
         (artwork?.buyerEmail &&
           user?.email &&
           artwork.buyerEmail.toLowerCase() === user.email.toLowerCase())
     );
 
-  const formatBDDateTime = (dateString?: string) => {
+  const formatReleaseDate = (dateString?: string) => {
     if (!dateString) return "Recent Release";
     try {
       const date = new Date(dateString);
       return date.toLocaleDateString("en-US", {
         timeZone: "Asia/Dhaka",
         year: "numeric",
-        month: "long",
+        month: "short",
         day: "numeric",
       });
     } catch {
@@ -113,14 +122,24 @@ export default function ArtworkDetailsClient({
     }
   };
 
-  // Thumbnail views (matching the multi-angle gallery in the reference image)
   const thumbnailViews = [
-    { label: "Full View", image: artwork?.image, fit: "object-contain sm:object-cover" },
-    { label: "Close-up", image: artwork?.image, fit: "object-cover scale-125" },
-    { label: "Perspective", image: artwork?.image, fit: "object-cover" },
+    { label: "Full View", image: artwork?.image, fit: "object-cover" },
+    { label: "Detail", image: artwork?.image, fit: "object-cover scale-125" },
+    { label: "Framed", image: artwork?.image, fit: "object-contain p-4 bg-[var(--bg-deep)]" },
   ];
 
-  // Action Handler: Add to Cart
+  const handleShare = async () => {
+    try {
+      const url = typeof window !== "undefined" ? window.location.href : "";
+      if (url && navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        toast.success("Artwork link copied to clipboard.");
+      }
+    } catch {
+      toast.error("Could not copy link.");
+    }
+  };
+
   const handleAddToCart = () => {
     if (isSold) {
       toast.error(
@@ -128,14 +147,12 @@ export default function ArtworkDetailsClient({
       );
       return;
     }
-
     if (isAdmin) {
       toast.error(
         "You are logged in as an Admin. Admins cannot purchase artworks. Only regular users can purchase."
       );
       return;
     }
-
     if (user?.role === "artist" || isOwner) {
       toast.error(
         isOwner
@@ -144,11 +161,9 @@ export default function ArtworkDetailsClient({
       );
       return;
     }
-
     addToCart({ ...artwork, quantity: orderQuantity });
   };
 
-  // Action Handler: Buy Now / Instant Checkout
   const handleBuyNow = () => {
     if (isSold) {
       toast.error(
@@ -156,14 +171,12 @@ export default function ArtworkDetailsClient({
       );
       return;
     }
-
     if (isAdmin) {
       toast.error(
         "You are logged in as an Admin. Admins cannot purchase artworks. Only regular users can purchase."
       );
       return;
     }
-
     if (user?.role === "artist" || isOwner) {
       toast.error(
         isOwner
@@ -172,7 +185,6 @@ export default function ArtworkDetailsClient({
       );
       return;
     }
-
     if (!user) {
       toast.error("Please login to proceed with instant checkout.");
       router.push(`/login?redirect=/browse/${artId}`);
@@ -182,7 +194,9 @@ export default function ArtworkDetailsClient({
     const titleParam = encodeURIComponent(artwork?.title || "Artwork");
     const singlePrice = Number(artwork?.price || 0);
     const totalPrice = (singlePrice * orderQuantity).toFixed(2);
-    router.push(`/checkout?id=${artId}&title=${titleParam}&price=${totalPrice}&quantity=${orderQuantity}`);
+    router.push(
+      `/checkout?id=${artId}&title=${titleParam}&price=${totalPrice}&quantity=${orderQuantity}`
+    );
   };
 
   const scrollToReviews = () => {
@@ -193,542 +207,546 @@ export default function ArtworkDetailsClient({
   };
 
   const basePrice = Number(artwork?.price || 0);
-  const originalValuation = (basePrice * 1.35).toFixed(2);
+  const totalAmount = basePrice * orderQuantity;
+  const maxSelectableQty =
+    typeof stockQty === "number" && stockQty > 0 ? stockQty : 99;
 
   return (
     <main
-      className="min-h-screen bg-[#fcfcfc] dark:bg-[#13191c] py-5 px-4 sm:px-6 lg:px-8 text-slate-800 dark:text-slate-100"
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="min-h-screen bg-[var(--bg)] text-[var(--text)] py-8 sm:py-10 px-4 sm:px-6 lg:px-8"
+      style={{ fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif" }}
     >
-      {/* Constrained, proportional container width (Not overly wide) */}
-      <div className="max-w-5xl mx-auto space-y-8">
-        {/* Breadcrumb Navigation (Matching the reference layout) */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
-          <Link href="/" className="hover:text-[var(--brand)] transition-colors">
-            Home
-          </Link>
-          <span className="text-slate-300 dark:text-slate-600">/</span>
-          <Link href="/browse" className="hover:text-[var(--brand)] transition-colors">
-            Gallery
-          </Link>
-          <span className="text-slate-300 dark:text-slate-600">/</span>
-          {artwork?.category && (
-            <>
-              <Link
-                href={`/browse?category=${encodeURIComponent(artwork.category)}`}
-                className="hover:text-[var(--brand)] transition-colors capitalize"
-              >
-                {artwork.category}
-              </Link>
-              <span className="text-slate-300 dark:text-slate-600">/</span>
-            </>
-          )}
-          <span className="text-slate-900 dark:text-white font-medium truncate max-w-xs">
-            {artwork?.title || "Artwork Details"}
-          </span>
-        </nav>
+      <div className="w-[95%] sm:w-[94%] lg:w-[90%] max-w-6xl mx-auto space-y-12">
+        {/* Top Breadcrumb + Share Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav className="flex items-center gap-2 text-xs text-[var(--text-muted)] overflow-x-auto whitespace-nowrap">
+            <Link href="/" className="hover:text-[var(--text)] transition-colors">
+              Home
+            </Link>
+            <span className="text-[var(--text-disabled)]">/</span>
+            <Link
+              href="/browse"
+              className="hover:text-[var(--text)] transition-colors"
+            >
+              Gallery
+            </Link>
+            {artwork?.category && (
+              <>
+                <span className="text-[var(--text-disabled)]">/</span>
+                <Link
+                  href={`/browse?category=${encodeURIComponent(artwork.category)}`}
+                  className="hover:text-[var(--primary)] transition-colors"
+                >
+                  {artwork.category}
+                </Link>
+              </>
+            )}
+            <span className="text-[var(--text-disabled)]">/</span>
+            <span className="text-[var(--text)] font-semibold truncate max-w-[200px] sm:max-w-xs">
+              {artwork?.title || "Artwork Details"}
+            </span>
+          </nav>
 
-        {/* Top Product Showcase (Two-Column Layout matching reference image) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Vertical Thumbnails + Main Image Showcase (6 cols) */}
-          <div className="md:col-span-6 lg:col-span-6 flex gap-3.5">
-            {/* Vertical Thumbnail Strip (As in image reference) */}
-            <div className="flex flex-col gap-3 w-16 sm:w-20 shrink-0">
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+          >
+            <Share2 size={13} />
+            <span>Share</span>
+          </button>
+        </div>
+
+        {/* Hero Two-Column Artwork Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Gallery Stage & Thumbnails (7 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="lg:col-span-7 space-y-4"
+          >
+            {/* Main Stage with subtle ambient glow */}
+            <div className="relative rounded-3xl overflow-hidden bg-[var(--surface)] border border-[var(--border)] p-3 sm:p-4 shadow-2xl">
+              <div
+                className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-25"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(252,116,24,0.45) 0%, transparent 70%)",
+                }}
+              />
+
+              <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-[var(--bg-deep)] group">
+                <SafeImage
+                  src={artwork?.image}
+                  alt={artwork?.title || "Artwork Preview"}
+                  title={artwork?.title}
+                  loading="eager"
+                  className={`w-full h-full transition-all duration-500 ${
+                    thumbnailViews[activeThumbnailIndex]?.fit || "object-cover"
+                  }`}
+                />
+
+                {/* Top Floating Status Pill */}
+                <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                  {isSold ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--error)]/90 text-[#1a0d04] text-[10px] font-extrabold uppercase tracking-wider shadow-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1a0d04]" />
+                      Sold Out
+                    </span>
+                  ) : (
+                    <span className="glass-panel inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[var(--text)] text-[10px] font-bold uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
+                      In Stock · {stockQty}
+                    </span>
+                  )}
+                </div>
+
+                {/* Top-Right Floating Wishlist & Zoom */}
+                <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(artwork)}
+                    aria-label="Toggle wishlist"
+                    className={`glass-panel w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                      inWishlist
+                        ? "text-[var(--error)] scale-105"
+                        : "text-[var(--text)] hover:text-[var(--error)]"
+                    }`}
+                  >
+                    <Heart
+                      size={16}
+                      className={inWishlist ? "fill-current" : ""}
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsLightboxOpen(true)}
+                    aria-label="View fullscreen"
+                    className="glass-panel w-9 h-9 rounded-full flex items-center justify-center text-[var(--text)] hover:text-[var(--primary)] transition-all cursor-pointer"
+                  >
+                    <Maximize2 size={15} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Horizontal Thumbnail Selector */}
+            <div className="grid grid-cols-3 gap-3">
               {thumbnailViews.map((thumb, idx) => (
                 <button
-                  key={idx}
+                  key={thumb.label}
                   type="button"
                   onClick={() => setActiveThumbnailIndex(idx)}
-                  className={`relative aspect-3/4 w-full rounded-md overflow-hidden bg-slate-100 dark:bg-black/30 border-2 transition-all cursor-pointer ${
+                  className={`relative aspect-[16/9] rounded-xl overflow-hidden bg-[var(--surface)] border transition-all cursor-pointer ${
                     activeThumbnailIndex === idx
-                      ? "border-[var(--brand)] shadow-sm"
-                      : "border-slate-200 dark:border-white/10 hover:border-slate-400 opacity-75 hover:opacity-100"
+                      ? "border-[var(--primary)] shadow-[0_0_0_2px_rgba(252,116,24,0.25)]"
+                      : "border-[var(--border)] opacity-70 hover:opacity-100 hover:border-[var(--border-strong)]"
                   }`}
                 >
-                  {thumb.image ? (
-                    <img
-                      src={thumb.image}
-                      alt={thumb.label}
-                      className={`w-full h-full object-cover ${
-                        idx === 1 ? "scale-125 object-center" : ""
-                      }`}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-400 text-[10px]">
-                      View
-                    </div>
-                  )}
+                  <SafeImage
+                    src={thumb.image}
+                    alt={thumb.label}
+                    title={thumb.label}
+                    className={`w-full h-full object-cover ${
+                      idx === 1 ? "scale-125" : ""
+                    }`}
+                    fallbackClassName="p-1 text-[9px]"
+                  />
+                  <span className="glass-panel absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold text-[var(--text)]">
+                    {thumb.label}
+                  </span>
                 </button>
               ))}
             </div>
+          </motion.div>
 
-            {/* Main Primary Image Display */}
-            <div className="relative flex-1 aspect-3/4 max-h-[500px] rounded-lg overflow-hidden bg-slate-100 dark:bg-black/30 border border-slate-200 dark:border-white/10 group">
-              {artwork?.image ? (
-                <Image
-                  src={artwork.image}
-                  alt={artwork.title || "Artwork Image"}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={`transition-all duration-300 ${
-                    thumbnailViews[activeThumbnailIndex]?.fit || "object-contain"
-                  }`}
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-                  <Palette size={40} className="stroke-[1.5]" />
-                  <span className="text-xs mt-2">No Artwork Image</span>
-                </div>
-              )}
-
-              {/* Status Badge overlay */}
-              {isSold && (
-                <span className="absolute top-3 left-3 bg-red-600/90 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm">
-                  Sold Out
+          {/* Right Column: Smart Collector Purchase Card (5 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+            className="lg:col-span-5 lg:sticky lg:top-24"
+          >
+            <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-7 shadow-2xl space-y-5">
+              {/* Category Badge & Rating */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-[11px] font-bold text-[var(--text)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
+                  <span>{artwork?.category || "Original Artwork"}</span>
                 </span>
-              )}
 
-              {/* Expand to Lightbox button */}
-              <button
-                type="button"
-                onClick={() => setIsLightboxOpen(true)}
-                title="View Fullscreen"
-                className="absolute bottom-3 right-3 p-2 rounded-md bg-black/60 hover:bg-black/80 text-white backdrop-blur-xs transition-colors cursor-pointer"
-              >
-                <Maximize2 size={14} />
-              </button>
-            </div>
-          </div>
-
-          {/* Right Column: Title, Ratings, Pricing, Buttons & Payment Methods (6 cols) */}
-          <div className="md:col-span-6 lg:col-span-6 space-y-4">
-            {/* Title */}
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
-                {artwork?.title || "Original Artwork"}
-              </h1>
-
-              {/* Rating & Review summary line (As in image reference) */}
-              <div className="flex items-center gap-2 mt-2">
-                <div className="flex items-center text-amber-400">
-                  <Star size={14} className="fill-amber-400 stroke-amber-400" />
-                  <Star size={14} className="fill-amber-400 stroke-amber-400" />
-                  <Star size={14} className="fill-amber-400 stroke-amber-400" />
-                  <Star size={14} className="fill-amber-400 stroke-amber-400" />
-                  <Star size={14} className="fill-amber-400 stroke-amber-400" />
-                </div>
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  4.8
-                </span>
                 <button
                   type="button"
                   onClick={scrollToReviews}
-                  className="text-xs text-slate-500 hover:text-[var(--brand)] underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer transition-colors"
                 >
-                  (18 reviews)
+                  <Star size={14} className="fill-[var(--warning)] text-[var(--warning)]" />
+                  <span className="text-[var(--text)] font-bold">4.8</span>
+                  <span className="underline">Reviews</span>
                 </button>
               </div>
-            </div>
 
-            {/* Price & Wishlist Row (As in image reference) */}
-            <div className="flex items-center justify-between pt-1">
-              <div className="flex items-baseline gap-2.5">
-                <span className="text-2xl sm:text-3xl font-extrabold text-[var(--brand)] dark:text-[var(--brand)]">
-                  ${basePrice.toFixed(2)}
-                </span>
-                <span className="text-sm font-medium text-slate-400 line-through">
-                  ${originalValuation}
-                </span>
-              </div>
+              {/* Title */}
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight leading-snug">
+                {artwork?.title || "Original Artwork"}
+              </h1>
 
-              {/* Add to Wish List Button (As in image reference) */}
-              <button
-                type="button"
-                onClick={() => toggleWishlist(artwork)}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-red-500 transition-colors cursor-pointer"
-              >
-                <Heart
-                  size={15}
-                  className={inWishlist ? "fill-red-500 text-red-500" : "text-slate-600 dark:text-slate-300"}
+              {/* Verified Creator Card */}
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)]">
+                <SafeAvatar
+                  src={artwork?.artistImage}
+                  name={artistRealName}
+                  className="w-10 h-10 rounded-full object-cover border border-[var(--border-strong)]"
+                  fallbackClassName="w-10 h-10 rounded-full border border-[var(--border-strong)]"
+                  textClassName="text-sm font-black"
                 />
-                <span>{inWishlist ? "Wishlisted" : "Add to Wish List"}</span>
-              </button>
-            </div>
-
-            {/* Artist & Category Info */}
-            <div className="py-2.5 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Creator:</span>
-                <span className="font-bold text-slate-800 dark:text-white flex items-center gap-1">
-                  {artistRealName}
-                  <span
-                    className="w-3.5 h-3.5 rounded-full bg-[#1d9bf0] text-white flex items-center justify-center text-[8px]"
-                    title="Verified Artist"
-                  >
-                    ✓
-                  </span>
-                </span>
-              </div>
-
-              {artwork?.category && (
-                <span className="text-[11px] font-semibold text-[var(--brand)] bg-[var(--brand)]/10 px-2 py-0.5 rounded">
-                  {artwork.category}
-                </span>
-              )}
-            </div>
-
-            {/* Quantity Selector (+ / - buttons) */}
-            <div className="flex items-center justify-between py-2 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Quantity</span>
-
-              <div className="flex items-center gap-3">
-                <div className="flex items-center border border-slate-200 dark:border-white/10 rounded-md overflow-hidden bg-white dark:bg-white/5">
-                  <button
-                    type="button"
-                    onClick={() => setOrderQuantity((prev) => Math.max(1, prev - 1))}
-                    disabled={orderQuantity <= 1 || isSold}
-                    aria-label="Decrease quantity"
-                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
-                  >
-                    <Minus size={13} />
-                  </button>
-
-                  <span className="px-3 py-0.5 text-xs font-bold min-w-7 text-center text-slate-900 dark:text-white select-none">
-                    {orderQuantity}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOrderQuantity((prev) =>
-                        Math.min(typeof stockQty === "number" && stockQty > 0 ? stockQty : 99, prev + 1)
-                      )
-                    }
-                    disabled={
-                      orderQuantity >= (typeof stockQty === "number" && stockQty > 0 ? stockQty : 99) ||
-                      isSold
-                    }
-                    aria-label="Increase quantity"
-                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
-                  >
-                    <Plus size={13} />
-                  </button>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)]">
+                    Created by
+                  </p>
+                  <p className="text-sm font-bold text-[var(--text)] flex items-center gap-1.5 truncate">
+                    <span className="truncate">{artistRealName}</span>
+                    <CheckCircle2
+                      size={14}
+                      className="text-[var(--info)] shrink-0"
+                    />
+                  </p>
                 </div>
+                {artistId && (
+                  <Link
+                    href={`/artists-profile/${artistId}`}
+                    className="px-3 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)] text-[11px] font-bold text-[var(--text)] transition-colors shrink-0"
+                  >
+                    Profile
+                  </Link>
+                )}
+              </div>
 
-                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                  Total: ${(basePrice * orderQuantity).toFixed(2)}
+              {/* Price Display */}
+              <div className="flex items-end justify-between border-y border-[var(--border)] py-4">
+                <div>
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] block mb-0.5">
+                    Price per Edition
+                  </span>
+                  <span className="text-3xl sm:text-4xl font-black text-gradient-brand leading-none">
+                    ${basePrice.toFixed(2)}
+                  </span>
+                </div>
+                <span className="text-xs font-semibold text-[var(--text-muted)]">
+                  USD · Tax included
                 </span>
               </div>
-            </div>
 
-            {/* Action Buttons: Add to Cart & Buy Now */}
-            <div className="space-y-2.5 pt-1">
-              {/* Primary Add to Cart Button */}
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className={`w-full py-3 px-5 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.99] ${
-                  inCart
-                    ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                    : "bg-slate-900 hover:bg-black dark:bg-white dark:text-slate-900 text-white"
-                }`}
-              >
-                {inCart ? (
-                  <>
-                    <Check size={16} />
-                    <span>In Cart</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart size={16} />
-                    <span>Add to Cart</span>
-                  </>
-                )}
-              </button>
+              {/* Quantity Stepper + Live Total */}
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                  Quantity
+                </span>
+                <div className="flex items-center gap-3">
+                  <div className="inline-flex items-center rounded-full bg-[var(--surface-2)] border border-[var(--border)] p-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOrderQuantity((prev) => Math.max(1, prev - 1))
+                      }
+                      disabled={orderQuantity <= 1 || isSold}
+                      aria-label="Decrease quantity"
+                      className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-35 transition-colors cursor-pointer"
+                    >
+                      <Minus size={13} />
+                    </button>
+                    <span className="w-8 text-center text-sm font-bold text-[var(--text)] select-none">
+                      {orderQuantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOrderQuantity((prev) =>
+                          Math.min(maxSelectableQty, prev + 1)
+                        )
+                      }
+                      disabled={orderQuantity >= maxSelectableQty || isSold}
+                      aria-label="Increase quantity"
+                      className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-35 transition-colors cursor-pointer"
+                    >
+                      <Plus size={13} />
+                    </button>
+                  </div>
+                  <span className="text-xs font-bold text-[var(--text)] tabular-nums">
+                    Total: ${totalAmount.toFixed(2)}
+                  </span>
+                </div>
+              </div>
 
-              {/* Instant Buy Now Button */}
-              <button
-                type="button"
-                onClick={handleBuyNow}
-                className="w-full py-3 px-5 rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white shadow-sm active:scale-[0.99]"
-              >
-                <ShoppingBag size={16} />
-                <span>Buy Now</span>
-              </button>
-            </div>
-
-            {/* Express Shipping & Returns Notice (As in image reference) */}
-            <div className="p-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5 text-xs text-slate-600 dark:text-slate-300 space-y-1">
-              <p>
-                Enjoy <span className="font-bold underline">FREE express</span> &{" "}
-                <span className="font-bold underline">Free Returns</span> on verified art orders!
-              </p>
-              <p className="text-[11px] text-slate-400">
-                Packed in custom protective wooden crating with Certificate of Authenticity.
-              </p>
-            </div>
-
-            {/* Payment Method Badges (bKash, Nagad, Visa, Mastercard, AMEX) */}
-            <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-white/5">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 block">
-                Payment method
-              </span>
-
-              <div className="flex items-center gap-2 flex-wrap">
-                {/* VISA */}
-                <div
-                  className="h-7 px-2.5 rounded border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 flex items-center justify-center shadow-2xs"
-                  title="Visa"
+              {/* Primary & Secondary Action Pills */}
+              <div className="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="btn-primary-gradient w-full py-3.5 px-5 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span className="text-[#1a1f71] dark:text-[#5c7cfa] font-black italic text-xs tracking-wider">
+                  <ShoppingBag size={16} />
+                  <span>Buy Now · ${totalAmount.toFixed(2)}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className={`w-full py-3 px-5 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    inCart
+                      ? "bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40"
+                      : "btn-secondary-pill"
+                  }`}
+                >
+                  {inCart ? (
+                    <>
+                      <Check size={16} />
+                      <span>Added to Cart</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart size={16} />
+                      <span>Add to Cart</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Mini Trust Highlights */}
+              <div className="grid grid-cols-3 gap-2 pt-2">
+                {[
+                  { icon: Truck, label: "Free Express" },
+                  { icon: Award, label: "Signed COA" },
+                  { icon: ShieldCheck, label: "Escrow Safe" },
+                ].map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-center"
+                  >
+                    <Icon size={15} className="text-[var(--primary)]" />
+                    <span className="text-[10px] font-bold text-[var(--text-muted)]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Payment Badges */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="px-2 py-0.5 rounded bg-white text-[#1a1f71] font-black italic text-[10px]">
                     VISA
                   </span>
+                  <span className="h-5 px-1.5 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#eb001b] -mr-1 inline-block" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#f79e1b] inline-block" />
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[var(--info)]/15 text-[var(--info)] font-black text-[10px]">
+                    AMEX
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#e2136e]/15 text-[#f472b6] font-bold text-[10px]">
+                    bKash
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#f7931e]/15 text-[var(--accent-light)] font-bold text-[10px]">
+                    Nagad
+                  </span>
                 </div>
-
-                {/* Mastercard */}
-                <div
-                  className="h-7 px-2.5 rounded border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 flex items-center justify-center gap-0.5 shadow-2xs"
-                  title="Mastercard"
-                >
-                  <span className="w-3 h-3 rounded-full bg-[#eb001b] -mr-1 inline-block opacity-90" />
-                  <span className="w-3 h-3 rounded-full bg-[#f79e1b] inline-block opacity-90" />
-                </div>
-
-                {/* AMEX */}
-                <div
-                  className="h-7 px-2 rounded border border-slate-200 dark:border-white/10 bg-[#016fd0]/10 text-[#016fd0] dark:text-[#45aaf2] flex items-center justify-center shadow-2xs"
-                  title="American Express"
-                >
-                  <span className="font-black text-[10px] tracking-tight">AMEX</span>
-                </div>
-
-                {/* bKash */}
-                <div
-                  className="h-7 px-2.5 rounded border border-[#e2136e]/20 bg-[#e2136e]/10 text-[#e2136e] flex items-center justify-center font-extrabold text-[11px] shadow-2xs"
-                  title="bKash Payment"
-                >
-                  <span>bKash</span>
-                </div>
-
-                {/* Nagad */}
-                <div
-                  className="h-7 px-2.5 rounded border border-[#f7931e]/20 bg-[#f7931e]/10 text-[#d35400] flex items-center justify-center font-extrabold text-[11px] shadow-2xs"
-                  title="Nagad Payment"
-                >
-                  <span>Nagad</span>
-                </div>
-
-                {/* Learn more link */}
                 <button
                   type="button"
                   onClick={() => setIsPaymentModalOpen(true)}
-                  className="text-xs text-slate-500 hover:text-[var(--brand)] underline cursor-pointer ml-1"
+                  className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--primary)] underline cursor-pointer"
                 >
-                  Learn more
+                  Payment info
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Product Details Section (Linear, not in tabs, directly as requested) */}
-        <div className="pt-6 border-t border-slate-200 dark:border-white/10 space-y-4">
-          <div className="border-b border-slate-200 dark:border-white/10 pb-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white inline-block border-b-2 border-[var(--brand)] pb-3 -mb-3.5">
-              Product Details
+        {/* Artwork Story & Specifications Grid */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-extrabold text-[var(--text)] flex items-center gap-2">
+              <span className="w-1.5 h-5 rounded-full bg-[var(--primary)]" />
+              About This Artwork
             </h2>
-          </div>
-
-          <div className="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 pt-2">
-            <p className="whitespace-pre-line">
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed whitespace-pre-line">
               {artwork?.description ||
                 `Step into a realm of creative depth with "${artwork?.title || "Original Artwork"}", crafted by verified artist ${artistRealName}. Produced with museum-grade archival materials to maintain lasting brilliance, depth, and texture for collectors.`}
             </p>
-
-            <p>
-              Each original piece from ArtHub is certified authentic and comes accompanied by a physical, hand-signed Certificate of Authenticity (COA) specifying origin, medium, and registration.
+            <p className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border)]">
+              Every original piece on ArtHub includes a hand-signed Certificate of Authenticity (COA) confirming creator provenance, edition registration, and insured transit protection.
             </p>
-
-            {/* Bullet points (As shown in reference image) */}
-            <div className="pt-2">
-              <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 pl-1">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0" />
-                  <span>
-                    <strong>Category:</strong> {artwork?.category || "Fine Art"}
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0" />
-                  <span>
-                    <strong>Medium & Surface:</strong> {artwork?.specialty || "Original Medium on Archival Canvas"}
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0" />
-                  <span>
-                    <strong>Edition:</strong> Original 1 of 1 Edition
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0" />
-                  <span>
-                    <strong>Artist:</strong> {artistRealName} (Verified Creator)
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0" />
-                  <span>
-                    <strong>Documentation:</strong> Signed Physical Certificate of Authenticity (COA) Included
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0" />
-                  <span>
-                    <strong>Delivery:</strong> 3–7 business days insured transit in reinforced wooden crating
-                  </span>
-                </li>
-              </ul>
-            </div>
           </div>
-        </div>
 
-        {/* Customer Reviews Section (Directly underneath Product Details) */}
-        <div id="reviews-section" className="pt-6 border-t border-slate-200 dark:border-white/10 space-y-4">
-          <div className="border-b border-slate-200 dark:border-white/10 pb-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white inline-block border-b-2 border-[var(--brand)] pb-3 -mb-3.5">
-              Customer Reviews
+          <div className="lg:col-span-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-extrabold text-[var(--text)] flex items-center gap-2">
+              <span className="w-1.5 h-5 rounded-full bg-[var(--primary)]" />
+              Specifications
             </h2>
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              {[
+                { icon: Tag, label: "Category", value: artwork?.category || "Fine Art" },
+                { icon: Layers, label: "Edition", value: "Original Release" },
+                { icon: Package, label: "Stock", value: isSold ? "Sold Out" : `${stockQty} Available` },
+                { icon: Calendar, label: "Listed", value: formatReleaseDate(artwork?.createdAt) },
+              ].map(({ icon: Icon, label, value }) => (
+                <div
+                  key={label}
+                  className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1"
+                >
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    <Icon size={12} className="text-[var(--primary)]" />
+                    <span>{label}</span>
+                  </div>
+                  <p className="font-bold text-[var(--text)] truncate">{value}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-[11px] text-[var(--text-muted)]">
+              Delivery: 3–7 business days insured transit in reinforced wooden crating.
+            </p>
           </div>
+        </section>
 
-          <div className="pt-2">
-            {isPending ? (
-              <div className="text-sm text-slate-400 animate-pulse">
-                Loading collector reviews...
-              </div>
-            ) : (
-              <ReviewSection
-                artworkId={artwork?._id}
-                currentUser={user}
-                hasPaid={hasPaid}
-                isAdmin={isAdmin}
-                isArtist={isArtist}
-                isArtworkOwner={isOwner}
-                artworkOwnerEmail={artwork?.artistEmail || artwork?.userEmail}
-              />
-            )}
-          </div>
-        </div>
+        {/* Collector Reviews Section */}
+        <section
+          id="reviews-section"
+          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 space-y-5"
+        >
+          <h2 className="text-lg font-extrabold text-[var(--text)] flex items-center gap-2">
+            <span className="w-1.5 h-5 rounded-full bg-[var(--primary)]" />
+            Collector Reviews
+          </h2>
+          {isPending ? (
+            <div className="text-sm text-[var(--text-muted)] animate-pulse">
+              Loading collector reviews...
+            </div>
+          ) : (
+            <ReviewSection
+              artworkId={artwork?._id}
+              currentUser={user}
+              hasPaid={hasPaid}
+              isAdmin={isAdmin}
+              isArtist={isArtist}
+              isArtworkOwner={isOwner}
+              artworkOwnerEmail={artwork?.artistEmail || artwork?.userEmail}
+            />
+          )}
+        </section>
 
-        {/* Related Artworks Section */}
+        {/* Related Artworks */}
         {relatedArtworks.length > 0 && (
-          <div className="pt-8 border-t border-slate-200 dark:border-white/10 space-y-4">
-            <div className="flex items-center justify-between">
+          <section className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-xl font-extrabold text-[var(--text)]">
                   More in {artwork?.category || "This Category"}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   Explore other original pieces from our verified creator community
                 </p>
               </div>
-
               <Link
                 href="/browse"
-                className="text-xs font-bold text-[var(--brand)] hover:underline flex items-center gap-1"
+                className="btn-secondary-pill px-4 py-2 text-xs inline-flex items-center gap-1.5"
               >
-                Browse All <ArrowRight size={13} />
+                <span>Browse All</span>
+                <ArrowRight size={13} />
               </Link>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {relatedArtworks.map((item) => (
                 <Artcard key={item._id} artwork={item} />
               ))}
             </div>
-          </div>
+          </section>
         )}
       </div>
 
       {/* Lightbox Fullscreen Modal */}
       {isLightboxOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setIsLightboxOpen(false)}
         >
           <button
             type="button"
             onClick={() => setIsLightboxOpen(false)}
-            className="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            aria-label="Close fullscreen"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--text)] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
           <div
-            className="relative max-w-4xl max-h-[85vh] w-full h-[80vh]"
+            className="relative max-w-5xl max-h-[85vh] w-full h-[80vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            {artwork?.image && (
-              <Image
-                src={artwork.image}
-                alt={artwork.title || "Artwork Full Preview"}
-                fill
-                className="object-contain"
-                priority
-              />
-            )}
+            <SafeImage
+              src={artwork?.image}
+              alt={artwork?.title || "Artwork Full Preview"}
+              title={artwork?.title}
+              loading="eager"
+              className="w-full h-full object-contain rounded-xl"
+            />
           </div>
         </div>
       )}
 
-      {/* Payment Methods Info Modal */}
+      {/* Payment Info Modal */}
       {isPaymentModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setIsPaymentModalOpen(false)}
         >
           <div
-            className="bg-white dark:bg-[#1c2429] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-white/10"
+            className="bg-[var(--surface)] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-[var(--border)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/10">
-              <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <CreditCard size={18} className="text-[var(--brand)]" /> Accepted Payment Methods
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <h4 className="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                <CreditCard size={18} className="text-[var(--primary)]" /> Accepted
+                Payment Methods
               </h4>
               <button
                 type="button"
                 onClick={() => setIsPaymentModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg"
+                className="text-[var(--text-muted)] hover:text-[var(--text)] p-1 rounded-lg cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
-
-            <div className="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+            <div className="space-y-3 text-xs text-[var(--text-muted)]">
               <p>
-                ArtHub supports global and local payment solutions with 256-bit bank-level SSL encryption backed by Stripe:
+                ArtHub supports global and local payments with 256-bit SSL
+                encryption backed by Stripe:
               </p>
-
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-800 dark:text-white w-24">Credit & Debit:</span>
+                  <span className="font-bold text-[var(--text)] w-28">
+                    Credit &amp; Debit:
+                  </span>
                   <span>VISA, Mastercard, American Express</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-800 dark:text-white w-24">Mobile Banking:</span>
+                  <span className="font-bold text-[var(--text)] w-28">
+                    Mobile Banking:
+                  </span>
                   <span>bKash, Nagad</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-800 dark:text-white w-24">Buyer Guarantee:</span>
-                  <span>Escrow-protected fund release upon artwork delivery</span>
+                  <span className="font-bold text-[var(--text)] w-28">
+                    Buyer Protection:
+                  </span>
+                  <span>Escrow-protected release upon confirmed delivery</span>
                 </div>
               </div>
             </div>
-
             <button
               type="button"
               onClick={() => setIsPaymentModalOpen(false)}
-              className="w-full py-2.5 rounded-lg bg-[var(--brand)] text-white font-bold text-xs hover:bg-[var(--brand-hover)] transition-colors"
+              className="btn-primary-gradient w-full py-2.5 text-xs cursor-pointer"
             >
               Got it
             </button>

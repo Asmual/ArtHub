@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -44,8 +44,8 @@ const TIER_CONFIGS = {
   pro: {
     title: "Pro Artist Plan",
     badgeText: "Verified Pro Artist",
-    badgeClass: "bg-[#df6742]/15 border border-[#df6742]/30 text-[#df6742]",
-    cardClass: "bg-[var(--surface)] border-[#df6742]/40 shadow-[#df6742]/10",
+    badgeClass: "bg-[var(--primary)]/15 border border-[var(--primary)]/30 text-[var(--primary)]",
+    cardClass: "bg-[var(--surface)] border-[var(--primary)]/40 shadow-[var(--primary)]/10",
     icon: Sparkles,
     commission: "5% Platform Fee",
     description: "Up to 60 artworks, ultra-low 5% commission, verified blue badge, and priority gallery placement.",
@@ -184,11 +184,11 @@ export default function ArtistDashboard() {
     <div className="space-y-6 w-full text-[var(--text-main)] p-2 sm:p-4">
    
       <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-2xl border border-[var(--border-line)] relative overflow-hidden shadow-xl">
-        <div className="absolute -right-12 -top-12 w-48 h-48 bg-[#df6742]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute -right-12 -top-12 w-48 h-48 bg-[var(--primary)]/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-block px-2.5 py-0.5 bg-[#df6742]/10 border border-[#df6742]/20 rounded-md">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#df6742]">
+            <div className="inline-block px-2.5 py-0.5 bg-[var(--primary)]/10 border border-[var(--primary)]/20 rounded-md">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--primary)]">
                 Creator Workspace
               </span>
             </div>
@@ -202,7 +202,7 @@ export default function ArtistDashboard() {
          
           <Link
             href="/dashboard/artist/add-art"
-            className="flex items-center gap-2 bg-[#df6742] hover:bg-[#c55332] text-white text-xs font-bold px-4 py-3 rounded-xl transition-all shadow-md active:scale-[0.98] shrink-0 h-fit w-fit"
+            className="flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-xs font-bold px-4 py-3 rounded-xl transition-all shadow-md active:scale-[0.98] shrink-0 h-fit w-fit"
           >
             <PlusCircle size={16} /> Upload Masterpiece
           </Link>
@@ -218,8 +218,8 @@ export default function ArtistDashboard() {
               {loading ? <AppSpinner size="small" /> : stats.totalArts}
             </h3>
           </div>
-          <div className="p-3 bg-[#df6742]/10 rounded-xl border border-[#df6742]/20 group-hover:bg-[#df6742]/20 transition-all">
-            <Palette className="w-5 h-5 text-[#df6742]" />
+          <div className="p-3 bg-[var(--primary)]/10 rounded-xl border border-[var(--primary)]/20 group-hover:bg-[var(--primary)]/20 transition-all">
+            <Palette className="w-5 h-5 text-[var(--primary)]" />
           </div>
         </div>
 
@@ -270,7 +270,7 @@ export default function ArtistDashboard() {
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#df6742] hover:bg-[#c55332] text-white text-xs font-bold transition-all shadow-md active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white text-xs font-bold transition-all shadow-md active:scale-[0.98]"
             >
               <Zap size={14} />
               <span>{currentPlanKey === "ultimate" ? "Explore All Tiers" : "Upgrade Membership"}</span>
@@ -285,7 +285,7 @@ export default function ArtistDashboard() {
           <div className="md:col-span-8 space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
-                <Palette size={13} className="text-[#df6742]" />
+                <Palette size={13} className="text-[var(--primary)]" />
                 <span>Artwork Upload Allowance</span>
               </span>
               <span className="font-mono text-[11px] text-[var(--text-muted)]">
@@ -312,7 +312,7 @@ export default function ArtistDashboard() {
                     ? "bg-red-500"
                     : quotaPercentage >= 80
                     ? "bg-amber-500"
-                    : "bg-gradient-to-r from-[#df6742] to-orange-400"
+                    : "bg-gradient-to-r from-[var(--primary)] to-orange-400"
                 }`}
                 style={{ width: `${quotaPercentage}%` }}
               />
@@ -354,16 +354,16 @@ export default function ArtistDashboard() {
               href="/dashboard/artist/manage-artworks"
               className="flex items-center justify-between p-3 bg-[var(--hover-bg)] hover:bg-[var(--border-line)] rounded-xl border border-[var(--border-line)] transition-all group text-sm"
             >
-              <span className="text-[var(--text-muted)] group-hover:text-[#df6742] transition-colors">My Gallery Showcase</span>
-              <ArrowRight className="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[#df6742] group-hover:translate-x-1 transition-all" />
+              <span className="text-[var(--text-muted)] group-hover:text-[var(--primary)] transition-colors">My Gallery Showcase</span>
+              <ArrowRight className="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[var(--primary)] group-hover:translate-x-1 transition-all" />
             </Link>
 
             <Link
               href="/dashboard/artist/profile"
               className="flex items-center justify-between p-3 bg-[var(--hover-bg)] hover:bg-[var(--border-line)] rounded-xl border border-[var(--border-line)] transition-all group text-sm"
             >
-              <span className="text-[var(--text-muted)] group-hover:text-[#df6742] transition-colors">Artist Profile Settings</span>
-              <ArrowRight className="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[#df6742] group-hover:translate-x-1 transition-all" />
+              <span className="text-[var(--text-muted)] group-hover:text-[var(--primary)] transition-colors">Artist Profile Settings</span>
+              <ArrowRight className="w-4 h-4 text-[var(--text-subtle)] group-hover:text-[var(--primary)] group-hover:translate-x-1 transition-all" />
             </Link>
           </div>
         </div>
@@ -374,7 +374,7 @@ export default function ArtistDashboard() {
               <h3 className="text-sm font-bold text-[var(--text-main)] uppercase tracking-wider">Recent Studio Uploads</h3>
               <p className="text-[11px] text-[var(--text-muted)]">The latest visual art pieces curated by you</p>
             </div>
-            <Link href="/dashboard/artist/manage-artworks" className="text-xs font-bold text-[#df6742] hover:underline flex items-center gap-1">
+            <Link href="/dashboard/artist/manage-artworks" className="text-xs font-bold text-[var(--primary)] hover:underline flex items-center gap-1">
               View Full Gallery <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
@@ -405,7 +405,7 @@ export default function ArtistDashboard() {
                     </div>
                     <div className="min-w-0">
                       <p className="font-bold text-[var(--text-main)] truncate">{art.title}</p>
-                      <p className="text-[10px] text-[#df6742] font-semibold tracking-wide uppercase mt-0.5">{art.category || "General"}</p>
+                      <p className="text-[10px] text-[var(--primary)] font-semibold tracking-wide uppercase mt-0.5">{art.category || "General"}</p>
                     </div>
                   </div>
                   <div className="text-right shrink-0">

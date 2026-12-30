@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+﻿/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -39,11 +39,11 @@ export function SafeImage({
   if (!trimmedSrc || hasError) {
     return (
       <div
-        className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-200 via-slate-100 to-orange-100/60 dark:from-[#1f2c33] dark:via-[#243239] dark:to-[#2f3f48] text-slate-600 dark:text-white/80 select-none ${fallbackClassName}`}
+        className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-200 via-slate-100 to-orange-100/60 dark:from-[var(--surface-2)] dark:via-[var(--surface)] dark:to-[var(--bg)] text-slate-600 dark:text-white/80 select-none ${fallbackClassName}`}
         role="img"
         aria-label={label}
       >
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#df6742] to-[#b34928] text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-[#df6742]/20 mb-2">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-active)] text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-[var(--primary)]/20 mb-2">
           {firstLetter}
         </div>
         <div className="flex items-center gap-1.5 px-3 text-[11px] font-semibold text-slate-500 dark:text-white/50 max-w-full">
@@ -86,7 +86,7 @@ export function SafeAvatar({
   className = "w-10 h-10 rounded-full object-cover",
   fallbackClassName = "w-10 h-10 rounded-full",
   textClassName = "text-sm font-bold",
-  gradientClassName = "from-[#df6742] to-[#b34928]",
+  gradientClassName = "from-[var(--primary)] to-[var(--primary-active)]",
 }: SafeAvatarProps) {
   const [hasError, setHasError] = useState(false);
 

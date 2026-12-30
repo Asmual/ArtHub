@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import {
@@ -11,7 +11,7 @@ import { authClient } from "@/lib/auth-client";
 import DashboardContentLoader from "@/components/dashboard/DashboardContentLoader";
 import { getAuthToken } from "@/lib/auth-utils";
 
-const COLORS = ["#df6742", "#1d9bf0", "#00ba7c", "#eab308", "#a855f7"];
+const COLORS = ["#FC7418", "#FF9A3D", "#60A5FA", "#34D399", "#A78BFA"];
 
 export default function AdminChartsPage() {
   const { data: session, isPending: authLoading } = authClient.useSession();
@@ -111,7 +111,7 @@ export default function AdminChartsPage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
-              <FaChartLine className="text-[#df6742] text-xl" /> Data Visualization Hub
+              <FaChartLine className="text-[var(--primary)] text-xl" /> Data Visualization Hub
             </h1>
             <p className="text-xs text-[var(--text-muted)] mt-1">
               Sales trends and artwork category distribution charts.
@@ -122,7 +122,7 @@ export default function AdminChartsPage() {
             disabled={loading}
             className="flex items-center gap-2 bg-[var(--surface)] hover:bg-[var(--hover-bg)] border border-[var(--border-line)] px-4 py-2.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 text-[var(--text-main)]"
           >
-            <FaSyncAlt className={`text-xs text-[#df6742] ${loading ? "animate-spin" : ""}`} />
+            <FaSyncAlt className={`text-xs text-[var(--primary)] ${loading ? "animate-spin" : ""}`} />
             Refresh Charts
           </button>
         </div>
@@ -137,7 +137,7 @@ export default function AdminChartsPage() {
             {/* Sales & Revenue Bar Chart */}
             <div className="lg:col-span-7 bg-[var(--surface)] border border-[var(--border-line)] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-4">
               <div className="flex items-center gap-2 border-b border-[var(--border-line)] pb-3">
-                <FaChartLine className="text-[#df6742] text-sm" />
+                <FaChartLine className="text-[var(--primary)] text-sm" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Sales & Revenue Overview</h3>
               </div>
               <div className="w-full h-80 text-xs">
@@ -156,8 +156,8 @@ export default function AdminChartsPage() {
                         itemStyle={{ color: "var(--text-main)" }}
                       />
                       <Legend wrapperStyle={{ paddingTop: "10px" }} />
-                      <Bar dataKey="Revenue" fill="#df6742" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="Sales" fill="#1d9bf0" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="Revenue" fill="#FC7418" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="Sales" fill="#60A5FA" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -167,7 +167,7 @@ export default function AdminChartsPage() {
             {/* Category Pie Chart */}
             <div className="lg:col-span-5 bg-[var(--surface)] border border-[var(--border-line)] rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-4">
               <div className="flex items-center gap-2 border-b border-[var(--border-line)] pb-3">
-                <FaChartPie className="text-[#df6742] text-sm" />
+                <FaChartPie className="text-[var(--primary)] text-sm" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Artworks by Category</h3>
               </div>
               <div className="w-full h-64 flex items-center justify-center">

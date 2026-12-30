@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -185,7 +185,7 @@ function SuccessContent() {
         <div className="space-y-3 pt-2">
           <Link
             href="/dashboard/user/bought-artworks"
-            className="w-full bg-[#df6742] hover:bg-[#c55332] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#df6742]/10"
+            className="w-full bg-[var(--primary)] hover:bg-[var(--primary-active)] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[var(--primary)]/10"
           >
             <Palette className="w-4 h-4" /> View in My Collection
           </Link>
