@@ -96,31 +96,65 @@ const FeaturedArtworks = () => {
       />
 
       <div className="relative z-10 w-[95%] sm:w-[94%] lg:w-[92%] 2xl:w-[90%] mx-auto">
-        <div className="flex flex-col items-center text-center mb-14 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] px-4 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
-            Curated Exhibition
+        <div className="relative flex flex-col items-center text-center mb-14 py-6">
+          {/* Left Decorative Brushstroke Accent (Desktop Only, seamlessly blended into #0B0C10) */}
+          <motion.img
+            src="/Images/brushstroke-accent.jpg"
+            alt=""
+            aria-hidden="true"
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 0.92, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="hidden lg:block pointer-events-none select-none absolute -left-8 xl:-left-4 top-1/2 -translate-y-1/2 w-[260px] xl:w-[340px] 2xl:w-[390px] object-contain -scale-x-100 mix-blend-lighten"
+            style={{
+              WebkitMaskImage: "radial-gradient(ellipse 78% 72% at 50% 50%, black 55%, transparent 100%)",
+              maskImage: "radial-gradient(ellipse 78% 72% at 50% 50%, black 55%, transparent 100%)",
+            }}
+          />
+
+          {/* Right Decorative Brushstroke Accent (Desktop Only, seamlessly blended into #0B0C10) */}
+          <motion.img
+            src="/Images/brushstroke-accent.jpg"
+            alt=""
+            aria-hidden="true"
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 0.92, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="hidden lg:block pointer-events-none select-none absolute -right-8 xl:-right-4 top-1/2 -translate-y-1/2 w-[260px] xl:w-[340px] 2xl:w-[390px] object-contain mix-blend-lighten"
+            style={{
+              WebkitMaskImage: "radial-gradient(ellipse 78% 72% at 50% 50%, black 55%, transparent 100%)",
+              maskImage: "radial-gradient(ellipse 78% 72% at 50% 50%, black 55%, transparent 100%)",
+            }}
+          />
+
+          <div className="relative z-10 flex flex-col items-center max-w-xl mx-auto">
+            <div className="inline-flex items-center gap-2 bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] px-4 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
+              Curated Exhibition
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text)] leading-tight tracking-tight">
+              Featured <span className="text-gradient-brand">Artworks</span>
+            </h2>
+
+            <p className="text-sm md:text-base text-[var(--text-muted)] mt-4 leading-relaxed max-w-lg">
+              Explore the most exclusive and recently updated masterpieces chosen by our curators.
+            </p>
+
+            {!loading && !error && artworks.length > 0 && (
+              <NextLink
+                href="/browse"
+                className="btn-secondary-pill mt-6 px-6 py-2.5 text-xs inline-flex items-center gap-2 group"
+              >
+                <span>Explore Full Gallery</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform group-hover:translate-x-1">
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </NextLink>
+            )}
           </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text)] leading-tight tracking-tight">
-            Featured <span className="text-gradient-brand">Artworks</span>
-          </h2>
-
-          <p className="text-sm md:text-base text-[var(--text-muted)] mt-4 leading-relaxed max-w-lg">
-            Explore the most exclusive and recently updated masterpieces chosen by our curators.
-          </p>
-
-          {!loading && !error && artworks.length > 0 && (
-            <NextLink
-              href="/browse"
-              className="btn-secondary-pill mt-6 px-6 py-2.5 text-xs inline-flex items-center gap-2 group"
-            >
-              <span>Explore Full Gallery</span>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="transition-transform group-hover:translate-x-1">
-                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </NextLink>
-          )}
         </div>
 
         {error && (
