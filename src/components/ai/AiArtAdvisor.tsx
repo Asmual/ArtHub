@@ -190,25 +190,24 @@ export default function AiArtAdvisor() {
 
   return (
     <>
-      {/* Floating Action Button (FAB) */}
+      {/* Floating Action Button (FAB) using custom AIBot.png */}
       {!isOpen && (
-        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+        <div className="fixed bottom-5 right-5 z-40">
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[var(--primary)] via-orange-500 to-amber-500 hover:from-[var(--primary-active)] hover:to-amber-600 text-white font-bold text-xs shadow-lg shadow-[var(--primary)]/25 active:scale-95 transition-all cursor-pointer"
+            className="group relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full hover:scale-110 active:scale-95 transition-transform duration-200 cursor-pointer focus:outline-none"
             aria-label="Open AI Advisor"
+            title="AI Advisor"
           >
-            {/* Glowing Ambient Halo */}
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[var(--primary)] to-amber-500 opacity-30 blur-xs group-hover:opacity-60 transition-opacity -z-10" />
-
-            <div className="w-4.5 h-4.5 rounded-full bg-white/20 flex items-center justify-center">
-              <Sparkles size={12} className="text-white animate-spin-slow" />
-            </div>
-
-            <span className="tracking-wide text-xs">AI Advisor</span>
-
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+            {/* Soft Ambient Orange Glow */}
+            <span className="absolute inset-1 rounded-full bg-[var(--primary)] opacity-25 blur-xl group-hover:opacity-45 transition-opacity -z-10" />
+            <img
+              src="/Images/AIBot.png"
+              alt="AI Advisor"
+              className="w-full h-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)]"
+            />
+            <span className="absolute bottom-1.5 right-1.5 w-3 h-3 rounded-full bg-[var(--success)] border-2 border-[var(--bg)] shadow-sm" />
           </button>
         </div>
       )}
@@ -226,8 +225,12 @@ export default function AiArtAdvisor() {
           {/* Header Bar */}
           <div className="px-4 py-3 bg-surface border-b border-border-line flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-amber-500 flex items-center justify-center text-white shrink-0 shadow-sm">
-                <Bot size={18} />
+              <div className="w-9 h-9 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src="/Images/AIBot.png"
+                  alt="AI Advisor"
+                  className="w-full h-full object-contain p-0.5"
+                />
               </div>
               <div className="min-w-0">
                 <h3 className="text-xs font-bold text-foreground flex items-center gap-1.5 truncate">

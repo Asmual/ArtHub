@@ -50,33 +50,33 @@ const Footer = () => {
             </p>
 
             {/* Clickable Social Links opening in a new tab */}
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex items-center gap-3 pt-2">
               <a
                 href="https://www.facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-white/60 hover:text-[var(--primary)] transition-colors p-1"
+                className="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
                 aria-label="Facebook"
               >
-                <FaFacebookF className="w-5 h-5" />
+                <FaFacebookF className="w-4 h-4" />
               </a>
               <a
                 href="https://www.twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-white/60 hover:text-[var(--primary)] transition-colors p-1"
+                className="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
                 aria-label="Twitter"
               >
-                <FaTwitter className="w-5 h-5" />
+                <FaTwitter className="w-4 h-4" />
               </a>
               <a
                 href="https://www.instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-500 dark:text-white/60 hover:text-[var(--primary)] transition-colors p-1"
+                className="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
                 aria-label="Instagram"
               >
-                <FaInstagram className="w-5 h-5" />
+                <FaInstagram className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -87,38 +87,22 @@ const Footer = () => {
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
-              <li>
-                <NextLink
-                  href="/"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  Home
-                </NextLink>
-              </li>
-              <li>
-                <NextLink
-                  href="/browse"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  Browse Artworks
-                </NextLink>
-              </li>
-              <li>
-                <NextLink
-                  href="/all-artists"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  All Artists
-                </NextLink>
-              </li>
-              <li>
-                <NextLink
-                  href="/about-us"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  About Us
-                </NextLink>
-              </li>
+              {[
+                { href: "/", label: "Home" },
+                { href: "/browse", label: "Browse Artworks" },
+                { href: "/all-artists", label: "All Artists" },
+                { href: "/about-us", label: "About Us" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <NextLink
+                    href={item.href}
+                    className="group relative inline-flex items-center gap-0 text-[var(--text-muted)] hover:text-[var(--text)] transition-all duration-200"
+                  >
+                    <span className="inline-block w-0 h-[2px] bg-[var(--primary)] rounded-full transition-all duration-200 group-hover:w-3 group-hover:mr-2" />
+                    <span>{item.label}</span>
+                  </NextLink>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -128,30 +112,21 @@ const Footer = () => {
               Support & Legal
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
-              <li>
-                <NextLink
-                  href="/contact"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  Contact Support
-                </NextLink>
-              </li>
-              <li>
-                <NextLink
-                  href="/privacy"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  Privacy Policy
-                </NextLink>
-              </li>
-              <li>
-                <NextLink
-                  href="/terms"
-                  className="text-slate-600 dark:text-white/70 hover:text-[var(--primary)] dark:hover:text-white transition-colors"
-                >
-                  Terms of Service
-                </NextLink>
-              </li>
+              {[
+                { href: "/contact", label: "Contact Support" },
+                { href: "/privacy", label: "Privacy Policy" },
+                { href: "/terms", label: "Terms of Service" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <NextLink
+                    href={item.href}
+                    className="group relative inline-flex items-center gap-0 text-[var(--text-muted)] hover:text-[var(--text)] transition-all duration-200"
+                  >
+                    <span className="inline-block w-0 h-[2px] bg-[var(--primary)] rounded-full transition-all duration-200 group-hover:w-3 group-hover:mr-2" />
+                    <span>{item.label}</span>
+                  </NextLink>
+                </li>
+              ))}
             </ul>
           </div>
 
